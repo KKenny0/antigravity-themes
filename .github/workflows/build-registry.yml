@@ -32,3 +32,5 @@ jobs:
             git commit -m "chore(registry): rebuild theme archives and index"
             git push
           fi
+      - name: Purge jsDelivr CDN cache for registry.json
+        run: curl -fsS https://purge.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main/registry.json || true
