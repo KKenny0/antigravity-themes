@@ -44,6 +44,7 @@ const FEATURED_ORDER = [
   'nordic-snow',
   'floating-greenhouse',
   'porcelain-ink',
+  'iron-pink',
   'kyoto-midnight-rain',
   'abyssal-biolume',
   'sunken-dragon',

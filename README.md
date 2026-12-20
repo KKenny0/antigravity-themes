@@ -17,7 +17,7 @@ Every theme here follows the official Antigravity `/theme` plugin specification 
 - **手动安装**
   下载本仓库 `dist/<id>.agtheme`（标准 ZIP），解压到 `~/.gemini/config/plugins/<id>/` 即可。
 
-### 收录主题（9 套）
+### 收录主题（10 套）
 
 | 主题 | 唯一标识 | 模式 | 风格简介 | 归档 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -27,6 +27,7 @@ Every theme here follows the official Antigravity `/theme` plugin specification 
 | 初雪极境 · Nordic Snow | `yuzhiqiang1993/nordic-snow` | 日夜双模式 | 白天北欧雪岭，夜晚极光与落雪动效 | [`nordic-snow-1ad724f4.agtheme`](dist/nordic-snow-1ad724f4.agtheme) |
 | 浮空温室 · Floating Greenhouse | `yuzhiqiang1993/floating-greenhouse` | 日夜双模式 | 16-bit 像素浮空玻璃温室，晴空流云 / 夜空萤火 | [`floating-greenhouse-a5df1555.agtheme`](dist/floating-greenhouse-a5df1555.agtheme) |
 | 青花山岚 · Porcelain Ink | `yuzhiqiang1993/porcelain-ink` | 日夜双模式 | 宣纸釉青与月下墨山水墨配色 | [`porcelain-ink-ee73972c.agtheme`](dist/porcelain-ink-ee73972c.agtheme) |
+| 猛男粉 · Iron Pink | `yuzhiqiang1993/iron-pink` | 日夜双模式 | 暗夜钛黑与冷瓷白骨架配电光猛男粉、冰青撞色及机甲棱晶壁纸 | [`iron-pink-90adab86.agtheme`](dist/iron-pink-90adab86.agtheme) |
 | 京都夜雨 · Kyoto Midnight Rain | `yuzhiqiang1993/kyoto-midnight-rain` | 暗色 | 深夜雨幕、暖黄灯笼与飘落樱花 | [`kyoto-midnight-rain-0f63387e.agtheme`](dist/kyoto-midnight-rain-0f63387e.agtheme) |
 | 深渊荧光 · Abyssal Biolume | `yuzhiqiang1993/abyssal-biolume` | 暗色 | 深海青蓝暗底，带荧光水母与光束动效 | [`abyssal-biolume-dc40e06a.agtheme`](dist/abyssal-biolume-dc40e06a.agtheme) |
 | 沉渊火龙 · Sunken Dragon | `yuzhiqiang1993/sunken-dragon` | 暗色 | Monokai 炭黑熔岩配色，古堡与喷火巨龙壁纸 | [`sunken-dragon-e141d72c.agtheme`](dist/sunken-dragon-e141d72c.agtheme) |
@@ -51,7 +52,7 @@ Every theme here follows the official Antigravity `/theme` plugin specification 
 
 ### Included Themes
 
-All 9 curated themes above are indexed in [`registry.json`](registry.json) with SHA-256 digests and prebuilt `.agtheme` packages under [`dist/`](dist/).
+All 10 curated themes above are indexed in [`registry.json`](registry.json) with SHA-256 digests and prebuilt `.agtheme` packages under [`dist/`](dist/).
 
 ### Submitting Your Theme
 

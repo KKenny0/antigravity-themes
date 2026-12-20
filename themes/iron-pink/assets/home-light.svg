@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ipBgL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1f7"/>
+      <stop offset="48%" stop-color="#faf3f7"/>
+      <stop offset="100%" stop-color="#f8f4f7"/>
+    </linearGradient>
+    <radialGradient id="ipAuraCoreL" cx="50%" cy="24%" r="50%">
+      <stop offset="0%" stop-color="#ff4d94" stop-opacity="0.24"/>
+      <stop offset="44%" stop-color="#f472b6" stop-opacity="0.1"/>
+      <stop offset="76%" stop-color="#fbcfe8" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#f8f4f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ipAuraCyanL" cx="82%" cy="18%" r="38%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#f8f4f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ipAuraFloorL" cx="50%" cy="94%" r="52%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.11"/>
+      <stop offset="56%" stop-color="#f9a8d4" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#f8f4f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ipSlashL" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d61f69" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#f43f8e" stop-opacity="0.1"/>
+      <stop offset="68%" stop-color="#fbcfe8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ipWingFillLL" x1="100%" y1="50%" x2="0%" y2="20%">
+      <stop offset="0%" stop-color="#f3d6e6" stop-opacity="0.88"/>
+      <stop offset="62%" stop-color="#f7e6ef" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#f8f4f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ipWingFillRL" x1="0%" y1="50%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#dceaf4" stop-opacity="0.86"/>
+      <stop offset="62%" stop-color="#ecf2f8" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#f8f4f7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ipWingEdgeLL" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#d61f69" stop-opacity="0.64"/>
+      <stop offset="60%" stop-color="#f43f8e" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#d61f69" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ipWingEdgeRL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.56"/>
+      <stop offset="58%" stop-color="#d61f69" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ipFacetTLL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0f7"/>
+      <stop offset="48%" stop-color="#ff6aa8"/>
+      <stop offset="100%" stop-color="#e11d74"/>
+    </linearGradient>
+    <linearGradient id="ipFacetTRL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f8e"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+    <linearGradient id="ipFacetBLL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d61f69"/>
+      <stop offset="100%" stop-color="#831843"/>
+    </linearGradient>
+    <linearGradient id="ipFacetBRL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9d174d"/>
+      <stop offset="100%" stop-color="#500724"/>
+    </linearGradient>
+    <linearGradient id="ipCoreInnerL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="56%" stop-color="#ffd1e6" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#ff4d94" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="ipPetalPinkL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7ab6"/>
+      <stop offset="100%" stop-color="#d61f69"/>
+    </linearGradient>
+    <linearGradient id="ipHorizonL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d61f69" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#d61f69" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#f472b6" stop-opacity="0.1"/>
+      <stop offset="78%" stop-color="#0369a1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="ipHexDotsL" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="1" fill="#9c7e98" fill-opacity="0.22"/>
+      <path d="M0 40 L4 36" stroke="#d61f69" stroke-opacity="0.09" stroke-width="0.9"/>
+    </pattern>
+    <linearGradient id="ipMaskGradL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="58%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="88%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="ipFadeMaskL">
+      <rect width="1600" height="900" fill="url(#ipMaskGradL)"/>
+    </mask>
+    <filter id="ipGlowL" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <style>
+      .aura { animation: ipDriftL 11s ease-in-out infinite alternate; }
+      .aura2 { animation: ipDriftL 14s ease-in-out infinite alternate-reverse; }
+      .core { animation: ipHoverL 5s ease-in-out infinite alternate; }
+      .wingPulse { animation: ipWingGlowL 5.6s ease-in-out infinite alternate; }
+      .reticle { animation: ipSpinL 42s linear infinite; transform-origin: 800px 218px; }
+      .bladeFlowA { stroke-dasharray: 84 360; animation: ipBladeFlowL 4.2s linear infinite; }
+      .bladeFlowB { stroke-dasharray: 72 372; animation: ipBladeFlowL 5.6s linear infinite reverse; }
+      .shardA { animation: ipPetalDriftAL 10s ease-in-out infinite alternate; }
+      .shardB { animation: ipPetalDriftBL 13s ease-in-out infinite alternate; }
+      .shardC { animation: ipPetalDriftAL 11.5s ease-in-out -4s infinite alternate-reverse; }
+      @keyframes ipDriftL {
+        0% { transform: translate(-24px, -10px); }
+        100% { transform: translate(26px, 14px); }
+      }
+      @keyframes ipHoverL {
+        0% { transform: translateY(3px); }
+        100% { transform: translateY(-7px); }
+      }
+      @keyframes ipWingGlowL {
+        0% { opacity: 0.78; }
+        100% { opacity: 1; }
+      }
+      @keyframes ipSpinL {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes ipBladeFlowL {
+        from { stroke-dashoffset: 444; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes ipPetalDriftAL {
+        0% { transform: translate(-10px, 6px) rotate(-6deg); opacity: 0.52; }
+        100% { transform: translate(12px, -14px) rotate(12deg); opacity: 0.92; }
+      }
+      @keyframes ipPetalDriftBL {
+        0% { transform: translate(10px, -8px) rotate(8deg); opacity: 0.45; }
+        100% { transform: translate(-12px, 12px) rotate(-10deg); opacity: 0.88; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .aura, .aura2, .core, .wingPulse, .reticle, .bladeFlowA, .bladeFlowB, .shardA, .shardB, .shardC { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#ipBgL)"/>
+  <g class="aura"><rect width="1600" height="900" fill="url(#ipAuraCoreL)"/></g>
+  <g class="aura2"><rect width="1600" height="900" fill="url(#ipAuraCyanL)"/></g>
+  <rect width="1600" height="900" fill="url(#ipAuraFloorL)"/>
+  <rect width="1600" height="900" fill="url(#ipHexDotsL)" mask="url(#ipFadeMaskL)"/>
+
+  <!-- 阳极白钛斜切光幕 -->
+  <polygon points="180,900 1040,0 1160,0 300,900" fill="url(#ipSlashL)" opacity="0.6"/>
+  <polygon points="480,900 1280,0 1325,0 525,900" fill="url(#ipSlashL)" opacity="0.38"/>
+
+  <!-- 顶部工业机甲取景角标与微刻度 -->
+  <g fill="none" stroke-linecap="square" stroke-width="1.4" opacity="0.38">
+    <path d="M44 78 V40 H90" stroke="#d61f69"/>
+    <path d="M104 40 H120 M130 40 H138" stroke="#d61f69"/>
+    <path d="M1556 78 V40 H1510" stroke="#0369a1"/>
+    <path d="M1496 40 H1480 M1470 40 H1462" stroke="#0369a1"/>
+  </g>
+
+  <!-- 三段式阳极白钛展开双翼 -->
+  <g class="wingPulse">
+    <polygon points="698,196 346,112 222,138 564,218" fill="url(#ipWingFillLL)" stroke="url(#ipWingEdgeLL)" stroke-width="1.3"/>
+    <polygon points="688,224 278,202 152,248 592,258" fill="url(#ipWingFillLL)" stroke="url(#ipWingEdgeLL)" stroke-width="1.2"/>
+    <polygon points="704,254 416,304 334,344 636,286" fill="url(#ipWingFillLL)" stroke="url(#ipWingEdgeLL)" stroke-width="1.1"/>
+
+    <polygon points="902,196 1254,112 1378,138 1036,218" fill="url(#ipWingFillRL)" stroke="url(#ipWingEdgeRL)" stroke-width="1.3"/>
+    <polygon points="912,224 1322,202 1448,248 1008,258" fill="url(#ipWingFillRL)" stroke="url(#ipWingEdgeRL)" stroke-width="1.2"/>
+    <polygon points="896,254 1184,304 1266,344 964,286" fill="url(#ipWingFillRL)" stroke="url(#ipWingEdgeRL)" stroke-width="1.1"/>
+  </g>
+
+  <!-- 双翼流光能量刃（严格沿主翼可见前缘流动） -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="bladeFlowA" d="M698,196 L346,112" stroke="#d61f69" stroke-opacity="0.82" stroke-width="2.1"/>
+    <path class="bladeFlowB" d="M688,224 L278,202" stroke="#f43f8e" stroke-opacity="0.72" stroke-width="1.7"/>
+    <path class="bladeFlowA" d="M902,196 L1254,112" stroke="#0369a1" stroke-opacity="0.76" stroke-width="2.1"/>
+    <path class="bladeFlowB" d="M912,224 L1322,202" stroke="#d61f69" stroke-opacity="0.74" stroke-width="1.7"/>
+    <!-- 翼根精密结构刻线 -->
+    <path d="M652,196 L464,151 M644,230 L424,220" stroke="#d61f69" stroke-opacity="0.16" stroke-width="1"/>
+    <path d="M948,196 L1136,151 M956,230 L1176,220" stroke="#0369a1" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+
+  <!-- 翼尖战术锚点 -->
+  <g>
+    <polygon points="346,107 351,112 346,117 341,112" fill="#d61f69"/>
+    <polygon points="278,197 283,202 278,207 273,202" fill="#f43f8e"/>
+    <polygon points="1254,107 1259,112 1254,117 1249,112" fill="#0369a1"/>
+    <polygon points="1322,197 1327,202 1322,207 1317,202" fill="#d61f69"/>
+  </g>
+
+  <!-- 下半区极克制远景地平线透视网格 -->
+  <g fill="none" opacity="0.56">
+    <line x1="120" y1="628" x2="1480" y2="628" stroke="url(#ipHorizonL)" stroke-width="1"/>
+    <line x1="60" y1="716" x2="1540" y2="716" stroke="url(#ipHorizonL)" stroke-width="0.9" opacity="0.65"/>
+    <line x1="0" y1="818" x2="1600" y2="818" stroke="url(#ipHorizonL)" stroke-width="0.8" opacity="0.45"/>
+    <path d="M540 628 L320 900 M670 628 L550 900 M930 628 L1050 900 M1060 628 L1280 900" stroke="#d61f69" stroke-opacity="0.09" stroke-width="1"/>
+  </g>
+
+  <!-- 中央机械瞄准环 -->
+  <g class="reticle" fill="none">
+    <circle cx="800" cy="218" r="118" stroke="#d61f69" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="18 16"/>
+    <path d="M726 126 A118 118 0 0 1 874 126" stroke="#d61f69" stroke-opacity="0.52" stroke-width="2" stroke-linecap="round"/>
+    <path d="M874 310 A118 118 0 0 1 726 310" stroke="#0369a1" stroke-opacity="0.44" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M800 92 V106 M800 330 V344 M674 218 H688 M912 218 H926" stroke="#d61f69" stroke-opacity="0.58" stroke-width="1.8"/>
+  </g>
+
+  <!-- 中央阳极白钛八边形护盾与多面体猛男粉棱晶 -->
+  <g class="core">
+    <circle cx="800" cy="218" r="64" fill="#ff4d94" fill-opacity="0.18" filter="url(#ipGlowL)"/>
+    <polygon
+      points="758,146 842,146 872,176 872,260 842,290 758,290 728,260 728,176"
+      fill="#ffffff"
+      fill-opacity="0.92"
+      stroke="#d61f69"
+      stroke-opacity="0.46"
+      stroke-width="1.6"
+    />
+    <polygon
+      points="763,153 837,153 865,181 865,255 837,283 763,283 735,255 735,181"
+      fill="none"
+      stroke="#947490"
+      stroke-opacity="0.3"
+      stroke-width="1"
+    />
+    <g stroke="#d61f69" stroke-opacity="0.65" stroke-width="1.6" fill="none">
+      <path d="M744 166 L760 150"/>
+      <path d="M856 166 L840 150"/>
+      <path d="M744 270 L760 286"/>
+      <path d="M856 270 L840 286"/>
+    </g>
+
+    <!-- 多面切割八面体猛男粉核心棱晶 -->
+    <polygon points="800,156 756,218 800,218" fill="url(#ipFacetTLL)"/>
+    <polygon points="800,156 844,218 800,218" fill="url(#ipFacetTRL)"/>
+    <polygon points="756,218 800,280 800,218" fill="url(#ipFacetBLL)"/>
+    <polygon points="844,218 800,280 800,218" fill="url(#ipFacetBRL)"/>
+
+    <!-- 内核亮晶与折射棱线 -->
+    <polygon points="800,185 823,218 800,251 777,218" fill="url(#ipCoreInnerL)"/>
+    <polygon points="800,202 811,218 800,234 789,218" fill="#ffffff" fill-opacity="0.92"/>
+    <polyline points="756,218 800,156 844,218 800,280 756,218" fill="none" stroke="#ffffff" stroke-opacity="0.86" stroke-width="1.3"/>
+    <line x1="800" y1="156" x2="800" y2="280" stroke="#ffffff" stroke-opacity="0.54" stroke-width="1"/>
+    <line x1="756" y1="218" x2="844" y2="218" stroke="#ffffff" stroke-opacity="0.46" stroke-width="1"/>
+  </g>
+
+  <!-- 飘散的硬核折纸樱锋晶屑 -->
+  <g>
+    <polygon class="shardA" points="502,118 518,125 508,136 498,128" fill="url(#ipPetalPinkL)"/>
+    <polygon class="shardB" points="586,332 598,337 591,346 582,340" fill="#f43f8e" fill-opacity="0.82"/>
+    <polygon class="shardC" points="212,332 225,339 216,348 208,341" fill="#0369a1" fill-opacity="0.72"/>
+    <polygon class="shardB" points="1096,116 1112,124 1102,135 1091,126" fill="url(#ipPetalPinkL)"/>
+    <polygon class="shardA" points="1014,334 1026,340 1018,349 1010,342" fill="#0f766e" fill-opacity="0.78"/>
+    <polygon class="shardC" points="1388,334 1400,341 1391,350 1384,342" fill="#d61f69" fill-opacity="0.8"/>
+    <polygon class="shardA" points="438,448 446,453 441,460 434,455" fill="#d61f69" fill-opacity="0.46"/>
+    <polygon class="shardB" points="1162,448 1170,453 1165,460 1158,455" fill="#0369a1" fill-opacity="0.44"/>
+  </g>
+</svg>

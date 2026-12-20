@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ipColL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8f4f7" stop-opacity="0"/>
+      <stop offset="1.8%" stop-color="#d61f69" stop-opacity="0.07"/>
+      <stop offset="4%" stop-color="#f8f4f7" stop-opacity="0.9"/>
+      <stop offset="96%" stop-color="#f8f4f7" stop-opacity="0.9"/>
+      <stop offset="98.2%" stop-color="#d61f69" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#f8f4f7" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="900" fill="url(#ipColL)"/>
+</svg>
