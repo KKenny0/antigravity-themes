@@ -550,6 +550,11 @@ function parseThemeCandidate(candidate, downloadStats) {
     errors.push(`Invalid plugin.json: ${e.message}`);
     return { errors };
   }
+  const rawVersion = String(manifest.version || '1.0.0').trim().replace(/^v/i, '');
+  if (!/^\d+\.\d+(?:\.\d+)?(?:-[0-9a-zA-Z.-]+)?$/.test(rawVersion)) {
+    errors.push(`Invalid plugin.json version "${manifest.version}" (expected SemVer like 1.0.0)`);
+  }
+  manifest.version = rawVersion;
 
   let meta = {};
   const metaPath = path.join(packDir, 'meta.json');

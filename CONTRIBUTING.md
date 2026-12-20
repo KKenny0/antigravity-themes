@@ -66,6 +66,7 @@ CI（`node scripts/build-registry.mjs --check`）会对每个主题目录执行�
    - 单张壁纸不超过 4 MB，单个主题包总计不超过 10 MB。
    - SVG 内严禁包含 `<script>`、`javascript:`、`foreignObject`、`on*=` 事件或外部资源 `href`/`url(...)`（只允许静态图形与纯 CSS `@keyframes` 动画）。
 4. **必须有合法色板**：`seeds` 需提供有效的十六进制 `background`、`foreground`、`primary`、`primaryForeground`、`codeForeground`。
+5. **语义化版本号**：`plugin.json` 中的 `version` 需采用 `major.minor.patch` 格式（如 `1.0.0`）。后续优化主题配色或壁纸时，只需调高版本号（例如 `1.0.0` → `1.1.0`）提 PR，已装该主题的用户会在 Studio 中看到「有新版 / 更新 v1.1.0」提示并可一键升级。
 
 ---
 
