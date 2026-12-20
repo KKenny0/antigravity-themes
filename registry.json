@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T14:56:08.523Z",
+  "generated_at": "2026-12-20T15:09:00.899Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,8 +16,8 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 10,
-      "downloads": 7,
-      "score": 1107,
+      "downloads": 8,
+      "score": 1108,
       "themes": [
         "sakura-washi-ca7795f4",
         "latte-cloud-4fc6a70a",
@@ -82,9 +82,9 @@
       "cover_rendering": "auto",
       "cover_background": "#faf5f2",
       "archive_path": "dist/sakura-washi-ca7795f4.agtheme",
-      "sha256": "5ead86b2a05f8140190a64552e8f02b0ab070c73ad5951aa081098c8a449b64b",
-      "size_bytes": 54279,
-      "downloads": 0,
+      "sha256": "18dac442c280234b38cd608909855d481247c253c7d63d41523d4bd0e3fe2068",
+      "size_bytes": 54283,
+      "downloads": 1,
       "variants": [
         {
           "id": "sakura-washi-light-ca7795f4",
@@ -151,8 +151,8 @@
       "cover_rendering": "auto",
       "cover_background": "#eff1f5",
       "archive_path": "dist/latte-cloud-4fc6a70a.agtheme",
-      "sha256": "e84c06fc9660d5ef8d0b9010261e0780ea0d80cdc613978041db9193eef2b515",
-      "size_bytes": 21513,
+      "sha256": "2249cc32d809fb8953783b8fc1ccdfd8d86562f5b9854e09dd247408d6df5e3b",
+      "size_bytes": 21517,
       "downloads": 1,
       "variants": [
         {
@@ -220,8 +220,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f5f2e6",
       "archive_path": "dist/matcha-mist-0c0fa1f6.agtheme",
-      "sha256": "49695ec0e63e7e7daeb419a8a8cee4d86555bd74a14f01b609238eb7c5ce5351",
-      "size_bytes": 60484,
+      "sha256": "05a1e688ecc042b9185ed61659e21fe1daa978869c1bf64fa69c05f63a19ddef",
+      "size_bytes": 60490,
       "downloads": 1,
       "variants": [
         {
@@ -292,8 +292,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f6f8fb",
       "archive_path": "dist/nordic-snow-1ad724f4.agtheme",
-      "sha256": "c01df17eee40bf83c015b78060e72be4f45e64bbfd33cfb831f697e264fd4896",
-      "size_bytes": 25194,
+      "sha256": "80efe79d47d2620075116d7286053b298c90021bcaa63dfa2835e71ce3cca4c0",
+      "size_bytes": 25200,
       "downloads": 1,
       "variants": [
         {
@@ -377,8 +377,8 @@
       "cover_rendering": "pixelated",
       "cover_background": "#eaf2ea",
       "archive_path": "dist/floating-greenhouse-a5df1555.agtheme",
-      "sha256": "54099fa625af8e7aa16fa8ae2c70ee5d79b6d242ef2d330f19f3a4b0e27d47a0",
-      "size_bytes": 4197,
+      "sha256": "5c3fae8ba850cd779854a641cc71baed546b8bffb0291a68b1dcf66e0fa0a2c9",
+      "size_bytes": 4212,
       "downloads": 1,
       "variants": [
         {
@@ -462,8 +462,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f5f3ec",
       "archive_path": "dist/porcelain-ink-ee73972c.agtheme",
-      "sha256": "d21b990bc1c43ae6a9f59dcff6671c1c2ecd8f206e76f1d3a50b1c0e3a378783",
-      "size_bytes": 3736,
+      "sha256": "30f352fba626f3c8d5f2df15f0fb6be78279383d674e79da26c4f59654681c21",
+      "size_bytes": 3757,
       "downloads": 0,
       "variants": [
         {
@@ -549,8 +549,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f8f4f7",
       "archive_path": "dist/iron-pink-90adab86.agtheme",
-      "sha256": "166a18fd5a86aeb2093d1e1c6f4ca01e3c518623f9ee8c8871a844e0420052b7",
-      "size_bytes": 11894,
+      "sha256": "d68fd44a135e418b810e93605786b7e4d6a47b810c2429cd0c035a13544883b1",
+      "size_bytes": 11946,
       "downloads": 1,
       "variants": [
         {
@@ -632,8 +632,8 @@
       "cover_rendering": "auto",
       "cover_background": "#0c0e17",
       "archive_path": "dist/kyoto-midnight-rain-0f63387e.agtheme",
-      "sha256": "bb738f32c32a6ca65e1dee53b5d622fa8d6f2db84dfa2e95f99978c9947525fd",
-      "size_bytes": 3712,
+      "sha256": "e79ab3f17eb235fb4e3ef7b31a3b2dedb6b46bdbd374aeb4170416dbcd55ec8b",
+      "size_bytes": 3722,
       "downloads": 1,
       "variants": [
         {
@@ -701,8 +701,8 @@
       "cover_rendering": "auto",
       "cover_background": "#040d18",
       "archive_path": "dist/abyssal-biolume-dc40e06a.agtheme",
-      "sha256": "38528237863cc929764a17c550e457f5eccffb1db1024f8dd299ae90e978919f",
-      "size_bytes": 2992,
+      "sha256": "1e2ab23be15b95adc3b6a053de570f2788f3bcd4621f2644f1dee85f8e66c022",
+      "size_bytes": 2998,
       "downloads": 0,
       "variants": [
         {
@@ -770,8 +770,8 @@
       "cover_rendering": "auto",
       "cover_background": "#131117",
       "archive_path": "dist/sunken-dragon-e141d72c.agtheme",
-      "sha256": "dc577c36421f231d20a313eafe1842fa3ffebfdf834bc7a87b1e55a5bf60efa8",
-      "size_bytes": 2887,
+      "sha256": "96c550e440f83e5e60330b18ed7dc561af749096782d7a36fbf94056c341d0a4",
+      "size_bytes": 2901,
       "downloads": 1,
       "variants": [
         {
