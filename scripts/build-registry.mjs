@@ -36,7 +36,7 @@ const RESERVED_DARK = new Set([
   'vesper',
 ]);
 
-// 官方精选展示顺序；未列出的社区新主题自动按名称排在其后
+// 官方精选展示顺序（按 slug 优先）；未列出的社区新主题自动按 uid 排在其后
 const FEATURED_ORDER = [
   'sakura-washi',
   'latte-cloud',
@@ -86,6 +86,20 @@ function stripJsonc(text) {
     out += ch;
   }
   return out.replace(/,\s*([}\]])/g, '$1');
+}
+
+function sha256Hex(input) {
+  return crypto.createHash('sha256').update(input).digest('hex');
+}
+
+function sanitizeSlugSegment(raw, maxLen = 40) {
+  const cleaned = String(raw || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  if (!cleaned) return '';
+  return cleaned.slice(0, maxLen).replace(/-+$/g, '');
 }
 
 function isReservedLabel(label, mode) {
@@ -259,7 +273,7 @@ function buildDeterministicZip(entries) {
   return Buffer.concat([...localParts, centralBuf, eocd]);
 }
 
-function collectPackFiles(packDir) {
+function collectPackFiles(packDir, overrides = new Map()) {
   const files = [];
   const walk = (dir, prefix = '') => {
     const names = fs.readdirSync(dir).sort();
@@ -274,7 +288,8 @@ function collectPackFiles(packDir) {
         walk(full, rel);
       } else if (stat.isFile()) {
         if (prefix === '' && !['plugin.json', 'README.md', 'LICENSE', 'LICENSE.md'].includes(name)) continue;
-        files.push({ relPath: rel, data: fs.readFileSync(full) });
+        const data = overrides.has(rel) ? overrides.get(rel) : fs.readFileSync(full);
+        files.push({ relPath: rel, data });
       }
     }
   };
@@ -294,20 +309,19 @@ function extractGitHubHandle(rawUrl, explicitHandle) {
   return match ? match[1] : '';
 }
 
-function resolveAuthor(manifest, meta) {
+function resolveAuthor(manifest, meta, dirAuthor) {
   const rawAuthor = manifest.author;
   const name =
     (typeof rawAuthor === 'string' ? rawAuthor : rawAuthor?.name) ||
     meta.author_name ||
+    dirAuthor ||
     'Community';
   const rawUrl =
     (typeof rawAuthor === 'object' && rawAuthor?.url) ||
     meta.author_url ||
     '';
-  const github = extractGitHubHandle(
-    rawUrl,
-    (typeof rawAuthor === 'object' && rawAuthor?.github) || meta.author_github || '',
-  );
+  const explicitGh = (typeof rawAuthor === 'object' && rawAuthor?.github) || meta.author_github || '';
+  const github = extractGitHubHandle(rawUrl, explicitGh);
   const url = String(rawUrl || '').trim() || (github ? `https://github.com/${github}` : '');
   const avatar =
     String((typeof rawAuthor === 'object' && rawAuthor?.avatar) || meta.author_avatar || '').trim() ||
@@ -318,6 +332,113 @@ function resolveAuthor(manifest, meta) {
     github,
     avatar,
   };
+}
+
+/**
+ * 计算确定性作者唯一键（用于联合 ID 与创作者榜归属，避免同名但不同出处的作者碰撞）。
+ */
+function resolveAuthorKey(author, dirAuthor) {
+  if (author.github) {
+    return author.github.toLowerCase();
+  }
+  if (dirAuthor) {
+    return sanitizeSlugSegment(dirAuthor, 39) || 'community';
+  }
+  if (author.url) {
+    try {
+      const u = new URL(author.url);
+      const norm = `${u.hostname.toLowerCase()}${u.pathname.replace(/\/+$/, '').toLowerCase()}`;
+      const slug = sanitizeSlugSegment(norm, 24);
+      const hash = sha256Hex(norm).slice(0, 6);
+      return slug ? `${slug}-${hash}` : `url-${hash}`;
+    } catch {
+      // 回退到作者名
+    }
+  }
+  const cleanName = String(author.name || '').trim().toLowerCase();
+  if (!cleanName) return 'community';
+  const slug = sanitizeSlugSegment(cleanName, 24);
+  const hash = sha256Hex(cleanName).slice(0, 6);
+  return slug ? `${slug}-${hash}` : `author-${hash}`;
+}
+
+/**
+ * 联合 (authorKey, slug) 生成文件系统、URL、.agtheme 与 Antigravity 插件目录均安全且数学上防撞的唯一 ID。
+ * 格式：<slug>-<8位sha256指纹>（总长 <= 63，全小写 [a-z0-9-]）。
+ */
+function buildCanonicalIdentity(authorKey, slug, isLegacyFlat) {
+  const uid = `${authorKey}/${slug}`;
+  const fingerprint = sha256Hex(`${authorKey}\0${slug}`).slice(0, 8);
+  const maxSlugLen = 63 - 1 - fingerprint.length; // 54
+  const trimmedSlug = slug.slice(0, maxSlugLen).replace(/-+$/g, '') || 'theme';
+  const installId = `${trimmedSlug}-${fingerprint}`;
+  const legacyId = isLegacyFlat ? slug : '';
+  return { uid, fingerprint, installId, legacyId };
+}
+
+function makeScopedVariantId(rawId, fingerprint) {
+  const suffix = `-${fingerprint}`;
+  const cleaned = String(rawId || '').trim();
+  if (cleaned.toLowerCase().endsWith(suffix)) {
+    return cleaned;
+  }
+  return `${cleaned}${suffix}`;
+}
+
+/**
+ * 扫描 themes/，同时支持：
+ * 1. 推荐两层作者命名空间布局：themes/<author-handle>/<theme-slug>/
+ * 2. 向下兼容单层平铺布局：themes/<theme-slug>/
+ */
+function discoverThemeCandidates() {
+  const candidates = [];
+  const topDirs = fs
+    .readdirSync(THEMES_ROOT)
+    .filter((d) => !d.startsWith('.') && fs.statSync(path.join(THEMES_ROOT, d)).isDirectory())
+    .sort();
+
+  const isPackDir = (dir) =>
+    fs.existsSync(path.join(dir, 'plugin.json')) ||
+    (fs.existsSync(path.join(dir, 'themes')) && fs.statSync(path.join(dir, 'themes')).isDirectory());
+
+  for (const topName of topDirs) {
+    const topPath = path.join(THEMES_ROOT, topName);
+    if (isPackDir(topPath)) {
+      candidates.push({
+        packDir: topPath,
+        sourcePath: `themes/${topName}`,
+        slug: topName,
+        dirAuthor: '',
+        isLegacyFlat: true,
+      });
+      continue;
+    }
+    const nestedDirs = fs
+      .readdirSync(topPath)
+      .filter((d) => !d.startsWith('.') && fs.statSync(path.join(topPath, d)).isDirectory())
+      .sort();
+    for (const slug of nestedDirs) {
+      const nestedPath = path.join(topPath, slug);
+      if (!isPackDir(nestedPath)) continue;
+      candidates.push({
+        packDir: nestedPath,
+        sourcePath: `themes/${topName}/${slug}`,
+        slug,
+        dirAuthor: topName,
+        isLegacyFlat: false,
+      });
+    }
+  }
+
+  candidates.sort((a, b) => {
+    const ia = a.isLegacyFlat ? FEATURED_ORDER.indexOf(a.slug) : -1;
+    const ib = b.isLegacyFlat ? FEATURED_ORDER.indexOf(b.slug) : -1;
+    if (ia >= 0 && ib >= 0) return ia - ib;
+    if (ia >= 0) return -1;
+    if (ib >= 0) return 1;
+    return a.sourcePath.localeCompare(b.sourcePath);
+  });
+  return candidates;
 }
 
 async function fetchJsDelivrDownloads() {
@@ -353,7 +474,7 @@ function buildContributorsLeaderboard(themes) {
   const buckets = new Map();
   for (const theme of themes) {
     const author = theme.author || {};
-    const key = (author.github || author.name || 'community').toLowerCase();
+    const key = theme.author_key || (author.github || author.name || 'community').toLowerCase();
     let bucket = buckets.get(key);
     if (!bucket) {
       bucket = {
@@ -362,9 +483,9 @@ function buildContributorsLeaderboard(themes) {
         github: author.github || '',
         url: author.url || '',
         avatar_url: author.avatar || '',
-        theme_count: 0,
         dual_count: 0,
         downloads: 0,
+        themeSet: new Set(),
         themes: [],
       };
       buckets.set(key, bucket);
@@ -372,7 +493,8 @@ function buildContributorsLeaderboard(themes) {
     if (!bucket.url && author.url) bucket.url = author.url;
     if (!bucket.avatar_url && author.avatar) bucket.avatar_url = author.avatar;
     if (!bucket.github && author.github) bucket.github = author.github;
-    bucket.theme_count += 1;
+    if (bucket.themeSet.has(theme.id)) continue;
+    bucket.themeSet.add(theme.id);
     if (theme.has_light && theme.has_dark) bucket.dual_count += 1;
     bucket.downloads += Number(theme.downloads || 0);
     bucket.themes.push(theme.id);
@@ -385,9 +507,9 @@ function buildContributorsLeaderboard(themes) {
     github: b.github,
     url: b.url,
     avatar_url: b.avatar_url,
-    theme_count: b.theme_count,
+    theme_count: b.themes.length,
     downloads: b.downloads,
-    score: b.theme_count * 100 + b.dual_count * 25 + b.downloads,
+    score: b.themes.length * 100 + b.dual_count * 25 + b.downloads,
     themes: b.themes,
   }));
 
@@ -403,12 +525,15 @@ function buildContributorsLeaderboard(themes) {
   return list;
 }
 
-function processThemePack(packId, downloadStats) {
+function parseThemeCandidate(candidate, downloadStats) {
+  const { packDir, sourcePath, slug, dirAuthor, isLegacyFlat } = candidate;
   const errors = [];
-  if (!/^[a-z0-9][a-z0-9-]{1,62}$/.test(packId)) {
-    errors.push(`Pack directory ID "${packId}" must be kebab-case lowercase (2..63 chars)`);
+  if (!/^[a-z0-9][a-z0-9-]{1,62}$/.test(slug)) {
+    errors.push(`Theme directory slug "${slug}" must be kebab-case lowercase (2..63 chars)`);
   }
-  const packDir = path.join(THEMES_ROOT, packId);
+  if (dirAuthor && !/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/.test(dirAuthor)) {
+    errors.push(`Author namespace directory "${dirAuthor}" must be lowercase alphanumeric/hyphen (1..39 chars)`);
+  }
   const manifestPath = path.join(packDir, 'plugin.json');
   if (!fs.existsSync(manifestPath)) {
     errors.push(`Missing plugin.json`);
@@ -436,6 +561,15 @@ function processThemePack(packId, downloadStats) {
     }
   }
 
+  const authorObj = resolveAuthor(manifest, meta, dirAuthor);
+  if (dirAuthor && authorObj.github && authorObj.github.toLowerCase() !== dirAuthor.toLowerCase()) {
+    errors.push(
+      `Author directory "${dirAuthor}" does not match author GitHub handle "${authorObj.github}"`,
+    );
+  }
+  const authorKey = resolveAuthorKey(authorObj, dirAuthor);
+  const identity = buildCanonicalIdentity(authorKey, slug, isLegacyFlat);
+
   const themesDir = path.join(packDir, 'themes');
   if (!fs.existsSync(themesDir) || !fs.statSync(themesDir).isDirectory()) {
     errors.push(`Missing themes/ directory`);
@@ -454,6 +588,7 @@ function processThemePack(packId, downloadStats) {
   }
 
   const variants = [];
+  const variantDocs = [];
   const seenIds = new Set();
   let coverRel = '';
   let coverRendering = 'auto';
@@ -476,13 +611,13 @@ function processThemePack(packId, downloadStats) {
       continue;
     }
     const mode = String(doc.mode || 'dark').toLowerCase() === 'light' ? 'light' : 'dark';
-    const id = String(doc.id || fileName.replace(/\.jsonc?$/i, '')).trim();
-    const label = String(doc.label || id).trim();
-    if (seenIds.has(id.toLowerCase())) {
-      errors.push(`Duplicate variant id "${id}" in ${fileName}`);
+    const rawVariantId = String(doc.id || fileName.replace(/\.jsonc?$/i, '')).trim();
+    const label = String(doc.label || rawVariantId).trim();
+    if (seenIds.has(rawVariantId.toLowerCase())) {
+      errors.push(`Duplicate variant id "${rawVariantId}" in ${fileName}`);
       continue;
     }
-    seenIds.add(id.toLowerCase());
+    seenIds.add(rawVariantId.toLowerCase());
     if (isReservedLabel(label, mode)) {
       errors.push(`Variant label "${label}" (${mode}) collides with a reserved Antigravity preset name`);
     }
@@ -523,20 +658,18 @@ function processThemePack(packId, downloadStats) {
       foreground: seeds.foreground || (mode === 'light' ? '#0f172a' : '#f8fafc'),
     };
 
-    if ((!coverRel && variantHomeSrc) || (mode === 'light' && variantHomeSrc && !coverRel)) {
-      coverRel = `themes/${packId}/${variantHomeSrc}`;
-      coverRendering = variantRendering;
-      coverBg = preview.background;
-    } else if (mode === 'light' && variantHomeSrc) {
-      coverRel = `themes/${packId}/${variantHomeSrc}`;
+    if ((!coverRel && variantHomeSrc) || (mode === 'light' && variantHomeSrc)) {
+      coverRel = `${sourcePath}/${variantHomeSrc}`;
       coverRendering = variantRendering;
       coverBg = preview.background;
     } else if (!coverBg) {
       coverBg = preview.background;
     }
 
+    const scopedId = makeScopedVariantId(rawVariantId, identity.fingerprint);
+    variantDocs.push({ fileName, doc, rawVariantId, scopedId, mode, label });
     variants.push({
-      id,
+      id: scopedId,
       label,
       label_zh: meta.label_zh || '',
       mode,
@@ -547,36 +680,146 @@ function processThemePack(packId, downloadStats) {
 
   if (errors.length > 0) return { errors };
 
-  const packFiles = collectPackFiles(packDir);
-  const zipBuf = buildDeterministicZip(packFiles);
-  if (zipBuf.length > MAX_ARCHIVE_BYTES) {
-    errors.push(`Archive exceeds ${MAX_ARCHIVE_BYTES} bytes (${zipBuf.length})`);
-    return { errors };
-  }
-  const sha256 = crypto.createHash('sha256').update(zipBuf).digest('hex');
-
-  if (!CHECK_ONLY) {
-    fs.mkdirSync(DIST_ROOT, { recursive: true });
-    fs.writeFileSync(path.join(DIST_ROOT, `${packId}.agtheme`), zipBuf);
-  }
-
-  const authorObj = resolveAuthor(manifest, meta);
   const repoUrl =
     typeof manifest.repository === 'string'
       ? manifest.repository
       : manifest.repository?.url || REPO_URL;
-  const downloads = downloadStats.get(packId.toLowerCase()) || 0;
+
+  const currentDl = downloadStats.get(identity.installId.toLowerCase()) || 0;
+  const legacyDl =
+    identity.legacyId && identity.legacyId.toLowerCase() !== identity.installId.toLowerCase()
+      ? downloadStats.get(identity.legacyId.toLowerCase()) || 0
+      : 0;
+  const downloads = currentDl + legacyDl;
+
+  return {
+    errors: [],
+    parsed: {
+      candidate,
+      manifest,
+      meta,
+      authorObj,
+      authorKey,
+      identity,
+      variantDocs,
+      variants,
+      hasLight,
+      hasDark,
+      hasWallpaper,
+      coverRel,
+      coverRendering,
+      coverBg,
+      repoUrl,
+      downloads,
+    },
+  };
+}
+
+/**
+ * 若不同主题包在同一明暗模式下使用了相同的宿主下拉框 label（如两位作者都叫 "Sakura"），
+ * 为碰撞项追加作者后缀，避免在 Antigravity App 下拉框内被宿主合并覆盖。
+ */
+function disambiguateCollidingLabels(parsedPacks) {
+  const enOwners = new Map();
+  const zhOwners = new Map();
+  const addOwner = (map, key, uid) => {
+    if (!key) return;
+    let set = map.get(key);
+    if (!set) {
+      set = new Set();
+      map.set(key, set);
+    }
+    set.add(uid);
+  };
+
+  for (const p of parsedPacks) {
+    for (const v of p.variants) {
+      addOwner(enOwners, `${v.mode}:${v.label.trim().toLowerCase()}`, p.identity.uid);
+      if (v.label_zh) {
+        addOwner(zhOwners, `${v.mode}:${v.label_zh.trim().toLowerCase()}`, p.identity.uid);
+      }
+    }
+  }
+
+  for (const p of parsedPacks) {
+    const suffix = p.authorObj.github ? `(@${p.authorObj.github})` : `(${p.authorObj.name})`;
+    p.variants.forEach((v, idx) => {
+      const enKey = `${v.mode}:${v.label.trim().toLowerCase()}`;
+      if ((enOwners.get(enKey)?.size || 0) > 1) {
+        v.label = `${v.label} ${suffix}`;
+        p.variantDocs[idx].label = v.label;
+      }
+      if (v.label_zh) {
+        const zhKey = `${v.mode}:${v.label_zh.trim().toLowerCase()}`;
+        if ((zhOwners.get(zhKey)?.size || 0) > 1) {
+          v.label_zh = `${v.label_zh} ${suffix}`;
+        }
+      }
+    });
+  }
+}
+
+function finalizeThemePack(parsed) {
+  const {
+    candidate,
+    manifest,
+    meta,
+    authorObj,
+    authorKey,
+    identity,
+    variantDocs,
+    variants,
+    hasLight,
+    hasDark,
+    hasWallpaper,
+    coverRel,
+    coverRendering,
+    coverBg,
+    repoUrl,
+    downloads,
+  } = parsed;
+
+  // 在打包产物内部注入规范化唯一标识（不修改仓库源文件），确保安装到 ~/.gemini/config/plugins/ 零覆盖
+  const packagedManifest = {
+    ...manifest,
+    name: identity.installId,
+    studioUid: identity.uid,
+    studioSlug: candidate.slug,
+  };
+  const overrides = new Map();
+  overrides.set('plugin.json', Buffer.from(`${JSON.stringify(packagedManifest, null, 2)}\n`, 'utf8'));
+  for (const vd of variantDocs) {
+    const nextDoc = { ...vd.doc, id: vd.scopedId, label: vd.label };
+    overrides.set(`themes/${vd.fileName}`, Buffer.from(`${JSON.stringify(nextDoc, null, 2)}\n`, 'utf8'));
+  }
+
+  const packFiles = collectPackFiles(candidate.packDir, overrides);
+  const zipBuf = buildDeterministicZip(packFiles);
+  if (zipBuf.length > MAX_ARCHIVE_BYTES) {
+    return { errors: [`Archive exceeds ${MAX_ARCHIVE_BYTES} bytes (${zipBuf.length})`] };
+  }
+  const sha256 = sha256Hex(zipBuf);
+
+  if (!CHECK_ONLY) {
+    fs.mkdirSync(DIST_ROOT, { recursive: true });
+    fs.writeFileSync(path.join(DIST_ROOT, `${identity.installId}.agtheme`), zipBuf);
+  }
 
   const entry = {
-    id: packId,
-    name: manifest.name || packId,
-    display_name: meta.display_name_en || manifest.displayName || packId,
+    id: identity.installId,
+    uid: identity.uid,
+    slug: candidate.slug,
+    ...(identity.legacyId ? { legacy_id: identity.legacyId } : {}),
+    author_key: authorKey,
+    source_path: candidate.sourcePath,
+    name: identity.installId,
+    display_name: meta.display_name_en || manifest.displayName || candidate.slug,
     display_name_zh: meta.display_name_zh || '',
     description: meta.description_en || manifest.description || '',
     description_zh: meta.description_zh || '',
     version: manifest.version || '1.0.0',
     author: authorObj,
-    homepage: manifest.homepage || `${REPO_URL}/tree/main/themes/${packId}`,
+    homepage: manifest.homepage || `${REPO_URL}/tree/main/${candidate.sourcePath}`,
     repository: repoUrl,
     tags: Array.isArray(meta.tags) ? meta.tags : Array.isArray(manifest.tags) ? manifest.tags : [],
     has_light: hasLight,
@@ -585,7 +828,7 @@ function processThemePack(packId, downloadStats) {
     cover_path: coverRel,
     cover_rendering: coverRendering,
     cover_background: coverBg,
-    archive_path: `dist/${packId}.agtheme`,
+    archive_path: `dist/${identity.installId}.agtheme`,
     sha256,
     size_bytes: zipBuf.length,
     downloads,
@@ -600,33 +843,56 @@ async function main() {
     process.exit(1);
   }
   const downloadStats = await fetchJsDelivrDownloads();
-  const dirNames = fs
-    .readdirSync(THEMES_ROOT)
-    .filter((d) => !d.startsWith('.') && fs.statSync(path.join(THEMES_ROOT, d)).isDirectory());
+  const candidates = discoverThemeCandidates();
 
-  dirNames.sort((a, b) => {
-    const ia = FEATURED_ORDER.indexOf(a);
-    const ib = FEATURED_ORDER.indexOf(b);
-    if (ia >= 0 && ib >= 0) return ia - ib;
-    if (ia >= 0) return -1;
-    if (ib >= 0) return 1;
-    return a.localeCompare(b);
-  });
-
-  const themes = [];
+  const parsedPacks = [];
+  const seenUids = new Map();
+  const seenIds = new Map();
   let hasFailure = false;
-  for (const id of dirNames) {
-    const res = processThemePack(id, downloadStats);
+
+  for (const candidate of candidates) {
+    const res = parseThemeCandidate(candidate, downloadStats);
     if (res.errors.length > 0) {
       hasFailure = true;
-      console.error(`✗ ${id}:`);
+      console.error(`✗ ${candidate.sourcePath}:`);
       for (const err of res.errors) console.error(`  - ${err}`);
-    } else {
-      themes.push(res.entry);
-      console.log(
-        `✓ ${id} (${res.entry.variants.length} variant${res.entry.variants.length > 1 ? 's' : ''}, ${(res.entry.size_bytes / 1024).toFixed(1)} KB, sha256=${res.entry.sha256.slice(0, 12)})`,
-      );
+      continue;
     }
+    const { uid, installId } = res.parsed.identity;
+    if (seenUids.has(uid)) {
+      hasFailure = true;
+      console.error(`✗ ${candidate.sourcePath}: duplicate theme uid "${uid}" (already defined by ${seenUids.get(uid)})`);
+      continue;
+    }
+    if (seenIds.has(installId)) {
+      hasFailure = true;
+      console.error(`✗ ${candidate.sourcePath}: duplicate install id "${installId}" (already defined by ${seenIds.get(installId)})`);
+      continue;
+    }
+    seenUids.set(uid, candidate.sourcePath);
+    seenIds.set(installId, candidate.sourcePath);
+    parsedPacks.push(res.parsed);
+  }
+
+  if (hasFailure) {
+    process.exit(1);
+  }
+
+  disambiguateCollidingLabels(parsedPacks);
+
+  const themes = [];
+  for (const parsed of parsedPacks) {
+    const res = finalizeThemePack(parsed);
+    if (res.errors.length > 0) {
+      hasFailure = true;
+      console.error(`✗ ${parsed.candidate.sourcePath}:`);
+      for (const err of res.errors) console.error(`  - ${err}`);
+      continue;
+    }
+    themes.push(res.entry);
+    console.log(
+      `✓ ${res.entry.uid} -> ${res.entry.id} (${res.entry.variants.length} variant${res.entry.variants.length > 1 ? 's' : ''}, ${(res.entry.size_bytes / 1024).toFixed(1)} KB, sha256=${res.entry.sha256.slice(0, 12)})`,
+    );
   }
 
   if (hasFailure) {
@@ -636,7 +902,7 @@ async function main() {
   const contributors = buildContributorsLeaderboard(themes);
 
   if (!CHECK_ONLY) {
-    // 清理已被移除的主题遗留 .agtheme
+    fs.mkdirSync(DIST_ROOT, { recursive: true });
     const activeSet = new Set(themes.map((t) => `${t.id}.agtheme`));
     for (const f of fs.readdirSync(DIST_ROOT)) {
       if (f.endsWith('.agtheme') && !activeSet.has(f)) {
@@ -644,14 +910,14 @@ async function main() {
       }
     }
     const registry = {
-      schema_version: 1,
+      schema_version: 2,
       generated_at: new Date().toISOString(),
       repository: REPO_URL,
       contributors,
       themes,
     };
     fs.writeFileSync(REGISTRY_PATH, `${JSON.stringify(registry, null, 2)}\n`, 'utf8');
-    console.log(`\nWrote registry.json with ${themes.length} themes and ${contributors.length} contributors.`);
+    console.log(`\nWrote registry.json (schema v2) with ${themes.length} themes and ${contributors.length} contributors.`);
   } else {
     console.log(`\nValidated ${themes.length} themes and ${contributors.length} contributors (check-only mode).`);
   }

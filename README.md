@@ -19,23 +19,23 @@ Every theme here follows the official Antigravity `/theme` plugin specification 
 
 ### 收录主题（9 套）
 
-| 主题 | ID | 模式 | 风格简介 | 归档 |
+| 主题 | 唯一标识 | 模式 | 风格简介 | 归档 |
 | :--- | :--- | :--- | :--- | :--- |
-| 樱雪和纸 · Sakura Washi | `sakura-washi` | 浅色 | 暖白宣纸底色配水彩樱花，参考 Rosé Pine Dawn | [`sakura-washi.agtheme`](dist/sakura-washi.agtheme) |
-| 拿铁云窗 · Latte Cloud | `latte-cloud` | 浅色 | Catppuccin Latte 雾灰底色与晴天积云插画 | [`latte-cloud.agtheme`](dist/latte-cloud.agtheme) |
-| 抹茶晨雾 · Matcha Mist | `matcha-mist` | 浅色 | 米白纸底配晨雾竹林，走 Everforest Light 路线 | [`matcha-mist.agtheme`](dist/matcha-mist.agtheme) |
-| 初雪极境 · Nordic Snow | `nordic-snow` | 日夜双模式 | 白天北欧雪岭，夜晚极光与落雪动效 | [`nordic-snow.agtheme`](dist/nordic-snow.agtheme) |
-| 浮空温室 · Floating Greenhouse | `floating-greenhouse` | 日夜双模式 | 16-bit 像素浮空玻璃温室，晴空流云 / 夜空萤火 | [`floating-greenhouse.agtheme`](dist/floating-greenhouse.agtheme) |
-| 青花山岚 · Porcelain Ink | `porcelain-ink` | 日夜双模式 | 宣纸釉青与月下墨山水墨配色 | [`porcelain-ink.agtheme`](dist/porcelain-ink.agtheme) |
-| 京都夜雨 · Kyoto Midnight Rain | `kyoto-midnight-rain` | 暗色 | 深夜雨幕、暖黄灯笼与飘落樱花 | [`kyoto-midnight-rain.agtheme`](dist/kyoto-midnight-rain.agtheme) |
-| 深渊荧光 · Abyssal Biolume | `abyssal-biolume` | 暗色 | 深海青蓝暗底，带荧光水母与光束动效 | [`abyssal-biolume.agtheme`](dist/abyssal-biolume.agtheme) |
-| 沉渊火龙 · Sunken Dragon | `sunken-dragon` | 暗色 | Monokai 炭黑熔岩配色，古堡与喷火巨龙壁纸 | [`sunken-dragon.agtheme`](dist/sunken-dragon.agtheme) |
+| 樱雪和纸 · Sakura Washi | `yuzhiqiang1993/sakura-washi` | 浅色 | 暖白宣纸底色配水彩樱花，参考 Rosé Pine Dawn | [`sakura-washi-ca7795f4.agtheme`](dist/sakura-washi-ca7795f4.agtheme) |
+| 拿铁云窗 · Latte Cloud | `yuzhiqiang1993/latte-cloud` | 浅色 | Catppuccin Latte 雾灰底色与晴天积云插画 | [`latte-cloud-4fc6a70a.agtheme`](dist/latte-cloud-4fc6a70a.agtheme) |
+| 抹茶晨雾 · Matcha Mist | `yuzhiqiang1993/matcha-mist` | 浅色 | 米白纸底配晨雾竹林，走 Everforest Light 路线 | [`matcha-mist-0c0fa1f6.agtheme`](dist/matcha-mist-0c0fa1f6.agtheme) |
+| 初雪极境 · Nordic Snow | `yuzhiqiang1993/nordic-snow` | 日夜双模式 | 白天北欧雪岭，夜晚极光与落雪动效 | [`nordic-snow-1ad724f4.agtheme`](dist/nordic-snow-1ad724f4.agtheme) |
+| 浮空温室 · Floating Greenhouse | `yuzhiqiang1993/floating-greenhouse` | 日夜双模式 | 16-bit 像素浮空玻璃温室，晴空流云 / 夜空萤火 | [`floating-greenhouse-a5df1555.agtheme`](dist/floating-greenhouse-a5df1555.agtheme) |
+| 青花山岚 · Porcelain Ink | `yuzhiqiang1993/porcelain-ink` | 日夜双模式 | 宣纸釉青与月下墨山水墨配色 | [`porcelain-ink-ee73972c.agtheme`](dist/porcelain-ink-ee73972c.agtheme) |
+| 京都夜雨 · Kyoto Midnight Rain | `yuzhiqiang1993/kyoto-midnight-rain` | 暗色 | 深夜雨幕、暖黄灯笼与飘落樱花 | [`kyoto-midnight-rain-0f63387e.agtheme`](dist/kyoto-midnight-rain-0f63387e.agtheme) |
+| 深渊荧光 · Abyssal Biolume | `yuzhiqiang1993/abyssal-biolume` | 暗色 | 深海青蓝暗底，带荧光水母与光束动效 | [`abyssal-biolume-dc40e06a.agtheme`](dist/abyssal-biolume-dc40e06a.agtheme) |
+| 沉渊火龙 · Sunken Dragon | `yuzhiqiang1993/sunken-dragon` | 暗色 | Monokai 炭黑熔岩配色，古堡与喷火巨龙壁纸 | [`sunken-dragon-e141d72c.agtheme`](dist/sunken-dragon-e141d72c.agtheme) |
 
 ### 分享你的主题
 
 你做好一套主题后，可以通过两种方式进广场：
 
-1. **直接提 PR（最快）**：把主题目录放到 `themes/<your-theme-id>/`，本地跑一遍 `node scripts/build-registry.mjs --check` 确认无报错即可提 PR。合并到 `main` 后，GitHub Actions 会自动打包 `.agtheme` 并更新 `registry.json`。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+1. **直接提 PR（最快）**：把主题目录放到 `themes/<your-github-handle>/<theme-slug>/`（不同作者可自由使用相同主题名，CI 会联合你的作者标识与主题名自动生成全局唯一 ID 并隔离安装与计数），本地跑一遍 `node scripts/build-registry.mjs --check` 确认无报错即可提 PR。合并到 `main` 后，GitHub Actions 会自动打包 `.agtheme` 并更新 `registry.json`。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 2. **用 Issue 投稿**：不想折腾 Git，可以直接用 [Submit a Theme Issue 模板](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 附上 `.agtheme` 或你的公开仓库链接。
 
 ---
@@ -55,7 +55,7 @@ All 9 curated themes above are indexed in [`registry.json`](registry.json) with 
 
 ### Submitting Your Theme
 
-1. **Pull Request**: Add your `/theme` folder under `themes/<your-theme-id>/` and run `node scripts/build-registry.mjs --check`. Merging into `main` triggers CI to build `dist/*.agtheme` and update `registry.json` automatically. See [CONTRIBUTING.md](CONTRIBUTING.md).
+1. **Pull Request**: Add your `/theme` folder under `themes/<your-github-handle>/<theme-slug>/` (different authors can safely share the same theme name—CI derives a deterministic author+slug unique ID for packaging, install isolation, and stats) and run `node scripts/build-registry.mjs --check`. Merging into `main` triggers CI to build `dist/*.agtheme` and update `registry.json` automatically. See [CONTRIBUTING.md](CONTRIBUTING.md).
 2. **Issue Submission**: Open a [Submit a Theme issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with your `.agtheme` package or public repository link.
 
 ## License

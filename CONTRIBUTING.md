@@ -6,11 +6,11 @@
 
 ## 目录结构
 
-在 `themes/` 下新建一个以主题 ID 命名的目录（仅允许小写字母、数字和 `-`）：
+推荐在 `themes/` 下按**作者命名空间 + 主题名**建两层目录（全部仅允许小写字母、数字和 `-`），这样即使多位作者投稿同名主题，也不会在仓库目录、安装包或 Antigravity 宿主里互相覆盖：
 
 ```text
-themes/my-theme/
-├── plugin.json           # 必填：主题包元信息（name 必须与目录名一致）
+themes/<your-github-handle>/<theme-slug>/
+├── plugin.json           # 必填：主题包元信息
 ├── meta.json             # 可选：补充中文名、中文简介与标签
 ├── themes/
 │   ├── light.json        # 至少提供 1 个暗色或浅色主题 JSON/JSONC
@@ -18,6 +18,8 @@ themes/my-theme/
 └── assets/               # 可选：SVG / WebP / PNG / JPEG 壁纸
     └── home.webp
 ```
+
+> **唯一标识与防冲突机制**：构建脚本会联合你的作者标识（优先 GitHub 用户名）与目录 `theme-slug` 自动生成全局唯一的逻辑标识 `uid`（`<author>/<theme-slug>`）和安装 ID（`<theme-slug>-<8位指纹>`），并在打包 `.agtheme` 时自动为变体 `id` 与跨作者同名 `label` 做隔离，同时独立统计下载量与创作者榜积分。
 
 ### `plugin.json` 示例
 
@@ -74,7 +76,7 @@ CI（`node scripts/build-registry.mjs --check`）会对每个主题目录执行�
 node scripts/build-registry.mjs --check
 ```
 
-PR 里**不需要**手动提交 `dist/*.agtheme` 或修改 `registry.json`（只改 `themes/<your-theme-id>/` 即可）。PR 合并到 `main` 后，GitHub Actions 会自动重新打包并提交最新的 `dist/` 与 `registry.json`。
+PR 里**不需要**手动提交 `dist/*.agtheme` 或修改 `registry.json`（只改 `themes/<your-github-handle>/<theme-slug>/` 即可）。PR 合并到 `main` 后，GitHub Actions 会自动重新打包并提交最新的 `dist/` 与 `registry.json`。
 
 ---
 
