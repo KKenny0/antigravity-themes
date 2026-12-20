@@ -1,0 +1,62 @@
+{
+  "id": "nordic-snow-light",
+  "label": "Nordic Snow",
+  "mode": "light",
+  "seeds": {
+    "background": "#f6f8fb",
+    "foreground": "#243242",
+    "primary": "#276382",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#225675",
+    "sidebar": "#ebf0f6ea",
+    "card": "#ffffff",
+    "homeGlow": "#86bad833",
+    "border": "#9cb0c466",
+    "cardBorder": "#cbd8e699",
+    "link": "#2563a8",
+    "success": "#267355",
+    "warning": "#a66318",
+    "error": "#bc394b",
+    "sidebarStrong": "#e0e8f1ea",
+    "cardStrong": "#ffffff",
+    "borderStrong": "#7e95ac99",
+    "cardBorderStrong": "#acc0d499"
+  },
+  "syntax": {
+    "comment": "#64768a",
+    "punctuation": "#54677c",
+    "property": "#276382",
+    "deleted": "#bc394b",
+    "inserted": "#267355",
+    "tag": "#2563a8",
+    "constant": "#8a468c",
+    "number": "#8a468c",
+    "string": "#267355",
+    "attrName": "#276382",
+    "builtin": "#236c7a",
+    "operator": "#54677c",
+    "variable": "#243242",
+    "attrValue": "#267355",
+    "keyword": "#2563a8",
+    "function": "#1f6a82",
+    "className": "#9a5d14",
+    "regex": "#a65522"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.webp",
+      "rendering": "auto",
+      "opacity": 0.96
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.62
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

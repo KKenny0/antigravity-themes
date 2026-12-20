@@ -1,0 +1,37 @@
+{
+  "id": "sunken-dragon-dark",
+  "label": "Sunken Dragon",
+  "mode": "dark",
+  "seeds": {
+    "background": "#131117",
+    "foreground": "#f4f1ea",
+    "primary": "#f97316",
+    "primaryForeground": "#1c0d04",
+    "codeForeground": "#a6e22e",
+    "sidebar": "#0d0b10e0",
+    "card": "#1d1a24",
+    "homeGlow": "#f9731630",
+    "border": "#46394e90",
+    "cardBorder": "#342a3d9c",
+    "link": "#66d9ef",
+    "success": "#a6e22e",
+    "warning": "#fd971f",
+    "error": "#f92672"
+  },
+  "syntax": {
+    "comment": "#7e768c",
+    "keyword": "#f92672",
+    "string": "#e6db74",
+    "function": "#a6e22e",
+    "number": "#ae81ff",
+    "variable": "#f4f1ea",
+    "className": "#66d9ef"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/sunken-dragon.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}

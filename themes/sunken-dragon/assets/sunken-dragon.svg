@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cavern" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17121f"/>
+      <stop offset="55%" stop-color="#131018"/>
+      <stop offset="100%" stop-color="#221014"/>
+    </linearGradient>
+    <radialGradient id="fireCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.92"/>
+      <stop offset="35%" stop-color="#f97316" stop-opacity="0.56"/>
+      <stop offset="72%" stop-color="#e11d48" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#131018" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameArc" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.88"/>
+      <stop offset="42%" stop-color="#fb923c" stop-opacity="0.62"/>
+      <stop offset="82%" stop-color="#f43f5e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="emberBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <style>
+    .flame-breath { transform-origin: 1265px 418px; animation: breathe 4.8s ease-in-out infinite; }
+    .lava-glow { animation: lavaPulse 5.6s ease-in-out infinite; }
+    .wing { transform-origin: 1320px 440px; animation: wingBeat 6.4s ease-in-out infinite; }
+    .ember-1 { animation: emberRise 7s linear infinite; }
+    .ember-2 { animation: emberRise 9.5s linear -3.5s infinite; }
+    .ember-3 { animation: emberRise 8.2s linear -5.5s infinite; }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.84, 0.9); opacity: 0.45; }
+      45% { transform: scale(1.12, 1.05); opacity: 0.94; }
+    }
+    @keyframes lavaPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.9; }
+    }
+    @keyframes wingBeat {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+    @keyframes emberRise {
+      0% { transform: translate(0, 60px) scale(1); opacity: 0; }
+      18% { opacity: 0.92; }
+      85% { opacity: 0.5; }
+      100% { transform: translate(-45px, -360px) scale(0.4); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flame-breath, .lava-glow, .wing, .ember-1, .ember-2, .ember-3 { animation: none; }
+    }
+  </style>
+
+  <rect width="1600" height="960" fill="url(#cavern)"/>
+
+  <!-- 熔岩底部余辉 -->
+  <ellipse cx="1300" cy="860" rx="460" ry="180" fill="url(#fireCore)" class="lava-glow" filter="url(#emberBlur)"/>
+  <ellipse cx="220" cy="880" rx="340" ry="130" fill="url(#fireCore)" class="lava-glow" opacity="0.55" filter="url(#emberBlur)"/>
+
+  <!-- 左侧沉渊哥特尖塔剪影 -->
+  <g fill="#0b0910" opacity="0.94">
+    <polygon points="85,960 85,540 120,415 155,540 155,960"/>
+    <polygon points="180,960 180,620 206,520 232,620 232,960"/>
+    <rect x="40" y="640" width="230" height="320"/>
+    <rect x="114" y="545" width="12" height="34" rx="6" fill="#fb923c" opacity="0.65"/>
+    <rect x="201" y="632" width="10" height="28" rx="5" fill="#f43f5e" opacity="0.58"/>
+  </g>
+
+  <!-- 右侧沉堡主塔与火龙剪影 -->
+  <g fill="#0a080f" opacity="0.96">
+    <polygon points="1220,960 1220,510 1290,370 1360,510 1360,960"/>
+    <polygon points="1385,960 1385,565 1435,455 1485,565 1485,960"/>
+    <rect x="1165" y="600" width="380" height="360"/>
+    <rect x="1283" y="535" width="14" height="44" rx="7" fill="#fb923c" opacity="0.72"/>
+  </g>
+
+  <!-- 盘踞火龙剪影与龙翼 -->
+  <g class="wing" fill="#0d0a13">
+    <path d="M1325 445 C1395 340 1495 300 1575 345 C1510 385 1465 430 1445 485 C1408 465 1372 458 1325 445 Z"/>
+    <path d="M1332 455 C1420 398 1500 402 1558 446 C1490 468 1442 496 1412 528 Z" opacity="0.82"/>
+  </g>
+  <g fill="#0a080f">
+    <path d="M1265 415 Q1295 385 1330 412 Q1352 440 1338 492 Q1322 525 1296 518 Q1286 468 1265 415 Z"/>
+    <path d="M1248 410 L1275 398 L1284 416 L1254 424 Z"/>
+    <circle cx="1272" cy="409" r="3.2" fill="#fde047"/>
+  </g>
+
+  <!-- 龙息火焰弧流 -->
+  <g class="flame-breath">
+    <path d="M1255 416 Q1135 426 1015 392 Q1125 462 1255 426 Z" fill="url(#flameArc)" filter="url(#emberBlur)"/>
+    <path d="M1256 418 Q1155 426 1075 406 Q1150 444 1256 423 Z" fill="#fef08a" opacity="0.75"/>
+  </g>
+
+  <!-- 升腾余烬火星 -->
+  <g class="ember-1" fill="#fde047">
+    <circle cx="1180" cy="790" r="2.8"/><circle cx="1360" cy="830" r="2.2"/><circle cx="240" cy="820" r="2.4"/>
+    <circle cx="1460" cy="710" r="2"/>
+  </g>
+  <g class="ember-2" fill="#fb923c">
+    <circle cx="1090" cy="860" r="3"/><circle cx="1290" cy="750" r="2.5"/><circle cx="160" cy="770" r="2.6"/>
+    <circle cx="960" cy="880" r="2"/>
+  </g>
+  <g class="ember-3" fill="#f43f5e">
+    <circle cx="1240" cy="890" r="2.4"/><circle cx="1410" cy="860" r="2.2"/><circle cx="330" cy="870" r="2"/>
+  </g>
+</svg>

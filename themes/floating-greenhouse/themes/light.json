@@ -1,0 +1,37 @@
+{
+  "id": "floating-greenhouse-daylight",
+  "label": "Floating Greenhouse",
+  "mode": "light",
+  "seeds": {
+    "background": "#eaf2ea",
+    "foreground": "#1b3326",
+    "primary": "#15803d",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#0f766e",
+    "sidebar": "#e1ece1e6",
+    "card": "#f7fbf7",
+    "homeGlow": "#4ade8026",
+    "border": "#8db09990",
+    "cardBorder": "#b8d0bf99",
+    "link": "#0369a1",
+    "success": "#15803d",
+    "warning": "#b45309",
+    "error": "#b91c1c"
+  },
+  "syntax": {
+    "comment": "#5b7a67",
+    "keyword": "#0f766e",
+    "string": "#15803d",
+    "function": "#0369a1",
+    "number": "#b45309",
+    "variable": "#1b3326",
+    "className": "#7c3aed"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/greenhouse-daylight.svg",
+      "rendering": "pixelated",
+      "opacity": 0.82
+    }
+  }
+}

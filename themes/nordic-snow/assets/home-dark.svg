@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nsdSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1522"/>
+      <stop offset="55%" stop-color="#142133"/>
+      <stop offset="100%" stop-color="#141b26"/>
+    </linearGradient>
+    <linearGradient id="auroraA" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#5eead4" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#818cf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .aurora { animation: wave 14s ease-in-out infinite alternate; }
+      .a2 { animation-delay: -6s; animation-duration: 18s; }
+      .snow { animation: fall 15s linear infinite; }
+      .s2 { animation-delay: -7s; animation-duration: 20s; }
+      @keyframes wave {
+        0% { transform: translate(-24px, 0) scaleY(0.95); opacity: 0.72; }
+        100% { transform: translate(28px, -12px) scaleY(1.06); opacity: 0.96; }
+      }
+      @keyframes fall {
+        0% { transform: translate(0, -16px); opacity: 0.15; }
+        50% { transform: translate(16px, 28px); opacity: 0.75; }
+        100% { transform: translate(0, 74px); opacity: 0.1; }
+      }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#nsdSky)"/>
+  <path class="aurora" d="M-40 240 Q320 110 740 220 T1640 160 L1640 390 Q1160 320 740 370 T-40 420 Z" fill="url(#auroraA)"/>
+  <path class="aurora a2" d="M-40 160 Q480 280 960 150 T1640 230 L1640 360 Q1120 270 760 320 T-40 310 Z" fill="url(#auroraA)" opacity="0.65"/>
+  <path d="M0 540 L260 400 L480 485 L760 385 L1060 495 L1340 415 L1600 505 L1600 900 L0 900 Z" fill="#182436" opacity="0.88"/>
+  <path d="M0 610 L320 510 L650 580 L1020 505 L1390 570 L1600 535 L1600 900 L0 900 Z" fill="#141b26"/>
+  <g fill="#e2f1ff">
+    <circle class="snow" cx="210" cy="150" r="2.2"/>
+    <circle class="snow s2" cx="460" cy="230" r="1.8"/>
+    <circle class="snow" cx="890" cy="140" r="2.4"/>
+    <circle class="snow s2" cx="1210" cy="200" r="2"/>
+    <circle class="snow" cx="1420" cy="160" r="2.3"/>
+  </g>
+</svg>

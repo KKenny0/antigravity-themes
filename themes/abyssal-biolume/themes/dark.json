@@ -1,0 +1,37 @@
+{
+  "id": "abyssal-biolume-dark",
+  "label": "Abyssal Biolume",
+  "mode": "dark",
+  "seeds": {
+    "background": "#040d18",
+    "foreground": "#e2f5fb",
+    "primary": "#22d3ee",
+    "primaryForeground": "#031a24",
+    "codeForeground": "#67e8f9",
+    "sidebar": "#030a13e0",
+    "card": "#09192b",
+    "homeGlow": "#22d3ee2b",
+    "border": "#1b446190",
+    "cardBorder": "#163852a0",
+    "link": "#f472b6",
+    "success": "#2dd4bf",
+    "warning": "#facc15",
+    "error": "#fb7185"
+  },
+  "syntax": {
+    "comment": "#527894",
+    "keyword": "#c084fc",
+    "string": "#5eead4",
+    "function": "#38bdf8",
+    "number": "#f472b6",
+    "variable": "#e2f5fb",
+    "className": "#67e8f9"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/abyssal-biolume.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}

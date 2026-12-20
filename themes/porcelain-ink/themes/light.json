@@ -1,0 +1,37 @@
+{
+  "id": "porcelain-ink-light",
+  "label": "Porcelain Ink",
+  "mode": "light",
+  "seeds": {
+    "background": "#f5f3ec",
+    "foreground": "#1b2432",
+    "primary": "#1d4ed8",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#1e40af",
+    "sidebar": "#edeae0e8",
+    "card": "#fbfaf6",
+    "homeGlow": "#2563eb1c",
+    "border": "#a4adbc88",
+    "cardBorder": "#d0d5dd99",
+    "link": "#0284c7",
+    "success": "#0f766e",
+    "warning": "#b45309",
+    "error": "#c81e1e"
+  },
+  "syntax": {
+    "comment": "#66748a",
+    "keyword": "#1d4ed8",
+    "string": "#0f766e",
+    "function": "#4338ca",
+    "number": "#c81e1e",
+    "variable": "#1b2432",
+    "className": "#0369a1"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/porcelain-day.svg",
+      "rendering": "auto",
+      "opacity": 0.82
+    }
+  }
+}

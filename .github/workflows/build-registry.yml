@@ -1,0 +1,32 @@
+name: Build Theme Registry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'themes/**'
+      - 'scripts/build-registry.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build .agtheme archives and registry.json
+        run: node scripts/build-registry.mjs
+      - name: Commit updated registry & archives
+        run: |
+          if [ -n "$(git status --porcelain registry.json dist/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add registry.json dist/
+            git commit -m "chore(registry): rebuild theme archives and index"
+            git push
+          fi

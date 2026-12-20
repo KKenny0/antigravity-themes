@@ -1,0 +1,33 @@
+name: 投稿主题 / Submit a Theme
+description: 不熟悉 Git PR？直接上传你导出的 .agtheme 压缩包或贴出主题仓库链接。
+title: "[Theme] "
+labels: ["theme-submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 主题名称 / Theme Name
+      placeholder: 例如：樱雪和纸 / Sakura Washi
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 简介与设计思路 / Description
+      placeholder: 简单说说这套主题的配色、氛围或灵感来源
+    validations:
+      required: true
+  - type: textarea
+    id: package
+    attributes:
+      label: 主题包链接或附件 / .agtheme Package or Repo Link
+      description: 可以在 Antigravity Studio「宿主主题」里点击导出 .agtheme，直接把文件拖到这里上传，或贴出你的 GitHub 主题仓库地址。
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 预览截图 / Screenshots
+      description: 拖入 1~2 张在 Antigravity App 或 Studio 主题工坊里的截图
+    validations:
+      required: false

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="inkNight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070c14"/>
+      <stop offset="55%" stop-color="#0d1726"/>
+      <stop offset="100%" stop-color="#132236"/>
+    </linearGradient>
+    <radialGradient id="moonHalo" cx="82%" cy="18%" r="28%">
+      <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#070c14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nightFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c4b75" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0b1320" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="nightNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#182b47" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#070c14" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="nightMist" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <style>
+    .mist-a { animation: driftA 24s ease-in-out infinite; }
+    .mist-b { animation: driftB 30s ease-in-out -10s infinite; }
+    .star { animation: pulse 4.5s ease-in-out infinite; }
+    @keyframes driftA {
+      0%, 100% { transform: translateX(-30px); }
+      50% { transform: translateX(38px); }
+    }
+    @keyframes driftB {
+      0%, 100% { transform: translateX(36px); }
+      50% { transform: translateX(-32px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.9; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mist-a, .mist-b, .star { animation: none; }
+    }
+  </style>
+
+  <rect width="1600" height="960" fill="url(#inkNight)"/>
+  <rect width="1600" height="960" fill="url(#moonHalo)"/>
+  <circle cx="1312" cy="172" r="34" fill="#dbeafe" opacity="0.82"/>
+
+  <g class="star" fill="#bfdbfe">
+    <circle cx="240" cy="140" r="1.8"/><circle cx="520" cy="96" r="1.5"/><circle cx="880" cy="168" r="1.6"/>
+    <circle cx="1090" cy="112" r="2"/><circle cx="1480" cy="240" r="1.6"/>
+  </g>
+
+  <!-- 远山青墨 -->
+  <path d="M-40 615 Q210 435 450 535 T1010 475 T1640 530 L1640 960 L-40 960 Z" fill="url(#nightFar)"/>
+  <ellipse class="mist-a" cx="560" cy="610" rx="540" ry="64" fill="#60a5fa" opacity="0.12" filter="url(#nightMist)"/>
+
+  <!-- 中景墨岚 -->
+  <path d="M-40 725 Q300 565 620 660 T1260 605 T1640 665 L1640 960 L-40 960 Z" fill="#13233a" opacity="0.82"/>
+  <ellipse class="mist-b" cx="1140" cy="725" rx="560" ry="56" fill="#93c5fd" opacity="0.11" filter="url(#nightMist)"/>
+
+  <!-- 近景深墨山影 -->
+  <path d="M-40 830 Q240 725 490 795 T1090 765 T1640 795 L1640 960 L-40 960 Z" fill="url(#nightNear)"/>
+</svg>

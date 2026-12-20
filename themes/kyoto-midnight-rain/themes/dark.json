@@ -1,0 +1,37 @@
+{
+  "id": "kyoto-midnight-rain-dark",
+  "label": "Kyoto Midnight Rain",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0c0e17",
+    "foreground": "#ece7df",
+    "primary": "#f59e0b",
+    "primaryForeground": "#1a1206",
+    "codeForeground": "#fbbf24",
+    "sidebar": "#090b13e0",
+    "card": "#151826",
+    "homeGlow": "#f59e0b2e",
+    "border": "#363c5488",
+    "cardBorder": "#2a304799",
+    "link": "#f472b6",
+    "success": "#4ade80",
+    "warning": "#fbbf24",
+    "error": "#fb7185"
+  },
+  "syntax": {
+    "comment": "#6b7394",
+    "keyword": "#f472b6",
+    "string": "#fcd34d",
+    "function": "#fb923c",
+    "number": "#fda4af",
+    "variable": "#ece7df",
+    "className": "#38bdf8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/kyoto-rain.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}

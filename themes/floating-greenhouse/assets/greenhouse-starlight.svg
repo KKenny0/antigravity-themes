@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060d14"/>
+      <stop offset="58%" stop-color="#0b1822"/>
+      <stop offset="100%" stop-color="#10252c"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .star-a { animation: twinkle 3.2s ease-in-out infinite; }
+    .star-b { animation: twinkle 4.4s ease-in-out -1.8s infinite; }
+    .firefly-a { animation: flyA 6.2s ease-in-out infinite; }
+    .firefly-b { animation: flyB 7.8s ease-in-out -2.6s infinite; }
+    .island { animation: bob 7.5s ease-in-out infinite; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @keyframes flyA {
+      0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+      50% { transform: translate(8px, -10px); opacity: 1; }
+    }
+    @keyframes flyB {
+      0%, 100% { transform: translate(0, 0); opacity: 0.35; }
+      50% { transform: translate(-10px, -8px); opacity: 0.95; }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .star-a, .star-b, .firefly-a, .firefly-b, .island { animation: none; }
+    }
+  </style>
+
+  <rect width="320" height="192" fill="url(#nightSky)"/>
+
+  <!-- 像素弯月 -->
+  <rect x="262" y="18" width="12" height="12" fill="#fef3c7"/>
+  <rect x="266" y="18" width="8" height="8" fill="#060d14"/>
+
+  <!-- 闪烁像素星辰 -->
+  <g class="star-a" fill="#a7f3d0">
+    <rect x="28" y="20" width="2" height="2"/><rect x="92" y="34" width="2" height="2"/>
+    <rect x="184" y="24" width="2" height="2"/><rect x="230" y="48" width="2" height="2"/>
+  </g>
+  <g class="star-b" fill="#fde68a">
+    <rect x="54" y="52" width="2" height="2"/><rect x="148" y="18" width="2" height="2"/>
+    <rect x="292" y="46" width="2" height="2"/><rect x="18" y="78" width="2" height="2"/>
+  </g>
+
+  <!-- 右下星夜发光温室岛 -->
+  <g class="island" transform="translate(204 82)">
+    <rect x="18" y="10" width="44" height="4" fill="#1f4d4a"/>
+    <rect x="12" y="14" width="56" height="4" fill="#2c6b66"/>
+    <rect x="14" y="18" width="52" height="26" fill="#fef3c7" opacity="0.24"/>
+    <rect x="22" y="24" width="36" height="18" fill="#fbbf24" opacity="0.3"/>
+    <rect x="12" y="18" width="4" height="28" fill="#1f4d4a"/>
+    <rect x="64" y="18" width="4" height="28" fill="#1f4d4a"/>
+    <rect x="38" y="14" width="4" height="32" fill="#2c6b66"/>
+    <!-- 温室灯光与剪影植物 -->
+    <rect x="34" y="20" width="12" height="4" fill="#fde68a"/>
+    <rect x="18" y="28" width="10" height="14" fill="#10b981"/>
+    <rect x="48" y="26" width="12" height="16" fill="#34d399"/>
+    <!-- 暗夜浮岛 -->
+    <rect x="4" y="46" width="72" height="6" fill="#059669"/>
+    <rect x="8" y="52" width="64" height="6" fill="#3b2f2f"/>
+    <rect x="16" y="58" width="48" height="6" fill="#2c2427"/>
+    <rect x="26" y="64" width="28" height="6" fill="#211b1e"/>
+    <rect x="34" y="70" width="12" height="6" fill="#171316"/>
+    <rect x="10" y="52" width="4" height="20" fill="#10b981"/>
+    <rect x="66" y="52" width="4" height="24" fill="#34d399"/>
+  </g>
+
+  <!-- 左侧小浮岛 -->
+  <g class="island" transform="translate(26 118)">
+    <rect x="4" y="12" width="32" height="4" fill="#059669"/>
+    <rect x="8" y="16" width="24" height="4" fill="#3b2f2f"/>
+    <rect x="14" y="20" width="12" height="4" fill="#262023"/>
+    <rect x="14" y="4" width="10" height="8" fill="#10b981"/>
+    <rect x="18" y="2" width="4" height="4" fill="#fde047"/>
+  </g>
+
+  <!-- 萤火虫 -->
+  <g class="firefly-a" fill="#fde047">
+    <rect x="184" y="114" width="3" height="3"/><rect x="288" y="106" width="3" height="3"/>
+    <rect x="52" y="106" width="2" height="2"/>
+  </g>
+  <g class="firefly-b" fill="#6ee7b7">
+    <rect x="218" y="74" width="3" height="3"/><rect x="74" y="142" width="3" height="3"/>
+    <rect x="268" y="158" width="2" height="2"/>
+  </g>
+</svg>

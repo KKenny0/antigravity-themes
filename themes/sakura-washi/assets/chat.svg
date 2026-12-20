@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="swGlowL" cx="8%" cy="18%" r="42%">
+      <stop offset="0%" stop-color="#f5c6d2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#faf5f2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="swGlowR" cx="92%" cy="76%" r="40%">
+      <stop offset="0%" stop-color="#e8d0dc" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#faf5f2" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .petal { animation: drift 16s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .p2 { animation-delay: -5s; animation-duration: 19s; }
+      .p3 { animation-delay: -11s; animation-duration: 22s; }
+      @keyframes drift {
+        0% { transform: translate(0px, -14px) rotate(-10deg); opacity: 0.25; }
+        50% { transform: translate(22px, 28px) rotate(18deg); opacity: 0.62; }
+        100% { transform: translate(0px, -14px) rotate(-10deg); opacity: 0.25; }
+      }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#faf5f2"/>
+  <rect width="1600" height="900" fill="url(#swGlowL)"/>
+  <rect width="1600" height="900" fill="url(#swGlowR)"/>
+  <g fill="#e59eb0">
+    <ellipse class="petal" cx="140" cy="190" rx="10" ry="5.5"/>
+    <ellipse class="petal p2" cx="240" cy="540" rx="8" ry="4.5"/>
+    <ellipse class="petal p3" cx="1430" cy="240" rx="11" ry="6"/>
+    <ellipse class="petal p2" cx="1360" cy="640" rx="9" ry="5"/>
+    <ellipse class="petal p3" cx="165" cy="760" rx="7" ry="4"/>
+  </g>
+</svg>

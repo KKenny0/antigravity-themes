@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="lcSkyL" cx="12%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#b7d0f7" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#eff1f5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lcSkyR" cx="90%" cy="82%" r="42%">
+      <stop offset="0%" stop-color="#d4cff4" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#eff1f5" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .cloud { animation: glide 26s ease-in-out infinite alternate; }
+      .c2 { animation-delay: -10s; animation-duration: 32s; }
+      @keyframes glide {
+        0% { transform: translateX(-18px); }
+        100% { transform: translateX(22px); }
+      }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#eff1f5"/>
+  <rect width="1600" height="900" fill="url(#lcSkyL)"/>
+  <rect width="1600" height="900" fill="url(#lcSkyR)"/>
+  <g fill="#ffffff" fill-opacity="0.55">
+    <ellipse class="cloud" cx="170" cy="240" rx="150" ry="44"/>
+    <ellipse class="cloud c2" cx="1430" cy="310" rx="170" ry="48"/>
+    <ellipse class="cloud" cx="1410" cy="700" rx="140" ry="38"/>
+  </g>
+</svg>

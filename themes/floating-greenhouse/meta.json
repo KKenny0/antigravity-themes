@@ -1,0 +1,12 @@
+{
+  "label_zh": "浮空温室",
+  "display_name_zh": "浮空温室",
+  "display_name_en": "Floating Greenhouse",
+  "description_zh": "像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。",
+  "description_en": "16-bit pixel floating greenhouse in Light and Dark: drifting clouds by day, fireflies by night.",
+  "tags": [
+    "dual",
+    "pixel",
+    "animated"
+  ]
+}

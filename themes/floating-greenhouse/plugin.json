@@ -1,0 +1,9 @@
+{
+  "name": "floating-greenhouse",
+  "displayName": "浮空温室 · Floating Greenhouse",
+  "description": "像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。",
+  "version": "1.0.0",
+  "author": {
+    "name": "Antigravity Studio"
+  }
+}

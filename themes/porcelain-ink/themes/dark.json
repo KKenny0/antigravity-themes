@@ -1,0 +1,37 @@
+{
+  "id": "porcelain-ink-dark",
+  "label": "Porcelain Ink",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0b1018",
+    "foreground": "#e8edf5",
+    "primary": "#60a5fa",
+    "primaryForeground": "#07152b",
+    "codeForeground": "#93c5fd",
+    "sidebar": "#080c13e0",
+    "card": "#131c29",
+    "homeGlow": "#60a5fa28",
+    "border": "#33476690",
+    "cardBorder": "#253650a0",
+    "link": "#38bdf8",
+    "success": "#2dd4bf",
+    "warning": "#fbbf24",
+    "error": "#f87171"
+  },
+  "syntax": {
+    "comment": "#6e84a3",
+    "keyword": "#60a5fa",
+    "string": "#5eead4",
+    "function": "#93c5fd",
+    "number": "#fca5a5",
+    "variable": "#e8edf5",
+    "className": "#38bdf8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/porcelain-night.svg",
+      "rendering": "auto",
+      "opacity": 0.88
+    }
+  }
+}
