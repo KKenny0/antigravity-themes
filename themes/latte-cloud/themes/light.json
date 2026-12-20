@@ -9,18 +9,18 @@
     "primaryForeground": "#ffffff",
     "codeForeground": "#3c52a8",
     "sidebar": "#e6e9efe8",
-    "card": "#ffffff",
+    "card": "#f4f7fdee",
     "homeGlow": "#7ea6f533",
     "border": "#9ca4b866",
-    "cardBorder": "#ccd2e099",
+    "cardBorder": "#bfc9e488",
     "link": "#2563c9",
     "success": "#267a45",
     "warning": "#b46212",
     "error": "#c9344f",
     "sidebarStrong": "#dde1eae8",
-    "cardStrong": "#ffffff",
+    "cardStrong": "#eef2fd",
     "borderStrong": "#828ba299",
-    "cardBorderStrong": "#aeb6ca99"
+    "cardBorderStrong": "#9eaed4aa"
   },
   "syntax": {
     "comment": "#6c7388",

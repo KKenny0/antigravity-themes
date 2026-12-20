@@ -2,9 +2,9 @@
   "name": "matcha-mist",
   "displayName": "抹茶晨雾 · Matcha Mist",
   "description": "米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
-    "name": "Antigravity Studio",
+    "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
   }
 }
