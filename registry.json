@@ -1,18 +1,18 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T10:42:07.494Z",
+  "generated_at": "2026-12-20T11:50:31.705Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "contributors": [
     {
       "rank": 1,
       "id": "yuzhiqiang1993",
-      "name": "Antigravity Studio",
+      "name": "yuzhiqiang1993",
       "github": "yuzhiqiang1993",
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
-      "theme_count": 9,
+      "theme_count": 10,
       "downloads": 0,
-      "score": 975,
+      "score": 1100,
       "themes": [
         "sakura-washi-ca7795f4",
         "latte-cloud-4fc6a70a",
@@ -20,6 +20,7 @@
         "nordic-snow-1ad724f4",
         "floating-greenhouse-a5df1555",
         "porcelain-ink-ee73972c",
+        "iron-pink-90adab86",
         "kyoto-midnight-rain-0f63387e",
         "abyssal-biolume-dc40e06a",
         "sunken-dragon-e141d72c"
@@ -39,9 +40,9 @@
       "display_name_zh": "樱雪和纸",
       "description": "Warm washi paper with soft sakura branches overhead, inspired by Rosé Pine Dawn.",
       "description_zh": "暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
-        "name": "Antigravity Studio",
+        "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
         "github": "yuzhiqiang1993",
         "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
@@ -60,8 +61,8 @@
       "cover_rendering": "auto",
       "cover_background": "#faf5f2",
       "archive_path": "dist/sakura-washi-ca7795f4.agtheme",
-      "sha256": "6eb585138c1dbd5404a9f2e87d6bdb5d5f5f90b97d46ac4e948a762bc98cc288",
-      "size_bytes": 54158,
+      "sha256": "3dfcc5b390485d9f6c46d8a93c3235d2e3c89cfaa32ac2e5f8862c90773ef06a",
+      "size_bytes": 54152,
       "downloads": 0,
       "variants": [
         {
@@ -72,7 +73,7 @@
           "has_wallpaper": true,
           "preview": {
             "background": "#faf5f2",
-            "surface": "#fffdfc",
+            "surface": "#fdf1f4ee",
             "sidebar": "#f3eae5e8",
             "primary": "#a83e58",
             "foreground": "#3c2d31"
@@ -384,6 +385,75 @@
             "sidebar": "#edeae0e8",
             "primary": "#1d4ed8",
             "foreground": "#1b2432"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iron-pink-90adab86",
+      "uid": "yuzhiqiang1993/iron-pink",
+      "slug": "iron-pink",
+      "legacy_id": "iron-pink",
+      "author_key": "yuzhiqiang1993",
+      "source_path": "themes/iron-pink",
+      "name": "iron-pink-90adab86",
+      "display_name": "Iron Pink",
+      "display_name_zh": "猛男粉",
+      "description": "High-contrast tactical pink in Light and Dark: obsidian & cool porcelain shells paired with electric hot pink, icy cyan accents, and an animated mecha prism wallpaper.",
+      "description_zh": "硬核反差猛男粉日夜双模式：暗夜钛黑与冷瓷白骨架配高纯度电光猛男粉与冰青撞色，附机甲棱晶动态壁纸。",
+      "version": "1.0.0",
+      "author": {
+        "name": "Antigravity Studio",
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
+      },
+      "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/iron-pink",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dual",
+        "pink",
+        "cyber",
+        "dark",
+        "light"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "cover_path": "themes/iron-pink/assets/home-light.svg",
+      "cover_rendering": "auto",
+      "cover_background": "#f8f4f7",
+      "archive_path": "dist/iron-pink-90adab86.agtheme",
+      "sha256": "81c0f34bcff7bef090c228746244310260b48e921ffa82c5b4cb43008e2c4085",
+      "size_bytes": 11733,
+      "downloads": 0,
+      "variants": [
+        {
+          "id": "iron-pink-dark-90adab86",
+          "label": "Iron Pink",
+          "label_zh": "猛男粉",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#0f0c12",
+            "surface": "#19141f",
+            "sidebar": "#0b090ee8",
+            "primary": "#ff4d94",
+            "foreground": "#f5eef3"
+          }
+        },
+        {
+          "id": "iron-pink-light-90adab86",
+          "label": "Iron Pink",
+          "label_zh": "猛男粉",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#f8f4f7",
+            "surface": "#ffffff",
+            "sidebar": "#efe7eeea",
+            "primary": "#d61f69",
+            "foreground": "#1c1622"
           }
         }
       ]
