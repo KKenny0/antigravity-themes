@@ -8,9 +8,12 @@ const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), 
 const THEMES_ROOT = path.join(REPO_ROOT, 'themes');
 const DIST_ROOT = path.join(REPO_ROOT, 'dist');
 const REGISTRY_PATH = path.join(REPO_ROOT, 'registry.json');
-const REPO_URL = 'https://github.com/yuzhiqiang1993/antigravity-themes';
+const REPO_SLUG = 'yuzhiqiang1993/antigravity-themes';
+const REPO_URL = `https://github.com/${REPO_SLUG}`;
+const JSDELIVR_STATS_URL = `https://data.jsdelivr.com/v1/stats/packages/gh/${REPO_SLUG}@main/files?period=year`;
 
 const CHECK_ONLY = process.argv.includes('--check');
+const SKIP_STATS = process.argv.includes('--no-stats') || CHECK_ONLY;
 
 const MAX_MANIFEST_BYTES = 32 * 1024;
 const MAX_THEME_JSON_BYTES = 64 * 1024;
@@ -279,7 +282,128 @@ function collectPackFiles(packDir) {
   return files;
 }
 
-function processThemePack(packId) {
+function extractGitHubHandle(rawUrl, explicitHandle) {
+  const cleanedExplicit = String(explicitHandle || '')
+    .trim()
+    .replace(/^@+/, '');
+  if (/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(cleanedExplicit)) {
+    return cleanedExplicit;
+  }
+  const urlStr = String(rawUrl || '').trim();
+  const match = urlStr.match(/^https?:\/\/(?:www\.)?github\.com\/([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)(?:\/|$|\?)/i);
+  return match ? match[1] : '';
+}
+
+function resolveAuthor(manifest, meta) {
+  const rawAuthor = manifest.author;
+  const name =
+    (typeof rawAuthor === 'string' ? rawAuthor : rawAuthor?.name) ||
+    meta.author_name ||
+    'Community';
+  const rawUrl =
+    (typeof rawAuthor === 'object' && rawAuthor?.url) ||
+    meta.author_url ||
+    '';
+  const github = extractGitHubHandle(
+    rawUrl,
+    (typeof rawAuthor === 'object' && rawAuthor?.github) || meta.author_github || '',
+  );
+  const url = String(rawUrl || '').trim() || (github ? `https://github.com/${github}` : '');
+  const avatar =
+    String((typeof rawAuthor === 'object' && rawAuthor?.avatar) || meta.author_avatar || '').trim() ||
+    (github ? `https://avatars.githubusercontent.com/${github}?s=64` : '');
+  return {
+    name: String(name).trim() || 'Community',
+    url,
+    github,
+    avatar,
+  };
+}
+
+async function fetchJsDelivrDownloads() {
+  const map = new Map();
+  if (SKIP_STATS) return map;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const resp = await fetch(JSDELIVR_STATS_URL, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'antigravity-themes-registry-builder' },
+    });
+    if (!resp.ok) return map;
+    const rows = await resp.json();
+    if (!Array.isArray(rows)) return map;
+    for (const row of rows) {
+      const name = String(row?.name || '');
+      const m = name.match(/^\/?dist\/([a-z0-9-]+)\.agtheme$/i);
+      const total = Number(row?.hits?.total || 0);
+      if (m && Number.isFinite(total) && total > 0) {
+        map.set(m[1].toLowerCase(), Math.round(total));
+      }
+    }
+  } catch {
+    // 统计接口不可达时静默降级为 0，不阻断索引生成
+  } finally {
+    clearTimeout(timer);
+  }
+  return map;
+}
+
+function buildContributorsLeaderboard(themes) {
+  const buckets = new Map();
+  for (const theme of themes) {
+    const author = theme.author || {};
+    const key = (author.github || author.name || 'community').toLowerCase();
+    let bucket = buckets.get(key);
+    if (!bucket) {
+      bucket = {
+        id: key,
+        name: author.name || 'Community',
+        github: author.github || '',
+        url: author.url || '',
+        avatar_url: author.avatar || '',
+        theme_count: 0,
+        dual_count: 0,
+        downloads: 0,
+        themes: [],
+      };
+      buckets.set(key, bucket);
+    }
+    if (!bucket.url && author.url) bucket.url = author.url;
+    if (!bucket.avatar_url && author.avatar) bucket.avatar_url = author.avatar;
+    if (!bucket.github && author.github) bucket.github = author.github;
+    bucket.theme_count += 1;
+    if (theme.has_light && theme.has_dark) bucket.dual_count += 1;
+    bucket.downloads += Number(theme.downloads || 0);
+    bucket.themes.push(theme.id);
+  }
+
+  const list = Array.from(buckets.values()).map((b) => ({
+    rank: 0,
+    id: b.id,
+    name: b.name,
+    github: b.github,
+    url: b.url,
+    avatar_url: b.avatar_url,
+    theme_count: b.theme_count,
+    downloads: b.downloads,
+    score: b.theme_count * 100 + b.dual_count * 25 + b.downloads,
+    themes: b.themes,
+  }));
+
+  list.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    if (b.theme_count !== a.theme_count) return b.theme_count - a.theme_count;
+    return a.name.localeCompare(b.name);
+  });
+
+  list.forEach((item, idx) => {
+    item.rank = idx + 1;
+  });
+  return list;
+}
+
+function processThemePack(packId, downloadStats) {
   const errors = [];
   if (!/^[a-z0-9][a-z0-9-]{1,62}$/.test(packId)) {
     errors.push(`Pack directory ID "${packId}" must be kebab-case lowercase (2..63 chars)`);
@@ -436,14 +560,12 @@ function processThemePack(packId) {
     fs.writeFileSync(path.join(DIST_ROOT, `${packId}.agtheme`), zipBuf);
   }
 
-  const authorObj =
-    typeof manifest.author === 'string'
-      ? { name: manifest.author, url: '' }
-      : { name: manifest.author?.name || '', url: manifest.author?.url || '' };
+  const authorObj = resolveAuthor(manifest, meta);
   const repoUrl =
     typeof manifest.repository === 'string'
       ? manifest.repository
       : manifest.repository?.url || REPO_URL;
+  const downloads = downloadStats.get(packId.toLowerCase()) || 0;
 
   const entry = {
     id: packId,
@@ -453,10 +575,7 @@ function processThemePack(packId) {
     description: meta.description_en || manifest.description || '',
     description_zh: meta.description_zh || '',
     version: manifest.version || '1.0.0',
-    author: {
-      name: authorObj.name || 'Community',
-      url: authorObj.url || '',
-    },
+    author: authorObj,
     homepage: manifest.homepage || `${REPO_URL}/tree/main/themes/${packId}`,
     repository: repoUrl,
     tags: Array.isArray(meta.tags) ? meta.tags : Array.isArray(manifest.tags) ? manifest.tags : [],
@@ -469,16 +588,18 @@ function processThemePack(packId) {
     archive_path: `dist/${packId}.agtheme`,
     sha256,
     size_bytes: zipBuf.length,
+    downloads,
     variants,
   };
   return { errors: [], entry };
 }
 
-function main() {
+async function main() {
   if (!fs.existsSync(THEMES_ROOT)) {
     console.error('Missing themes/ directory');
     process.exit(1);
   }
+  const downloadStats = await fetchJsDelivrDownloads();
   const dirNames = fs
     .readdirSync(THEMES_ROOT)
     .filter((d) => !d.startsWith('.') && fs.statSync(path.join(THEMES_ROOT, d)).isDirectory());
@@ -495,7 +616,7 @@ function main() {
   const themes = [];
   let hasFailure = false;
   for (const id of dirNames) {
-    const res = processThemePack(id);
+    const res = processThemePack(id, downloadStats);
     if (res.errors.length > 0) {
       hasFailure = true;
       console.error(`✗ ${id}:`);
@@ -512,6 +633,8 @@ function main() {
     process.exit(1);
   }
 
+  const contributors = buildContributorsLeaderboard(themes);
+
   if (!CHECK_ONLY) {
     // 清理已被移除的主题遗留 .agtheme
     const activeSet = new Set(themes.map((t) => `${t.id}.agtheme`));
@@ -524,13 +647,14 @@ function main() {
       schema_version: 1,
       generated_at: new Date().toISOString(),
       repository: REPO_URL,
+      contributors,
       themes,
     };
     fs.writeFileSync(REGISTRY_PATH, `${JSON.stringify(registry, null, 2)}\n`, 'utf8');
-    console.log(`\nWrote registry.json with ${themes.length} themes.`);
+    console.log(`\nWrote registry.json with ${themes.length} themes and ${contributors.length} contributors.`);
   } else {
-    console.log(`\nValidated ${themes.length} themes (check-only mode).`);
+    console.log(`\nValidated ${themes.length} themes and ${contributors.length} contributors (check-only mode).`);
   }
 }
 
-main();
+await main();

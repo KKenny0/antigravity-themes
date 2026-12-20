@@ -21,6 +21,8 @@ themes/my-theme/
 
 ### `plugin.json` 示例
 
+在 `author.url` 中填入你的 GitHub 主页地址后，Antigravity Studio 主题广场会自动展示你的头像、作者名片链接，并将你的作品计入**创作者榜**。
+
 ```json
 {
   "name": "my-theme",

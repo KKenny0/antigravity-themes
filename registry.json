@@ -1,7 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T08:49:26.910Z",
+  "generated_at": "2026-12-20T09:41:19.860Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+  "contributors": [
+    {
+      "rank": 1,
+      "id": "yuzhiqiang1993",
+      "name": "Antigravity Studio",
+      "github": "yuzhiqiang1993",
+      "url": "https://github.com/yuzhiqiang1993",
+      "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
+      "theme_count": 9,
+      "downloads": 0,
+      "score": 975,
+      "themes": [
+        "sakura-washi",
+        "latte-cloud",
+        "matcha-mist",
+        "nordic-snow",
+        "floating-greenhouse",
+        "porcelain-ink",
+        "kyoto-midnight-rain",
+        "abyssal-biolume",
+        "sunken-dragon"
+      ]
+    }
+  ],
   "themes": [
     {
       "id": "sakura-washi",
@@ -13,7 +37,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/sakura-washi",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -29,8 +55,9 @@
       "cover_rendering": "auto",
       "cover_background": "#faf5f2",
       "archive_path": "dist/sakura-washi.agtheme",
-      "sha256": "cb4cbbf418cac16902a39e1f6310787f98b5d5b16dfa14b1a5ebbc203ba6f3c8",
-      "size_bytes": 54074,
+      "sha256": "babf10311f603b5cb41801fdd6bab075df5f49d7143b38664b5e834e4d45e670",
+      "size_bytes": 54106,
+      "downloads": 0,
       "variants": [
         {
           "id": "sakura-washi-light",
@@ -58,7 +85,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/latte-cloud",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -74,8 +103,9 @@
       "cover_rendering": "auto",
       "cover_background": "#eff1f5",
       "archive_path": "dist/latte-cloud.agtheme",
-      "sha256": "cf9c2d7c26da8df7d31df4204f4ebd88ef2c749e9c78d776407fc6cd59e93665",
-      "size_bytes": 21302,
+      "sha256": "1b843c9d275cfd61019bd662a33ec24e30bfd9976f8b67b8bc88116af94c44c2",
+      "size_bytes": 21335,
+      "downloads": 0,
       "variants": [
         {
           "id": "latte-cloud-light",
@@ -103,7 +133,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/matcha-mist",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -119,8 +151,9 @@
       "cover_rendering": "auto",
       "cover_background": "#f5f2e6",
       "archive_path": "dist/matcha-mist.agtheme",
-      "sha256": "51539b5d7cf2f4c9beced632f0ddfcba0918ebac3b467495f474f1b64959c568",
-      "size_bytes": 60278,
+      "sha256": "c5a570d51be54050fc494887f9f4a7f692f72795e670dd6e91f3c028cc4529c8",
+      "size_bytes": 60311,
+      "downloads": 0,
       "variants": [
         {
           "id": "matcha-mist-light",
@@ -148,7 +181,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/nordic-snow",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -165,8 +200,9 @@
       "cover_rendering": "auto",
       "cover_background": "#f6f8fb",
       "archive_path": "dist/nordic-snow.agtheme",
-      "sha256": "9fc8d8594bed7e0833a9b2630dd2de303182a9816dd262517aa5fc33317b80f3",
-      "size_bytes": 24952,
+      "sha256": "850bfaf1963a453236adef2be49daf6a2794819469a82c7efba00017276192a2",
+      "size_bytes": 24988,
+      "downloads": 0,
       "variants": [
         {
           "id": "nordic-snow-dark",
@@ -208,7 +244,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/floating-greenhouse",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -224,8 +262,9 @@
       "cover_rendering": "pixelated",
       "cover_background": "#eaf2ea",
       "archive_path": "dist/floating-greenhouse.agtheme",
-      "sha256": "030eba033a638065b292ffd76cc8bb048928e7af5a32bf6ede31b88bfe78835f",
-      "size_bytes": 3967,
+      "sha256": "1a4facec05d21ae932fbda38578ec70f21df76bb9d7e9506b8fe05a0ee0e5d9c",
+      "size_bytes": 3989,
+      "downloads": 0,
       "variants": [
         {
           "id": "floating-greenhouse-starlight",
@@ -267,7 +306,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/porcelain-ink",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -283,8 +324,9 @@
       "cover_rendering": "auto",
       "cover_background": "#f5f3ec",
       "archive_path": "dist/porcelain-ink.agtheme",
-      "sha256": "8a38ebfac4b0d30c39982eca470e6bedcfadbd40d04b3d3d327352ee9c972220",
-      "size_bytes": 3513,
+      "sha256": "56c955d1975dd40f215cc7db260cf08d0a0f92b975b6b1b2577fbd10dfcf29de",
+      "size_bytes": 3528,
+      "downloads": 0,
       "variants": [
         {
           "id": "porcelain-ink-dark",
@@ -326,7 +368,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/kyoto-midnight-rain",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -342,8 +386,9 @@
       "cover_rendering": "auto",
       "cover_background": "#0c0e17",
       "archive_path": "dist/kyoto-midnight-rain.agtheme",
-      "sha256": "c51b1c6de64888a48214205ae64fe00c06747d3e0c21973ca4b0f301968a7f2f",
-      "size_bytes": 3493,
+      "sha256": "edec6c216c053cef2ebf97477adc31ffa7c3dccfade8e3d3a9e58ff9be177c71",
+      "size_bytes": 3521,
+      "downloads": 0,
       "variants": [
         {
           "id": "kyoto-midnight-rain-dark",
@@ -371,7 +416,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/abyssal-biolume",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -387,8 +434,9 @@
       "cover_rendering": "auto",
       "cover_background": "#040d18",
       "archive_path": "dist/abyssal-biolume.agtheme",
-      "sha256": "7fbf8aefac3d30bfa1e585c2278bbd507ca23e806e15f7242e91f553b1223853",
-      "size_bytes": 2760,
+      "sha256": "9701ac12d7ecb04eb772b41bb53daebb5f72221742137ead87f6c2571112b39a",
+      "size_bytes": 2795,
+      "downloads": 0,
       "variants": [
         {
           "id": "abyssal-biolume-dark",
@@ -416,7 +464,9 @@
       "version": "1.0.0",
       "author": {
         "name": "Antigravity Studio",
-        "url": ""
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
       },
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/sunken-dragon",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
@@ -432,8 +482,9 @@
       "cover_rendering": "auto",
       "cover_background": "#131117",
       "archive_path": "dist/sunken-dragon.agtheme",
-      "sha256": "3f315e797604e13c3e6ce9c7a879a746ff2c422d374e718d32de6368cc9da43f",
-      "size_bytes": 2664,
+      "sha256": "e6a2538c26ec67642d5b3b878575e31f68aedfd23b8e2b6261d6e832be4bd93a",
+      "size_bytes": 2691,
+      "downloads": 0,
       "variants": [
         {
           "id": "sunken-dragon-dark",
