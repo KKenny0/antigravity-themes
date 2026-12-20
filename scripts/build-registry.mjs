@@ -13,8 +13,12 @@ import {
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const THEMES_ROOT = path.join(REPO_ROOT, 'themes');
 const DIST_ROOT = path.join(REPO_ROOT, 'dist');
+const I18N_ROOT = path.join(REPO_ROOT, 'i18n');
 const REGISTRY_PATH = path.join(REPO_ROOT, 'registry.json');
 const README_PATH = path.join(REPO_ROOT, 'README.md');
+// 严格白名单：仅允许中文（zh-CN）与英文（en），杜绝其他未支持语种混入主题包与社区索引
+const ALLOWED_LOCALES = new Set(['en', 'zh-CN']);
+const INLINE_REGISTRY_LOCALES = ALLOWED_LOCALES;
 const REPO_SLUG = 'yuzhiqiang1993/antigravity-themes';
 const REPO_URL = `https://github.com/${REPO_SLUG}`;
 const SUBMIT_URL = `${REPO_URL}/issues/new?template=submit-theme.yml`;
@@ -135,6 +139,117 @@ function isReservedLabel(label, mode) {
 
 function isOpaqueHex(v) {
   return typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v.trim());
+}
+
+/**
+ * 规范化主题语言键并强制校验仅允许中文（zh-CN）或英文（en）。
+ * 兼容 zh / zh-CN / zh-Hans -> "zh-CN"，en / en-US / en-GB -> "en"；其余语种返回空串。
+ */
+function normalizeLocaleTag(raw) {
+  const cleaned = String(raw || '')
+    .trim()
+    .replace(/[.@:].*$/, '')
+    .replaceAll('_', '-')
+    .toLowerCase();
+  const primary = cleaned.split('-')[0];
+  if (primary === 'zh') return 'zh-CN';
+  if (primary === 'en') return 'en';
+  return '';
+}
+
+function sanitizeLocaleEntry(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const displayName = String(raw.displayName ?? raw.display_name ?? '').trim().slice(0, 120);
+  const description = String(raw.description ?? '').trim().slice(0, 400);
+  const rawLabels = raw.labels && typeof raw.labels === 'object' ? raw.labels : null;
+  const labels = {};
+  if (rawLabels) {
+    for (const key of Object.keys(rawLabels).sort()) {
+      const ck = String(key).trim();
+      const cv = String(rawLabels[key] || '').trim().slice(0, 120);
+      if (ck && cv) labels[ck] = cv;
+    }
+  }
+  const out = {};
+  if (displayName) out.displayName = displayName;
+  if (description) out.description = description;
+  if (Object.keys(labels).length > 0) out.labels = labels;
+  return Object.keys(out).length > 0 ? out : null;
+}
+
+function mergeLocaleEntry(base, overlay) {
+  const out = { ...(base || {}) };
+  if (overlay?.displayName) out.displayName = overlay.displayName;
+  if (overlay?.description) out.description = overlay.description;
+  if (overlay?.labels && Object.keys(overlay.labels).length > 0) {
+    out.labels = { ...(base?.labels || {}), ...overlay.labels };
+  }
+  return out;
+}
+
+/**
+ * 合并 manifest.i18n、meta.i18n 与旧版 meta.json 扁平字段（display_name_en/zh、description_en/zh、label_zh），
+ * 生成规范化 BCP 47 i18n 字典，确保写入 .agtheme/plugin.json 后全语种离线可用。
+ */
+function buildNormalizedPackI18n(manifest, meta, variants, slug, errors) {
+  const merged = {};
+  const addEntry = (rawLocale, rawEntry) => {
+    const tag = normalizeLocaleTag(rawLocale);
+    if (!tag || !ALLOWED_LOCALES.has(tag)) {
+      errors.push(`Unsupported locale key in i18n: "${rawLocale}" (only Chinese "zh-CN" and English "en" are allowed)`);
+      return;
+    }
+    const clean = sanitizeLocaleEntry(rawEntry);
+    if (!clean) return;
+    merged[tag] = merged[tag] ? mergeLocaleEntry(merged[tag], clean) : clean;
+  };
+
+  // 1. 基础英文条目（来源于 meta.*_en 或 manifest 根字段 + 变体 label）
+  const baseDisplayEn = String(meta.display_name_en || manifest.displayName || slug).trim();
+  const baseDescEn = String(meta.description_en || manifest.description || '').trim();
+  const enLabels = {};
+  for (const v of variants) {
+    if (v.label) enLabels[v.mode] = v.label;
+  }
+  addEntry('en', { displayName: baseDisplayEn, description: baseDescEn, labels: enLabels });
+
+  // 2. 兼容旧版 meta.json 扁平中文字段
+  if (meta.display_name_zh || meta.description_zh || meta.label_zh) {
+    const zhLabels = {};
+    if (meta.label_zh) {
+      for (const v of variants) zhLabels[v.mode] = String(meta.label_zh).trim();
+    }
+    addEntry('zh-CN', {
+      displayName: meta.display_name_zh || meta.label_zh || '',
+      description: meta.description_zh || '',
+      labels: zhLabels,
+    });
+  }
+
+  // 3. 合并 plugin.json 与 meta.json 中的标准 i18n 字典（支持任意国家/地区语种）
+  if (manifest.i18n && typeof manifest.i18n === 'object') {
+    for (const [loc, entry] of Object.entries(manifest.i18n)) {
+      addEntry(loc, entry);
+    }
+  }
+  if (meta.i18n && typeof meta.i18n === 'object') {
+    for (const [loc, entry] of Object.entries(meta.i18n)) {
+      addEntry(loc, entry);
+    }
+  }
+
+  // 按 key 排序输出确定性对象
+  const sorted = {};
+  for (const key of Object.keys(merged).sort()) {
+    sorted[key] = merged[key];
+  }
+  return sorted;
+}
+
+function getLocaleVariantLabel(i18n, locale, mode) {
+  const entry = i18n?.[locale];
+  if (!entry) return '';
+  return String(entry.labels?.[mode] || entry.labels?.['*'] || entry.displayName || '').trim();
 }
 
 function validateWallpaper(packDir, relSrc, errors) {
@@ -747,6 +862,7 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
     });
   }
 
+  const i18n = buildNormalizedPackI18n(manifest, meta, variants, slug, errors);
   if (errors.length > 0) return { errors };
 
   const repoUrl =
@@ -768,6 +884,7 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
       candidate,
       manifest,
       meta,
+      i18n,
       authorObj,
       authorKey,
       identity,
@@ -786,14 +903,18 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
 }
 
 /**
- * 若不同主题包在同一明暗模式下使用了相同的宿主下拉框 label（如两位作者都叫 "Sakura"），
+ * 若不同主题包在同一明暗模式下使用了相同的宿主下拉框 label（覆盖全部已声明语种），
  * 为碰撞项追加作者后缀，避免在 Antigravity App 下拉框内被宿主合并覆盖。
  */
 function disambiguateCollidingLabels(parsedPacks) {
-  const enOwners = new Map();
-  const zhOwners = new Map();
-  const addOwner = (map, key, uid) => {
+  const ownersByLocale = new Map();
+  const addOwner = (locale, key, uid) => {
     if (!key) return;
+    let map = ownersByLocale.get(locale);
+    if (!map) {
+      map = new Map();
+      ownersByLocale.set(locale, map);
+    }
     let set = map.get(key);
     if (!set) {
       set = new Set();
@@ -804,9 +925,11 @@ function disambiguateCollidingLabels(parsedPacks) {
 
   for (const p of parsedPacks) {
     for (const v of p.variants) {
-      addOwner(enOwners, `${v.mode}:${v.label.trim().toLowerCase()}`, p.identity.uid);
-      if (v.label_zh) {
-        addOwner(zhOwners, `${v.mode}:${v.label_zh.trim().toLowerCase()}`, p.identity.uid);
+      addOwner('en', `${v.mode}:${v.label.trim().toLowerCase()}`, p.identity.uid);
+      for (const locale of Object.keys(p.i18n || {})) {
+        if (locale === 'en') continue;
+        const lbl = getLocaleVariantLabel(p.i18n, locale, v.mode);
+        if (lbl) addOwner(locale, `${v.mode}:${lbl.toLowerCase()}`, p.identity.uid);
       }
     }
   }
@@ -815,15 +938,26 @@ function disambiguateCollidingLabels(parsedPacks) {
     const suffix = p.authorObj.github ? `(@${p.authorObj.github})` : `(${p.authorObj.name})`;
     p.variants.forEach((v, idx) => {
       const enKey = `${v.mode}:${v.label.trim().toLowerCase()}`;
-      if ((enOwners.get(enKey)?.size || 0) > 1) {
+      if ((ownersByLocale.get('en')?.get(enKey)?.size || 0) > 1) {
         v.label = `${v.label} ${suffix}`;
         p.variantDocs[idx].label = v.label;
-      }
-      if (v.label_zh) {
-        const zhKey = `${v.mode}:${v.label_zh.trim().toLowerCase()}`;
-        if ((zhOwners.get(zhKey)?.size || 0) > 1) {
-          v.label_zh = `${v.label_zh} ${suffix}`;
+        if (p.i18n.en) {
+          p.i18n.en.labels = { ...(p.i18n.en.labels || {}), [v.mode]: v.label };
         }
+      }
+      for (const locale of Object.keys(p.i18n || {})) {
+        if (locale === 'en') continue;
+        const lbl = getLocaleVariantLabel(p.i18n, locale, v.mode);
+        if (!lbl) continue;
+        const locKey = `${v.mode}:${lbl.toLowerCase()}`;
+        if ((ownersByLocale.get(locale)?.get(locKey)?.size || 0) > 1) {
+          const nextLbl = `${lbl} ${suffix}`;
+          p.i18n[locale].labels = { ...(p.i18n[locale].labels || {}), [v.mode]: nextLbl };
+          if (locale === 'zh-CN') v.label_zh = nextLbl;
+        }
+      }
+      if (!v.label_zh) {
+        v.label_zh = getLocaleVariantLabel(p.i18n, 'zh-CN', v.mode);
       }
     });
   }
@@ -834,6 +968,7 @@ function finalizeThemePack(parsed) {
     candidate,
     manifest,
     meta,
+    i18n,
     authorObj,
     authorKey,
     identity,
@@ -849,12 +984,22 @@ function finalizeThemePack(parsed) {
     downloads,
   } = parsed;
 
-  // 在打包产物内部注入规范化唯一标识（不修改仓库源文件），确保安装到 ~/.gemini/config/plugins/ 零覆盖
+  const canonicalDisplayEn = i18n.en?.displayName || manifest.displayName || candidate.slug;
+  const canonicalDescEn = i18n.en?.description || manifest.description || '';
+  const canonicalDisplayZh = i18n['zh-CN']?.displayName || '';
+  const canonicalDescZh = i18n['zh-CN']?.description || '';
+
+  // 在打包产物内部注入规范化唯一标识与完整多语言 i18n 字典（不修改仓库源文件），
+  // 确保安装到 ~/.gemini/config/plugins/ 后既零覆盖，又支持离线随 Studio 切换任意语言。
   const packagedManifest = {
     ...manifest,
     name: identity.installId,
+    displayName: canonicalDisplayEn,
+    description: canonicalDescEn,
     studioUid: identity.uid,
     studioSlug: candidate.slug,
+    tags: Array.isArray(meta.tags) ? meta.tags : Array.isArray(manifest.tags) ? manifest.tags : [],
+    i18n,
   };
   const overrides = new Map();
   overrides.set('plugin.json', Buffer.from(`${JSON.stringify(packagedManifest, null, 2)}\n`, 'utf8'));
@@ -875,6 +1020,14 @@ function finalizeThemePack(parsed) {
     fs.writeFileSync(path.join(DIST_ROOT, `${identity.installId}.agtheme`), zipBuf);
   }
 
+  // 主索引内联 en + zh-CN（高频零额外请求），其余语种输出到独立静态语言包 i18n/<locale>.json 按需拉取
+  const inlineI18n = {};
+  for (const locale of Object.keys(i18n)) {
+    if (INLINE_REGISTRY_LOCALES.has(locale)) {
+      inlineI18n[locale] = i18n[locale];
+    }
+  }
+
   const entry = {
     id: identity.installId,
     uid: identity.uid,
@@ -883,10 +1036,11 @@ function finalizeThemePack(parsed) {
     author_key: authorKey,
     source_path: candidate.sourcePath,
     name: identity.installId,
-    display_name: meta.display_name_en || manifest.displayName || candidate.slug,
-    display_name_zh: meta.display_name_zh || '',
-    description: meta.description_en || manifest.description || '',
-    description_zh: meta.description_zh || '',
+    display_name: canonicalDisplayEn,
+    display_name_zh: canonicalDisplayZh,
+    description: canonicalDescEn,
+    description_zh: canonicalDescZh,
+    i18n: inlineI18n,
     version: manifest.version || '1.0.0',
     author: authorObj,
     homepage: manifest.homepage || `${REPO_URL}/tree/main/${candidate.sourcePath}`,
@@ -904,7 +1058,51 @@ function finalizeThemePack(parsed) {
     downloads,
     variants,
   };
-  return { errors: [], entry };
+  return { errors: [], entry, fullI18n: i18n };
+}
+
+/** 按语种聚合所有主题的静态语言补丁并写出至 i18n/<locale>.json，供客户端按需拉取。 */
+function buildLocalePatchFiles(finalizedPacks) {
+  const byLocale = new Map();
+  for (const pack of finalizedPacks) {
+    const uid = pack.entry.uid;
+    const fullI18n = pack.fullI18n || {};
+    for (const [locale, entry] of Object.entries(fullI18n)) {
+      if (locale === 'en') continue;
+      let bucket = byLocale.get(locale);
+      if (!bucket) {
+        bucket = {};
+        byLocale.set(locale, bucket);
+      }
+      bucket[uid] = entry;
+    }
+  }
+  const locales = Array.from(byLocale.keys()).sort();
+  if (!CHECK_ONLY) {
+    fs.mkdirSync(I18N_ROOT, { recursive: true });
+    const activeFiles = new Set(locales.map((loc) => `${loc}.json`));
+    for (const existing of fs.readdirSync(I18N_ROOT)) {
+      if (existing.endsWith('.json') && !activeFiles.has(existing)) {
+        fs.unlinkSync(path.join(I18N_ROOT, existing));
+      }
+    }
+    const generatedAt = new Date().toISOString();
+    for (const locale of locales) {
+      const sortedThemes = {};
+      const bucket = byLocale.get(locale);
+      for (const uid of Object.keys(bucket).sort()) {
+        sortedThemes[uid] = bucket[uid];
+      }
+      const doc = {
+        schema_version: 1,
+        locale,
+        generated_at: generatedAt,
+        themes: sortedThemes,
+      };
+      fs.writeFileSync(path.join(I18N_ROOT, `${locale}.json`), `${JSON.stringify(doc, null, 2)}\n`, 'utf8');
+    }
+  }
+  return locales;
 }
 
 async function main() {
@@ -964,7 +1162,7 @@ async function main() {
       continue;
     }
     themes.push(res.entry);
-    finalizedPacks.push({ ...parsed, entry: res.entry });
+    finalizedPacks.push({ ...parsed, entry: res.entry, fullI18n: res.fullI18n });
     console.log(
       `✓ ${res.entry.uid} -> ${res.entry.id} (${res.entry.variants.length} variant${res.entry.variants.length > 1 ? 's' : ''}, ${(res.entry.size_bytes / 1024).toFixed(1)} KB, sha256=${res.entry.sha256.slice(0, 12)})`,
     );
@@ -974,6 +1172,7 @@ async function main() {
     process.exit(1);
   }
 
+  const availableLocales = buildLocalePatchFiles(finalizedPacks);
   const contributors = buildContributorsLeaderboard(themes);
 
   if (PR_REPORT_PATH) {
@@ -997,11 +1196,12 @@ async function main() {
       schema_version: 2,
       generated_at: new Date().toISOString(),
       repository: REPO_URL,
+      available_locales: availableLocales,
       contributors,
       themes,
     };
     fs.writeFileSync(REGISTRY_PATH, `${JSON.stringify(registry, null, 2)}\n`, 'utf8');
-    console.log(`\nWrote registry.json (schema v2) with ${themes.length} themes and ${contributors.length} contributors.`);
+    console.log(`\nWrote registry.json (schema v2) with ${themes.length} themes, ${contributors.length} contributors, and ${availableLocales.length} locale pack(s): ${availableLocales.join(', ') || 'none'}.`);
 
     if (!SKIP_README) {
       const readmeUpdated = updateReadmeSections(README_PATH, {

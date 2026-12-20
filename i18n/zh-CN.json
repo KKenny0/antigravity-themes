@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "locale": "zh-CN",
+  "generated_at": "2026-12-20T14:56:08.519Z",
+  "themes": {
+    "yuzhiqiang1993/abyssal-biolume": {
+      "displayName": "深渊荧光",
+      "description": "深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。",
+      "labels": {
+        "dark": "深渊荧光"
+      }
+    },
+    "yuzhiqiang1993/floating-greenhouse": {
+      "displayName": "浮空温室",
+      "description": "像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。",
+      "labels": {
+        "dark": "浮空温室",
+        "light": "浮空温室"
+      }
+    },
+    "yuzhiqiang1993/iron-pink": {
+      "displayName": "猛男粉",
+      "description": "硬核反差猛男粉日夜双模式：暗夜钛黑与冷瓷白骨架配高纯度电光猛男粉与冰青撞色，附机甲棱晶动态壁纸。",
+      "labels": {
+        "dark": "猛男粉",
+        "light": "猛男粉"
+      }
+    },
+    "yuzhiqiang1993/kyoto-midnight-rain": {
+      "displayName": "京都夜雨",
+      "description": "深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。",
+      "labels": {
+        "dark": "京都夜雨"
+      }
+    },
+    "yuzhiqiang1993/latte-cloud": {
+      "displayName": "拿铁云窗",
+      "description": "Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。",
+      "labels": {
+        "light": "拿铁云窗"
+      }
+    },
+    "yuzhiqiang1993/matcha-mist": {
+      "displayName": "抹茶晨雾",
+      "description": "米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。",
+      "labels": {
+        "light": "抹茶晨雾"
+      }
+    },
+    "yuzhiqiang1993/nordic-snow": {
+      "displayName": "初雪极境",
+      "description": "日夜双模式：白天是浅灰蓝的北欧雪岭，晚上切到深蓝极夜，带动态极光和落雪。",
+      "labels": {
+        "dark": "初雪极境",
+        "light": "初雪极境"
+      }
+    },
+    "yuzhiqiang1993/porcelain-ink": {
+      "displayName": "青花山岚",
+      "description": "水墨青花日夜双模式，白天是宣纸釉青，夜里是月下墨山，比较素净。",
+      "labels": {
+        "dark": "青花山岚",
+        "light": "青花山岚"
+      }
+    },
+    "yuzhiqiang1993/sakura-washi": {
+      "displayName": "樱雪和纸",
+      "description": "暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。",
+      "labels": {
+        "light": "樱雪和纸"
+      }
+    },
+    "yuzhiqiang1993/sunken-dragon": {
+      "displayName": "沉渊火龙",
+      "description": "偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。",
+      "labels": {
+        "dark": "沉渊火龙"
+      }
+    }
+  }
+}

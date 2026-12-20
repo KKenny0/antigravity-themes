@@ -72,28 +72,48 @@ themes/<github-handle>/<theme-slug>/
 ```json
 {
   "name": "your-theme-slug",
-  "displayName": "中文名 · English Name",
-  "description": "One-sentence description of the palette and atmosphere.",
+  "displayName": "English Name",
+  "description": "One-sentence English description of the palette and atmosphere.",
   "version": "1.0.0",
   "author": {
     "name": "Your Display Name",
     "url": "https://github.com/<github-handle>"
+  },
+  "i18n": {
+    "en": {
+      "displayName": "English Name",
+      "description": "One-sentence English description of the palette and atmosphere.",
+      "labels": { "light": "English Name", "dark": "English Name" }
+    },
+    "zh-CN": {
+      "displayName": "中文展示名",
+      "description": "一句自然简短的中文风格说明。",
+      "labels": { "light": "中文预设名", "dark": "中文预设名" }
+    }
   }
 }
 ```
 
+- **Allowed locales**: Only Chinese (`zh-CN`) and English (`en`) are allowed in `i18n`. Unsupported locale keys will be rejected by `build-registry.mjs --check`.
 - `version` MUST be valid SemVer (`major.minor.patch`, e.g. `1.0.0`). Bump it (e.g. `1.1.0`) when updating an existing theme so Studio users get update notifications.
 - `author.url` with a GitHub profile URL automatically links the creator's avatar, profile, and leaderboard entry in both `README.md` and Antigravity Studio.
 
-**`meta.json`** (recommended for bilingual users):
+**`meta.json`** (optional shortcut for tags & bilingual fields; merged automatically into the packaged `plugin.json.i18n` and `i18n/zh-CN.json`):
 
 ```json
 {
-  "label_zh": "中文预设名",
-  "display_name_zh": "中文展示名",
-  "display_name_en": "English Display Name",
-  "description_zh": "一句自然简短的中文风格说明。",
-  "description_en": "One concise English sentence describing the theme.",
+  "i18n": {
+    "en": {
+      "displayName": "English Display Name",
+      "description": "One concise English sentence describing the theme.",
+      "labels": { "light": "English Display Name", "dark": "English Display Name" }
+    },
+    "zh-CN": {
+      "displayName": "中文展示名",
+      "description": "一句自然简短的中文风格说明。",
+      "labels": { "light": "中文预设名", "dark": "中文预设名" }
+    }
+  },
   "tags": ["dual", "dark", "light"]
 }
 ```
@@ -130,5 +150,5 @@ themes/<github-handle>/<theme-slug>/
    node scripts/build-registry.mjs --check
    ```
 2. Visually inspect your wallpapers (e.g., render SVGs to PNG with `rsvg-convert` or headless Chrome) and verify contrast ratios with a script.
-3. **DO NOT edit or commit `dist/*.agtheme`, `registry.json`, or auto-generated `README.md` sections in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json`, refresh the `README.md` creator wall & gallery, and purge CDN cache after merge.
+3. **DO NOT edit or commit `dist/*.agtheme`, `i18n/*.json`, `registry.json`, or auto-generated `README.md` sections in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json` and `i18n/`, refresh the `README.md` creator wall & gallery, and purge CDN cache after merge.
 4. Reference existing dual-mode themes such as `themes/iron-pink/` or `themes/nordic-snow/` when in doubt.

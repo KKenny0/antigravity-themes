@@ -24,14 +24,18 @@ jobs:
           node-version: '22'
       - name: Build .agtheme archives, registry.json & README creator wall
         run: node scripts/build-registry.mjs
-      - name: Commit updated registry, archives & README
+      - name: Commit updated registry, archives, i18n packs & README
         run: |
-          if [ -n "$(git status --porcelain registry.json dist/ README.md)" ]; then
+          if [ -n "$(git status --porcelain registry.json dist/ i18n/ README.md)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add registry.json dist/ README.md
-            git commit -m "chore(registry): rebuild theme archives, index and creator wall"
+            git add registry.json dist/ i18n/ README.md
+            git commit -m "chore(registry): rebuild theme archives, index, i18n packs and creator wall"
             git push
           fi
-      - name: Purge jsDelivr CDN cache for registry.json
-        run: curl -fsS https://purge.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main/registry.json || true
+      - name: Purge jsDelivr CDN cache for registry.json and i18n packs
+        run: |
+          curl -fsS https://purge.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main/registry.json || true
+          for f in i18n/*.json; do
+            [ -f "$f" ] && curl -fsS "https://purge.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main/$f" || true
+          done

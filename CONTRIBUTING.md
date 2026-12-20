@@ -72,18 +72,27 @@ themes/<your-github-handle>/<theme-slug>/
 }
 ```
 
-#### `meta.json` 示例（中英双语展示）
+#### `meta.json` 示例（仅允许中英文 `en` / `zh-CN`）
 
 ```json
 {
-  "label_zh": "我的主题",
-  "display_name_zh": "我的主题",
-  "display_name_en": "My Theme",
-  "description_zh": "一句简短自然的中文说明。",
-  "description_en": "Short English description for your theme.",
+  "i18n": {
+    "en": {
+      "displayName": "My Theme",
+      "description": "Short English description for your theme.",
+      "labels": { "light": "My Theme", "dark": "My Theme" }
+    },
+    "zh-CN": {
+      "displayName": "我的主题",
+      "description": "一句简短自然的中文说明。",
+      "labels": { "light": "我的主题", "dark": "我的主题" }
+    }
+  },
   "tags": ["dual", "light", "dark"]
 }
 ```
+
+> 多语言键仅接受中文（`zh-CN`）与英文（`en`），其他语种键会在 CI 校验阶段报错；未提供中文时默认以英文展示。构建时会自动把规范化的 `i18n` 写入 `.agtheme` 内的 `plugin.json`，让主题在 Studio 中离线随语言切换。
 
 ---
 
@@ -109,7 +118,7 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
 node scripts/build-registry.mjs --check
 ```
 
-PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要**手动修改 `dist/*.agtheme`、`registry.json` 或 `README.md` 自动生成区块。合并到 `main` 后，GitHub Actions 会自动重新打包、更新索引、刷新 README 创作者榜与画廊，并清理 CDN 缓存。
+PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要**手动修改 `dist/*.agtheme`、`i18n/*.json`、`registry.json` 或 `README.md` 自动生成区块。合并到 `main` 后，GitHub Actions 会自动重新打包、更新索引与静态语言包、刷新 README 创作者榜与画廊，并清理 CDN 缓存。
 
 ---
 
