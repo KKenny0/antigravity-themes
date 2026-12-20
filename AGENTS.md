@@ -1,0 +1,134 @@
+# AGENTS.md — AI Assistant Guide for Antigravity Themes
+
+This file is written for AI coding agents (Antigravity, Claude Code, Codex, Cursor, OpenCode, etc.) working with **Antigravity Themes**. Follow the exact procedures below when a user asks you to **browse/install themes** or **design and contribute a new theme PR**.
+
+---
+
+## 1. Repository Facts
+
+- **Purpose**: Official community theme registry for **Antigravity App** and **Antigravity Studio**.
+- **Registry Index**: `registry.json` (schema v2) lists all published themes, their SHA-256 digests, download URLs, variant previews, and contributor rankings.
+- **CDN Mirrors**:
+  - Primary: `https://cdn.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main/`
+  - Fallback: `https://raw.githubusercontent.com/yuzhiqiang1993/antigravity-themes/main/`
+- **Local Plugin Install Root**: `~/.gemini/config/plugins/<install-id>/`
+- **Validator & Builder**: `node scripts/build-registry.mjs --check` (Node 18+, zero npm dependencies).
+
+---
+
+## 2. How to Help Users Browse & Install a Theme
+
+When a user asks you to find or install an Antigravity theme without Antigravity Studio:
+
+1. **Fetch the catalog**:
+   - Read local `registry.json` (if inside this repo) or fetch `https://cdn.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main/registry.json`.
+2. **Present choices concisely**:
+   - Group by `has_light` / `has_dark`, `tags`, `display_name_zh` / `display_name`, and `description_zh` / `description`.
+3. **Download & verify integrity (MANDATORY)**:
+   - Download `<base>/<theme.archive_path>` (a standard ZIP file with `.agtheme` extension).
+   - Compute SHA-256 of the downloaded archive and verify it matches `theme.sha256`. **Abort immediately if the digest does not match.**
+4. **Extract safely**:
+   - Extract into `~/.gemini/config/plugins/<theme.id>/` (use `theme.id`, e.g. `iron-pink-90adab86`, not the bare slug, so themes from different authors never overwrite each other).
+   - Ensure the extracted files stay strictly inside the target directory (no path traversal / symlinks).
+   - Optional localization: if the user uses Chinese UI, you may set `plugin.json`'s `displayName` to `display_name_zh` and each `themes/*.json`'s `label` to `variants[].label_zh`.
+5. **Guide the user to apply**:
+   - Do **not** modify Antigravity App's active theme state file directly unless explicitly asked.
+   - Tell the user to select the theme under **Settings → Appearance → Preset** (or click **Apply** on the plugin card) and open **New chat** / Home to view wallpapers.
+
+---
+
+## 3. How to Design & Contribute a New Theme (PR Workflow)
+
+When a user asks you to create a new theme for this repository, follow every rule strictly so CI passes on the first run.
+
+### 3.1 Directory Layout (Namespaced)
+
+Place every community contribution under the author's GitHub handle namespace:
+
+```text
+themes/<github-handle>/<theme-slug>/
+├── plugin.json           # Required: manifest with SemVer and author GitHub URL
+├── meta.json             # Recommended: bilingual display names, descriptions, tags
+├── themes/
+│   ├── dark.json         # At least one dark or light variant (both strongly encouraged)
+│   └── light.json
+└── assets/               # Optional: SVG / WebP / PNG / JPEG wallpapers
+    ├── home-dark.svg
+    ├── home-light.svg
+    ├── chat-dark.svg
+    ├── chat-light.svg
+    ├── chat-column-dark.svg
+    └── chat-column-light.svg
+```
+
+- `<github-handle>`: lowercase alphanumeric and hyphens (`1..39` chars), must match `author.url` (`https://github.com/<github-handle>`).
+- `<theme-slug>`: lowercase kebab-case (`2..63` chars, e.g. `cyber-sakura`).
+- **Pure theme pack only**: do NOT include JS/TS scripts, hooks, MCP configs, or binaries.
+
+### 3.2 Required Metadata
+
+**`plugin.json`**:
+
+```json
+{
+  "name": "your-theme-slug",
+  "displayName": "中文名 · English Name",
+  "description": "One-sentence description of the palette and atmosphere.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Your Display Name",
+    "url": "https://github.com/<github-handle>"
+  }
+}
+```
+
+- `version` MUST be valid SemVer (`major.minor.patch`, e.g. `1.0.0`). Bump it (e.g. `1.1.0`) when updating an existing theme so Studio users get update notifications.
+- `author.url` with a GitHub profile URL automatically links the creator's avatar, profile, and leaderboard entry in both `README.md` and Antigravity Studio.
+
+**`meta.json`** (recommended for bilingual users):
+
+```json
+{
+  "label_zh": "中文预设名",
+  "display_name_zh": "中文展示名",
+  "display_name_en": "English Display Name",
+  "description_zh": "一句自然简短的中文风格说明。",
+  "description_en": "One concise English sentence describing the theme.",
+  "tags": ["dual", "dark", "light"]
+}
+```
+
+### 3.3 Theme Schema & Quality Gates (`themes/*.json`)
+
+- **Reserved Labels (FORBIDDEN)**: Never use `Default`, `Catppuccin`, `Everforest`, `Gruvbox Material`, `Default Light`, `Legacy Light`, `One Light`, `Solarized Light`, `Default Dark`, `Legacy Dark`, `Dracula`, `Monokai`, `Nord`, `One Dark Pro`, `Solarized Dark`, `Tokyo Night`, or `Vesper` as `label`.
+- **Core `seeds`** (MUST be opaque `#rgb` or `#rrggbb`, NO alpha):
+  - `background`, `foreground`, `primary`, `primaryForeground`, `codeForeground`
+- **Extra `seeds`** (optional, `#rrggbb` or `#rrggbbaa`):
+  - `sidebar`, `card`, `homeGlow`, `border`, `cardBorder`, `link`, `success`, `warning`, `error`, `sidebarStrong`, `cardStrong`, `borderStrong`, `cardBorderStrong`
+- **`syntax`** (optional Prism tokens, recommended to fill all 18 for polished code blocks):
+  - `comment`, `punctuation`, `property`, `deleted`, `inserted`, `tag`, `constant`, `number`, `string`, `attrName`, `builtin`, `operator`, `variable`, `attrValue`, `keyword`, `function`, `className`, `regex`
+- **WCAG Contrast Floor (verify programmatically before submitting)**:
+  - `foreground` on `background` and `card`: `>= 7.0:1` (at least `>= 4.5:1`)
+  - `primaryForeground` on `primary`: `>= 4.5:1`
+  - `codeForeground`, `link`, `success`, `warning`, `error` on `background` and `card`: `>= 4.5:1`
+  - `syntax.comment` on `background` and `card`: `>= 3.0:1` (recommended `>= 3.5:1`)
+
+### 3.4 Wallpaper Rules & Best Practices (`assets/*`)
+
+- **Allowed formats & limits**:
+  - `.svg` (`<= 512 KiB`): MUST have `<svg xmlns="http://www.w3.org/2000/svg">`. **FORBIDDEN**: `<script>`, `<foreignObject>`, `<iframe>`, `on*=` attributes, `javascript:`, `<!DOCTYPE ...[`, `<!ENTITY`, `@import`, or any external `http(s)://` URL. Pure CSS `@keyframes` is supported — always include `@media (prefers-reduced-motion: reduce)` to stop animations.
+  - `.webp`, `.png`, `.jpg`, `.jpeg` (`<= 4 MiB`): file magic bytes must match extension. No `.gif`.
+- **Slot composition guidance**:
+  - `home` (`1600x900`, `preserveAspectRatio="xMidYMid slice"`): Antigravity applies a vertical fade mask (`100%` at `0-12%`, `60%` at `35%`, `25%` at `55%`, `0%` at `85-100%`). Put hero artwork in the upper half (`y: 40-420`) and leave breathing room around the centered greeting & composer.
+  - `chat` (`1600x900`): Keep subtle and low-contrast — prose and thinking rows sit directly on top with no opaque bubbles.
+  - `chatColumn` (`800x900`, `preserveAspectRatio="none"`): Rendered with `object-fill` across the reading column; use stretch-safe horizontal gradients to cushion text readability without distorting geometry.
+
+### 3.5 Pre-PR Checklist & Prohibitions
+
+1. Run the official validator from the repo root:
+   ```bash
+   node scripts/build-registry.mjs --check
+   ```
+2. Visually inspect your wallpapers (e.g., render SVGs to PNG with `rsvg-convert` or headless Chrome) and verify contrast ratios with a script.
+3. **DO NOT edit or commit `dist/*.agtheme`, `registry.json`, or auto-generated `README.md` sections in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json`, refresh the `README.md` creator wall & gallery, and purge CDN cache after merge.
+4. Reference existing dual-mode themes such as `themes/iron-pink/` or `themes/nordic-snow/` when in doubt.

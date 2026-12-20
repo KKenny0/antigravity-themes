@@ -3,17 +3,38 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import {
+  OFFICIAL_AUTHOR_KEYS,
+  buildPrPreviewMarkdown,
+  updateReadmeSections,
+  writePrReportFile,
+} from './readme-renderer.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const THEMES_ROOT = path.join(REPO_ROOT, 'themes');
 const DIST_ROOT = path.join(REPO_ROOT, 'dist');
 const REGISTRY_PATH = path.join(REPO_ROOT, 'registry.json');
+const README_PATH = path.join(REPO_ROOT, 'README.md');
 const REPO_SLUG = 'yuzhiqiang1993/antigravity-themes';
 const REPO_URL = `https://github.com/${REPO_SLUG}`;
+const SUBMIT_URL = `${REPO_URL}/issues/new?template=submit-theme.yml`;
 const JSDELIVR_STATS_URL = `https://data.jsdelivr.com/v1/stats/packages/gh/${REPO_SLUG}@main/files?period=year`;
+const STUDIO_STATS_URL = process.env.ANTIGRAVITY_STUDIO_STATS_URL || 'https://studio.agycockpit.com/api/v1/themes/stats';
 
 const CHECK_ONLY = process.argv.includes('--check');
 const SKIP_STATS = process.argv.includes('--no-stats') || CHECK_ONLY;
+const SKIP_README = process.argv.includes('--no-readme');
+
+function readArgValue(flag) {
+  const idx = process.argv.indexOf(flag);
+  if (idx >= 0 && idx + 1 < process.argv.length) return process.argv[idx + 1];
+  const prefix = `${flag}=`;
+  const hit = process.argv.find((a) => a.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : '';
+}
+
+const PR_REPORT_PATH = readArgValue('--pr-report');
+const CHANGED_FILES_ARG = readArgValue('--changed-files');
 
 const MAX_MANIFEST_BYTES = 32 * 1024;
 const MAX_THEME_JSON_BYTES = 64 * 1024;
@@ -471,6 +492,36 @@ async function fetchJsDelivrDownloads() {
   return map;
 }
 
+async function fetchStudioThemeStats() {
+  const map = new Map();
+  if (SKIP_STATS || !STUDIO_STATS_URL || ['off', 'none', 'false', '0'].includes(STUDIO_STATS_URL.toLowerCase())) {
+    return map;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const resp = await fetch(STUDIO_STATS_URL, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'antigravity-themes-registry-builder' },
+    });
+    if (!resp.ok) return map;
+    const payload = await resp.json();
+    const rows = payload?.themes;
+    if (!rows || typeof rows !== 'object') return map;
+    for (const [uid, count] of Object.entries(rows)) {
+      const total = Number(count || 0);
+      if (Number.isFinite(total) && total > 0) {
+        map.set(String(uid).trim().toLowerCase(), Math.round(total));
+      }
+    }
+  } catch {
+    // 实时统计接口不可达时静默降级，不阻断索引构建
+  } finally {
+    clearTimeout(timer);
+  }
+  return map;
+}
+
 function buildContributorsLeaderboard(themes) {
   const buckets = new Map();
   for (const theme of themes) {
@@ -478,12 +529,16 @@ function buildContributorsLeaderboard(themes) {
     const key = theme.author_key || (author.github || author.name || 'community').toLowerCase();
     let bucket = buckets.get(key);
     if (!bucket) {
+      const isOfficial =
+        OFFICIAL_AUTHOR_KEYS.has(key.toLowerCase()) ||
+        (author.github && OFFICIAL_AUTHOR_KEYS.has(author.github.toLowerCase()));
       bucket = {
         id: key,
         name: author.name || 'Community',
         github: author.github || '',
         url: author.url || '',
         avatar_url: author.avatar || '',
+        is_official: Boolean(isOfficial),
         dual_count: 0,
         downloads: 0,
         themeSet: new Set(),
@@ -503,6 +558,8 @@ function buildContributorsLeaderboard(themes) {
 
   const list = Array.from(buckets.values()).map((b) => ({
     rank: 0,
+    community_rank: 0,
+    is_official: b.is_official,
     id: b.id,
     name: b.name,
     github: b.github,
@@ -516,17 +573,23 @@ function buildContributorsLeaderboard(themes) {
 
   list.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
+    if (b.downloads !== a.downloads) return b.downloads - a.downloads;
     if (b.theme_count !== a.theme_count) return b.theme_count - a.theme_count;
     return a.name.localeCompare(b.name);
   });
 
+  let communityCursor = 0;
   list.forEach((item, idx) => {
     item.rank = idx + 1;
+    if (!item.is_official) {
+      communityCursor += 1;
+      item.community_rank = communityCursor;
+    }
   });
   return list;
 }
 
-function parseThemeCandidate(candidate, downloadStats) {
+function parseThemeCandidate(candidate, downloadStats, studioStats) {
   const { packDir, sourcePath, slug, dirAuthor, isLegacyFlat } = candidate;
   const errors = [];
   if (!/^[a-z0-9][a-z0-9-]{1,62}$/.test(slug)) {
@@ -696,7 +759,8 @@ function parseThemeCandidate(candidate, downloadStats) {
     identity.legacyId && identity.legacyId.toLowerCase() !== identity.installId.toLowerCase()
       ? downloadStats.get(identity.legacyId.toLowerCase()) || 0
       : 0;
-  const downloads = currentDl + legacyDl;
+  const studioDl = studioStats.get(identity.uid.toLowerCase()) || 0;
+  const downloads = Math.max(currentDl + legacyDl, studioDl);
 
   return {
     errors: [],
@@ -848,7 +912,10 @@ async function main() {
     console.error('Missing themes/ directory');
     process.exit(1);
   }
-  const downloadStats = await fetchJsDelivrDownloads();
+  const [downloadStats, studioStats] = await Promise.all([
+    fetchJsDelivrDownloads(),
+    fetchStudioThemeStats(),
+  ]);
   const candidates = discoverThemeCandidates();
 
   const parsedPacks = [];
@@ -857,7 +924,7 @@ async function main() {
   let hasFailure = false;
 
   for (const candidate of candidates) {
-    const res = parseThemeCandidate(candidate, downloadStats);
+    const res = parseThemeCandidate(candidate, downloadStats, studioStats);
     if (res.errors.length > 0) {
       hasFailure = true;
       console.error(`✗ ${candidate.sourcePath}:`);
@@ -887,6 +954,7 @@ async function main() {
   disambiguateCollidingLabels(parsedPacks);
 
   const themes = [];
+  const finalizedPacks = [];
   for (const parsed of parsedPacks) {
     const res = finalizeThemePack(parsed);
     if (res.errors.length > 0) {
@@ -896,6 +964,7 @@ async function main() {
       continue;
     }
     themes.push(res.entry);
+    finalizedPacks.push({ ...parsed, entry: res.entry });
     console.log(
       `✓ ${res.entry.uid} -> ${res.entry.id} (${res.entry.variants.length} variant${res.entry.variants.length > 1 ? 's' : ''}, ${(res.entry.size_bytes / 1024).toFixed(1)} KB, sha256=${res.entry.sha256.slice(0, 12)})`,
     );
@@ -906,6 +975,15 @@ async function main() {
   }
 
   const contributors = buildContributorsLeaderboard(themes);
+
+  if (PR_REPORT_PATH) {
+    const changedFiles = CHANGED_FILES_ARG
+      ? CHANGED_FILES_ARG.split(/[\n,]/).map((s) => s.trim()).filter(Boolean)
+      : [];
+    const md = buildPrPreviewMarkdown(finalizedPacks, changedFiles);
+    writePrReportFile(path.resolve(PR_REPORT_PATH), md);
+    console.log(`Wrote PR preview report to ${PR_REPORT_PATH}.`);
+  }
 
   if (!CHECK_ONLY) {
     fs.mkdirSync(DIST_ROOT, { recursive: true });
@@ -924,6 +1002,17 @@ async function main() {
     };
     fs.writeFileSync(REGISTRY_PATH, `${JSON.stringify(registry, null, 2)}\n`, 'utf8');
     console.log(`\nWrote registry.json (schema v2) with ${themes.length} themes and ${contributors.length} contributors.`);
+
+    if (!SKIP_README) {
+      const readmeUpdated = updateReadmeSections(README_PATH, {
+        themes,
+        contributors,
+        submitUrl: SUBMIT_URL,
+      });
+      if (readmeUpdated) {
+        console.log('Updated README.md creator wall, hot rankings, and gallery.');
+      }
+    }
   } else {
     console.log(`\nValidated ${themes.length} themes and ${contributors.length} contributors (check-only mode).`);
   }

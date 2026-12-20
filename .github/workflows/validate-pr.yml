@@ -7,13 +7,63 @@ on:
       - 'scripts/**'
       - 'external.json'
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate themes, security & schemas
-        run: node scripts/build-registry.mjs --check
+      - name: Collect changed files
+        id: changed
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          FILES=$(git diff --name-only "$BASE_SHA"...HEAD | tr '\n' ',' | sed 's/,$//')
+          echo "files=$FILES" >> "$GITHUB_OUTPUT"
+      - name: Validate themes, security & generate PR preview report
+        run: |
+          node scripts/build-registry.mjs --check \
+            --pr-report /tmp/theme-pr-report.md \
+            --changed-files "${{ steps.changed.outputs.files }}"
+      - name: Publish PR preview summary to Job Summary
+        if: always() && hashFiles('/tmp/theme-pr-report.md') != ''
+        run: cat /tmp/theme-pr-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Post or update PR preview comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('node:fs');
+            const marker = '<!-- antigravity-theme-pr-preview -->';
+            const body = fs.readFileSync('/tmp/theme-pr-report.md', 'utf8');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+            }
