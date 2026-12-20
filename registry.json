@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T11:50:31.705Z",
+  "generated_at": "2026-12-20T11:54:05.922Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "contributors": [
     {
@@ -93,9 +93,9 @@
       "display_name_zh": "拿铁云窗",
       "description": "Soft misty grey palette inspired by Catppuccin Latte with sunny clouds, easy on the eyes.",
       "description_zh": "Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
-        "name": "Antigravity Studio",
+        "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
         "github": "yuzhiqiang1993",
         "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
@@ -114,8 +114,8 @@
       "cover_rendering": "auto",
       "cover_background": "#eff1f5",
       "archive_path": "dist/latte-cloud-4fc6a70a.agtheme",
-      "sha256": "2374cef49c507471de8823ddb11e388f2f0c3620cdc5ee42f850661ea9e51029",
-      "size_bytes": 21389,
+      "sha256": "6e9d4e751f48477de61e17fcf121c56732360e043818b75ccf242556e43282bc",
+      "size_bytes": 21382,
       "downloads": 0,
       "variants": [
         {
@@ -126,7 +126,7 @@
           "has_wallpaper": true,
           "preview": {
             "background": "#eff1f5",
-            "surface": "#ffffff",
+            "surface": "#f4f7fdee",
             "sidebar": "#e6e9efe8",
             "primary": "#4f5bd5",
             "foreground": "#383b52"
@@ -146,9 +146,9 @@
       "display_name_zh": "抹茶晨雾",
       "description": "Warm cream paper with misty bamboo groves, following Everforest Light for long reading sessions.",
       "description_zh": "米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
-        "name": "Antigravity Studio",
+        "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
         "github": "yuzhiqiang1993",
         "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
@@ -167,8 +167,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f5f2e6",
       "archive_path": "dist/matcha-mist-0c0fa1f6.agtheme",
-      "sha256": "523cdfe64a19b258302442f78d22a5c0e64870fdf16cedc218a3e6d4a4c0a033",
-      "size_bytes": 60362,
+      "sha256": "9d8027dbcaedfdc9fd0a64295f34d462fc6a3e04f5263f935f99572293dca0f9",
+      "size_bytes": 60352,
       "downloads": 0,
       "variants": [
         {
@@ -179,7 +179,7 @@
           "has_wallpaper": true,
           "preview": {
             "background": "#f5f2e6",
-            "surface": "#fcfaf2",
+            "surface": "#f5f8efee",
             "sidebar": "#ece8d8e8",
             "primary": "#3f6f46",
             "foreground": "#364035"
@@ -199,9 +199,9 @@
       "display_name_zh": "初雪极境",
       "description": "Light & Dark pair: pale Nordic snow ridges by day, animated aurora and snowfall by night.",
       "description_zh": "日夜双模式：白天是浅灰蓝的北欧雪岭，晚上切到深蓝极夜，带动态极光和落雪。",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
-        "name": "Antigravity Studio",
+        "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
         "github": "yuzhiqiang1993",
         "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
@@ -221,8 +221,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f6f8fb",
       "archive_path": "dist/nordic-snow-1ad724f4.agtheme",
-      "sha256": "9b20ad03fc59e05df89629b61ba8af6eb5e4c5283a1b49bd22f1aafb3029c66a",
-      "size_bytes": 25046,
+      "sha256": "2d1444696f083f9e3d2e8763b2fc2b8b8292064652f883d0c5839ee9af96a1a4",
+      "size_bytes": 25039,
       "downloads": 0,
       "variants": [
         {
@@ -247,7 +247,7 @@
           "has_wallpaper": true,
           "preview": {
             "background": "#f6f8fb",
-            "surface": "#ffffff",
+            "surface": "#f1f7fcee",
             "sidebar": "#ebf0f6ea",
             "primary": "#276382",
             "foreground": "#243242"
@@ -401,9 +401,9 @@
       "display_name_zh": "猛男粉",
       "description": "High-contrast tactical pink in Light and Dark: obsidian & cool porcelain shells paired with electric hot pink, icy cyan accents, and an animated mecha prism wallpaper.",
       "description_zh": "硬核反差猛男粉日夜双模式：暗夜钛黑与冷瓷白骨架配高纯度电光猛男粉与冰青撞色，附机甲棱晶动态壁纸。",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
-        "name": "Antigravity Studio",
+        "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
         "github": "yuzhiqiang1993",
         "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
@@ -424,8 +424,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f8f4f7",
       "archive_path": "dist/iron-pink-90adab86.agtheme",
-      "sha256": "81c0f34bcff7bef090c228746244310260b48e921ffa82c5b4cb43008e2c4085",
-      "size_bytes": 11733,
+      "sha256": "095cebd495c8526f00a320cacafcf41cceab3aeb8eadf554d5f1893479ba355c",
+      "size_bytes": 11726,
       "downloads": 0,
       "variants": [
         {
@@ -450,7 +450,7 @@
           "has_wallpaper": true,
           "preview": {
             "background": "#f8f4f7",
-            "surface": "#ffffff",
+            "surface": "#fef1f7ee",
             "sidebar": "#efe7eeea",
             "primary": "#d61f69",
             "foreground": "#1c1622"
