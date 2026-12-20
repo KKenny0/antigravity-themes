@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square" alt="License: MITNC-1.0"/></a>
+</p>
+
+<p align="center">
   <a href="#中文">中文指南</a> ·
   <a href="#english">English</a> ·
   <a href="#创作者贡献墙与排行榜">创作者贡献墙</a> ·
@@ -220,4 +224,4 @@ Every merged theme goes live inside **Antigravity Studio** and puts your **GitHu
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — source-available; MIT-style permissive terms for everyone except Anthropic, PBC.
