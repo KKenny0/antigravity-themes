@@ -1,227 +1,269 @@
-# Antigravity Themes
+<h1 align="center">Antigravity Themes</h1>
 
 <p align="center">
-  <strong>Official Community Theme Registry for Antigravity App &amp; Antigravity Studio</strong><br/>
-  纯主题包 · 零脚本 · 日夜双模式 · 动态 SVG 壁纸 · SHA-256 校验 · 自动同步创作者贡献墙
+  这里收录了 Antigravity App 的社区主题。你可以在 <a href="https://github.com/yuzhiqiang1993/antigravity-studio">Antigravity Studio</a> 里预览，也可以直接下载主题包。
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square" alt="License: MITNC-1.0"/></a>
-</p>
-
-<p align="center">
-  <a href="#中文">中文指南</a> ·
-  <a href="#english">English</a> ·
-  <a href="#创作者贡献墙与排行榜">创作者贡献墙</a> ·
   <a href="#主题画廊">主题画廊</a> ·
-  <a href="#ai-助手使用与贡献指南">AI 助手指南</a> ·
-  <a href="CONTRIBUTING.md">投稿规则</a> ·
-  <a href="AGENTS.md">AGENTS.md</a>
+  <a href="#安装主题">安装主题</a> ·
+  <a href="#创作者">创作者</a> ·
+  <a href="#分享你的主题">分享主题</a> ·
+  <a href="#english">English</a>
 </p>
 
-Every theme here follows the official Antigravity `/theme` plugin specification (`plugin.json` + `themes/*.json` + `assets/*`, zero scripts). Browse and install any theme with one click inside **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)**, let an AI coding agent install or craft one for you via **[AGENTS.md](AGENTS.md)**, or extract its `.agtheme` package directly into `~/.gemini/config/plugins/`.
+<p align="center">
+  <img src="themes/nordic-snow/assets/home-light.webp" width="49%" alt="初雪极境浅色版，晨光下的雪山和松林"/>
+  <img src="themes/nordic-snow/assets/home-dark.svg" width="49%" alt="初雪极境暗色版，夜空中的极光和飘雪"/>
+  <br/>
+  <sub><a href="themes/nordic-snow">初雪极境 · Nordic Snow</a> 的主页壁纸（左为浅色，右为暗色）</sub>
+</p>
 
----
+<a name="中文"></a>
 
-## 中文
+## 安装主题
 
-### 怎么使用
+1. 打开 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)，进入 **应用定制 → 外观主题 → 主题广场**。
+2. 选好主题，点 **安装**。Studio 会校验主题包的 SHA-256 并检查文件内容。
+3. 在 **已安装** 里点 **立即应用**，也可以到 Antigravity App 的 **设置 → 外观 → 预设** 里切换。
 
-1. **在 Antigravity Studio 一键安装（推荐）**
-   打开 **宿主增强 → 宿主主题 → 社区主题广场**：
-   - 点 **预览编辑**：进入 1:1 主题工坊实时查看首页/对话壁纸、配色与代码高亮，支持直接二创；
-   - 点 **安装**：自动完成 SHA-256 与安全规则校验并写入 `~/.gemini/config/plugins/`，随后在 Antigravity App「设置 → 外观 → 预设」中一键切换；
-   - 作者发布新版（调高 `version`）后，广场自动弹出升级提示，一键覆盖更新。
-2. **让 AI 助手帮你挑选和安装**
-   直接把本仓库地址或下方提示词丢给 Antigravity / Claude Code / Codex / Cursor（详见下方「AI 助手使用与贡献指南」与 [AGENTS.md](AGENTS.md)）。
-3. **手动安装**
-   下载本仓库 `dist/<id>.agtheme`（标准 ZIP 归档），校验 `registry.json` 中的 `sha256` 后解压到 `~/.gemini/config/plugins/<id>/`，在 Antigravity App 的 **设置 → 外观 → 预设** 里选用即可。
+想先看代码高亮，点 **预览编辑 → 对话与代码**。改完配色或壁纸，可以选 **另存为自定义主题**。
 
----
+<details>
+<summary>手动安装 .agtheme</summary>
 
-### 创作者贡献墙与排行榜
+1. 从[主题画廊](#主题画廊)下载 `.agtheme`。如果 GitHub 打开了文件页，点 **Download raw file**。
+2. 在 [registry.json](registry.json) 里搜完整文件名，找到对应的 `sha256`。以[初雪极境](dist/nordic-snow-1ad724f4.agtheme)为例，在 macOS 的下载目录运行下面的命令，比对输出的校验值。**如果不一致，停止安装。**
 
-每一套被合并的主题都会自动上架 **Antigravity Studio 社区主题广场**，并将你的 **GitHub 头像、主页链接、作品数与实时安装数** 自动同步到本贡献墙与 Studio 客户端。
+   ```sh
+   shasum -a 256 nordic-snow-1ad724f4.agtheme
+   ```
 
-- **社区独立争榜**：官方首发精选单独标注（✨），不占用社区排行榜名次；社区创作者独立竞争 **🥇 / 🥈 / 🥉** 席位。
-- **积分公式**：`积分 = 收录主题数 × 100 + 日夜双模式主题数 × 25 + 累计安装数 × 1`（同分优先比累计安装数）。
-- **数据来源**：合并自 Antigravity Studio 云端去重安装统计与 jsDelivr CDN 下载统计，每日由 GitHub Actions 自动刷新。
+3. 把 `.agtheme` 当作 ZIP 解压到 `~/.gemini/config/plugins/<id>/`。`<id>` 是去掉扩展名的完整文件名，保留末尾的 8 位字符。解压后，配置文件的路径应为 `~/.gemini/config/plugins/nordic-snow-1ad724f4/plugin.json`。
+4. 打开 Antigravity App 的 **设置 → 外观 → 预设**，选中刚装好的主题。
 
-<!-- AUTO:CREATORS_ZH:START -->
-> 👑 **社区榜首虚位以待！** 官方首发团队仅单独标注、不占用社区争榜席位。提交仓库的 **第 1 套社区主题** 即可锁定 **🥇 社区 #1** 与首任社区创作者席位，头像将同步登上本页贡献墙与 Antigravity Studio 客户端。
+</details>
 
-> 立即参与：[通过 PR 投稿](CONTRIBUTING.md) · [让 AI 帮你生成主题](AGENTS.md) · [用 Issue 投稿](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml)
+<details>
+<summary>让 AI 助手帮你挑选和安装</summary>
 
-#### 官方首发与维护者（独立标注，不占社区榜席位）
+把第一句换成自己的偏好。仓库里的 [AGENTS.md](AGENTS.md) 写了怎么下载、校验和安装主题包。
 
-<table><tr>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>✨ 官方精选 · 10 套 · 8 安装</sub></td>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml"><b>+ 成为下一位创作者 →</b></a><br/><sub>PR 合并自动上墙</sub></td>
-</tr></table>
-<!-- AUTO:CREATORS_ZH:END -->
+```text
+我晚上写代码，想要暗色背景，注释看得清，聊天区的壁纸淡一点。
+请从 https://github.com/yuzhiqiang1993/antigravity-themes 推荐两套主题，给我看预览图。
+等我选好，再按仓库里的 AGENTS.md 校验 SHA-256 并安全解压。
+校验失败就停止。装好后告诉我在哪儿切换主题。
+```
 
-#### 热门主题榜（Top 5）
+</details>
 
-<!-- AUTO:HOT_ZH:START -->
-| 热度 | 主题 | 模式 | 创作者 | 累计安装 | 归档 |
-| :---: | :--- | :---: | :--- | :---: | :--- |
-| 🥇 #1 | **浮空温室** · Floating Greenhouse | 日夜双模式 | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`floating-greenhouse-a5df1555.agtheme`](dist/floating-greenhouse-a5df1555.agtheme) |
-| 🥈 #2 | **猛男粉** · Iron Pink | 日夜双模式 | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`iron-pink-90adab86.agtheme`](dist/iron-pink-90adab86.agtheme) |
-| 🥉 #3 | **初雪极境** · Nordic Snow | 日夜双模式 | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`nordic-snow-1ad724f4.agtheme`](dist/nordic-snow-1ad724f4.agtheme) |
-| #4 | **京都夜雨** · Kyoto Midnight Rain | 暗色 | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`kyoto-midnight-rain-0f63387e.agtheme`](dist/kyoto-midnight-rain-0f63387e.agtheme) |
-| #5 | **拿铁云窗** · Latte Cloud | 浅色 | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`latte-cloud-4fc6a70a.agtheme`](dist/latte-cloud-4fc6a70a.agtheme) |
-<!-- AUTO:HOT_ZH:END -->
-
----
-
-### 主题画廊
+## 主题画廊
 
 <!-- AUTO:GALLERY_ZH:START -->
-共收录 **10** 套社区与官方精选主题（均含 SHA-256 校验与可一键安装的 `.agtheme` 归档）：
+共 **10** 套主题。点壁纸看原图，点主题名看配置。[如何安装](#安装主题)
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="themes/sakura-washi"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸 · Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸 · Sakura Washi</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/faf5f2/faf5f2.png" width="12" height="12" alt="#faf5f2"/> <img src="https://placehold.co/12x12/a83e58/a83e58.png" width="12" height="12" alt="#a83e58"/> <img src="https://placehold.co/12x12/3c2d31/3c2d31.png" width="12" height="12" alt="#3c2d31"/> · 浅色 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。</sub><br/><sub><code>yuzhiqiang1993/sakura-washi</code> · <a href="dist/sakura-washi-ca7795f4.agtheme">下载 .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/latte-cloud"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="拿铁云窗 · Latte Cloud"/></a><br/><strong><a href="themes/latte-cloud">拿铁云窗 · Latte Cloud</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/eff1f5/eff1f5.png" width="12" height="12" alt="#eff1f5"/> <img src="https://placehold.co/12x12/4f5bd5/4f5bd5.png" width="12" height="12" alt="#4f5bd5"/> <img src="https://placehold.co/12x12/383b52/383b52.png" width="12" height="12" alt="#383b52"/> · 浅色 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。</sub><br/><sub><code>yuzhiqiang1993/latte-cloud</code> · <a href="dist/latte-cloud-4fc6a70a.agtheme">下载 .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸</a></strong> · 浅色 <img src="https://placehold.co/12x12/faf5f2/faf5f2.png" width="12" height="12" alt="#faf5f2"/> <img src="https://placehold.co/12x12/a83e58/a83e58.png" width="12" height="12" alt="#a83e58"/> <img src="https://placehold.co/12x12/3c2d31/3c2d31.png" width="12" height="12" alt="#3c2d31"/><br/>暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。<br/><a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="拿铁云窗"/></a><br/><strong><a href="themes/latte-cloud">拿铁云窗</a></strong> · 浅色 <img src="https://placehold.co/12x12/eff1f5/eff1f5.png" width="12" height="12" alt="#eff1f5"/> <img src="https://placehold.co/12x12/4f5bd5/4f5bd5.png" width="12" height="12" alt="#4f5bd5"/> <img src="https://placehold.co/12x12/383b52/383b52.png" width="12" height="12" alt="#383b52"/><br/>Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/matcha-mist"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾 · Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾 · Matcha Mist</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/f5f2e6/f5f2e6.png" width="12" height="12" alt="#f5f2e6"/> <img src="https://placehold.co/12x12/3f6f46/3f6f46.png" width="12" height="12" alt="#3f6f46"/> <img src="https://placehold.co/12x12/364035/364035.png" width="12" height="12" alt="#364035"/> · 浅色 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。</sub><br/><sub><code>yuzhiqiang1993/matcha-mist</code> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/nordic-snow"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="初雪极境 · Nordic Snow"/></a><br/><strong><a href="themes/nordic-snow">初雪极境 · Nordic Snow</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/141b26/141b26.png" width="12" height="12" alt="#141b26"/> <img src="https://placehold.co/12x12/7cc4e6/7cc4e6.png" width="12" height="12" alt="#7cc4e6"/> <img src="https://placehold.co/12x12/e7eef7/e7eef7.png" width="12" height="12" alt="#e7eef7"/> <img src="https://placehold.co/12x12/f6f8fb/f6f8fb.png" width="12" height="12" alt="#f6f8fb"/> · 日夜双模式 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>日夜双模式：白天是浅灰蓝的北欧雪岭，晚上切到深蓝极夜，带动态极光和落雪。</sub><br/><sub><code>yuzhiqiang1993/nordic-snow</code> · <a href="dist/nordic-snow-1ad724f4.agtheme">下载 .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾</a></strong> · 浅色 <img src="https://placehold.co/12x12/f5f2e6/f5f2e6.png" width="12" height="12" alt="#f5f2e6"/> <img src="https://placehold.co/12x12/3f6f46/3f6f46.png" width="12" height="12" alt="#3f6f46"/> <img src="https://placehold.co/12x12/364035/364035.png" width="12" height="12" alt="#364035"/><br/>米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/nordic-snow/assets/home-light.webp"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="初雪极境"/></a><br/><strong><a href="themes/nordic-snow">初雪极境</a></strong> · 日夜双模式 <img src="https://placehold.co/12x12/141b26/141b26.png" width="12" height="12" alt="#141b26"/> <img src="https://placehold.co/12x12/7cc4e6/7cc4e6.png" width="12" height="12" alt="#7cc4e6"/> <img src="https://placehold.co/12x12/e7eef7/e7eef7.png" width="12" height="12" alt="#e7eef7"/> <img src="https://placehold.co/12x12/f6f8fb/f6f8fb.png" width="12" height="12" alt="#f6f8fb"/><br/>日夜双模式：白天是浅灰蓝的北欧雪岭，晚上切到深蓝极夜，带动态极光和落雪。<br/><a href="dist/nordic-snow-1ad724f4.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/floating-greenhouse"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="浮空温室 · Floating Greenhouse"/></a><br/><strong><a href="themes/floating-greenhouse">浮空温室 · Floating Greenhouse</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/0a151c/0a151c.png" width="12" height="12" alt="#0a151c"/> <img src="https://placehold.co/12x12/34d399/34d399.png" width="12" height="12" alt="#34d399"/> <img src="https://placehold.co/12x12/e3f4ec/e3f4ec.png" width="12" height="12" alt="#e3f4ec"/> <img src="https://placehold.co/12x12/eaf2ea/eaf2ea.png" width="12" height="12" alt="#eaf2ea"/> · 日夜双模式 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。</sub><br/><sub><code>yuzhiqiang1993/floating-greenhouse</code> · <a href="dist/floating-greenhouse-a5df1555.agtheme">下载 .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/porcelain-ink"><img src="themes/porcelain-ink/assets/porcelain-day.svg" width="420" alt="青花山岚 · Porcelain Ink"/></a><br/><strong><a href="themes/porcelain-ink">青花山岚 · Porcelain Ink</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/0b1018/0b1018.png" width="12" height="12" alt="#0b1018"/> <img src="https://placehold.co/12x12/60a5fa/60a5fa.png" width="12" height="12" alt="#60a5fa"/> <img src="https://placehold.co/12x12/e8edf5/e8edf5.png" width="12" height="12" alt="#e8edf5"/> <img src="https://placehold.co/12x12/f5f3ec/f5f3ec.png" width="12" height="12" alt="#f5f3ec"/> · 日夜双模式 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 0 安装<br/><sub>水墨青花日夜双模式，白天是宣纸釉青，夜里是月下墨山，比较素净。</sub><br/><sub><code>yuzhiqiang1993/porcelain-ink</code> · <a href="dist/porcelain-ink-ee73972c.agtheme">下载 .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/floating-greenhouse/assets/greenhouse-daylight.svg"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="浮空温室"/></a><br/><strong><a href="themes/floating-greenhouse">浮空温室</a></strong> · 日夜双模式 <img src="https://placehold.co/12x12/0a151c/0a151c.png" width="12" height="12" alt="#0a151c"/> <img src="https://placehold.co/12x12/34d399/34d399.png" width="12" height="12" alt="#34d399"/> <img src="https://placehold.co/12x12/e3f4ec/e3f4ec.png" width="12" height="12" alt="#e3f4ec"/> <img src="https://placehold.co/12x12/eaf2ea/eaf2ea.png" width="12" height="12" alt="#eaf2ea"/><br/>像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。<br/><a href="dist/floating-greenhouse-a5df1555.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/porcelain-ink/assets/porcelain-day.svg"><img src="themes/porcelain-ink/assets/porcelain-day.svg" width="420" alt="青花山岚"/></a><br/><strong><a href="themes/porcelain-ink">青花山岚</a></strong> · 日夜双模式 <img src="https://placehold.co/12x12/0b1018/0b1018.png" width="12" height="12" alt="#0b1018"/> <img src="https://placehold.co/12x12/60a5fa/60a5fa.png" width="12" height="12" alt="#60a5fa"/> <img src="https://placehold.co/12x12/e8edf5/e8edf5.png" width="12" height="12" alt="#e8edf5"/> <img src="https://placehold.co/12x12/f5f3ec/f5f3ec.png" width="12" height="12" alt="#f5f3ec"/><br/>水墨青花日夜双模式，白天是宣纸釉青，夜里是月下墨山，比较素净。<br/><a href="dist/porcelain-ink-ee73972c.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/iron-pink"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="猛男粉 · Iron Pink"/></a><br/><strong><a href="themes/iron-pink">猛男粉 · Iron Pink</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/0f0c12/0f0c12.png" width="12" height="12" alt="#0f0c12"/> <img src="https://placehold.co/12x12/ff4d94/ff4d94.png" width="12" height="12" alt="#ff4d94"/> <img src="https://placehold.co/12x12/f5eef3/f5eef3.png" width="12" height="12" alt="#f5eef3"/> <img src="https://placehold.co/12x12/f8f4f7/f8f4f7.png" width="12" height="12" alt="#f8f4f7"/> · 日夜双模式 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>硬核反差猛男粉日夜双模式：暗夜钛黑与冷瓷白骨架配高纯度电光猛男粉与冰青撞色，附机甲棱晶动态壁纸。</sub><br/><sub><code>yuzhiqiang1993/iron-pink</code> · <a href="dist/iron-pink-90adab86.agtheme">下载 .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain.svg" width="420" alt="京都夜雨 · Kyoto Midnight Rain"/></a><br/><strong><a href="themes/kyoto-midnight-rain">京都夜雨 · Kyoto Midnight Rain</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/0c0e17/0c0e17.png" width="12" height="12" alt="#0c0e17"/> <img src="https://placehold.co/12x12/f59e0b/f59e0b.png" width="12" height="12" alt="#f59e0b"/> <img src="https://placehold.co/12x12/ece7df/ece7df.png" width="12" height="12" alt="#ece7df"/> · 暗色 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。</sub><br/><sub><code>yuzhiqiang1993/kyoto-midnight-rain</code> · <a href="dist/kyoto-midnight-rain-0f63387e.agtheme">下载 .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/iron-pink/assets/home-light.svg"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="猛男粉"/></a><br/><strong><a href="themes/iron-pink">猛男粉</a></strong> · 日夜双模式 <img src="https://placehold.co/12x12/0f0c12/0f0c12.png" width="12" height="12" alt="#0f0c12"/> <img src="https://placehold.co/12x12/ff4d94/ff4d94.png" width="12" height="12" alt="#ff4d94"/> <img src="https://placehold.co/12x12/f5eef3/f5eef3.png" width="12" height="12" alt="#f5eef3"/> <img src="https://placehold.co/12x12/f8f4f7/f8f4f7.png" width="12" height="12" alt="#f8f4f7"/><br/>硬核反差猛男粉日夜双模式：暗夜钛黑与冷瓷白骨架配高纯度电光猛男粉与冰青撞色，附机甲棱晶动态壁纸。<br/><a href="dist/iron-pink-90adab86.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain.svg" width="420" alt="京都夜雨"/></a><br/><strong><a href="themes/kyoto-midnight-rain">京都夜雨</a></strong> · 暗色 <img src="https://placehold.co/12x12/0c0e17/0c0e17.png" width="12" height="12" alt="#0c0e17"/> <img src="https://placehold.co/12x12/f59e0b/f59e0b.png" width="12" height="12" alt="#f59e0b"/> <img src="https://placehold.co/12x12/ece7df/ece7df.png" width="12" height="12" alt="#ece7df"/><br/>深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/abyssal-biolume"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="深渊荧光 · Abyssal Biolume"/></a><br/><strong><a href="themes/abyssal-biolume">深渊荧光 · Abyssal Biolume</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/040d18/040d18.png" width="12" height="12" alt="#040d18"/> <img src="https://placehold.co/12x12/22d3ee/22d3ee.png" width="12" height="12" alt="#22d3ee"/> <img src="https://placehold.co/12x12/e2f5fb/e2f5fb.png" width="12" height="12" alt="#e2f5fb"/> · 暗色 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 0 安装<br/><sub>深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。</sub><br/><sub><code>yuzhiqiang1993/abyssal-biolume</code> · <a href="dist/abyssal-biolume-dc40e06a.agtheme">下载 .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/sunken-dragon"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="沉渊火龙 · Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">沉渊火龙 · Sunken Dragon</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/131117/131117.png" width="12" height="12" alt="#131117"/> <img src="https://placehold.co/12x12/f97316/f97316.png" width="12" height="12" alt="#f97316"/> <img src="https://placehold.co/12x12/f4f1ea/f4f1ea.png" width="12" height="12" alt="#f4f1ea"/> · 暗色 · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 安装<br/><sub>偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。</sub><br/><sub><code>yuzhiqiang1993/sunken-dragon</code> · <a href="dist/sunken-dragon-e141d72c.agtheme">下载 .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="深渊荧光"/></a><br/><strong><a href="themes/abyssal-biolume">深渊荧光</a></strong> · 暗色 <img src="https://placehold.co/12x12/040d18/040d18.png" width="12" height="12" alt="#040d18"/> <img src="https://placehold.co/12x12/22d3ee/22d3ee.png" width="12" height="12" alt="#22d3ee"/> <img src="https://placehold.co/12x12/e2f5fb/e2f5fb.png" width="12" height="12" alt="#e2f5fb"/><br/>深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon.svg"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="沉渊火龙"/></a><br/><strong><a href="themes/sunken-dragon">沉渊火龙</a></strong> · 暗色 <img src="https://placehold.co/12x12/131117/131117.png" width="12" height="12" alt="#131117"/> <img src="https://placehold.co/12x12/f97316/f97316.png" width="12" height="12" alt="#f97316"/> <img src="https://placehold.co/12x12/f4f1ea/f4f1ea.png" width="12" height="12" alt="#f4f1ea"/><br/>偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。<br/><a href="dist/sunken-dragon-e141d72c.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
 <!-- AUTO:GALLERY_ZH:END -->
 
----
+### 热门主题
 
-### AI 助手使用与贡献指南
+榜单每天更新。热度取 Studio 安装次数和 jsDelivr 近一年下载次数中的较大值。热度相同时，日夜双模式优先，再按主题目录名排序。
 
-本仓库自带机器可读的 **[AGENTS.md](AGENTS.md)**，主流 AI 编程助手（Antigravity、Claude Code、Codex、Cursor 等）读完即可独立完成「选装主题」或「从零设计并提交合规 PR」。
+<!-- AUTO:HOT_ZH:START -->
+| 排名 | 主题包下载 | 热度 |
+| :---: | :--- | ---: |
+| 1 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
+| 2 | [猛男粉](dist/iron-pink-90adab86.agtheme) | 1 |
+| 3 | [初雪极境](dist/nordic-snow-1ad724f4.agtheme) | 1 |
+| 4 | [京都夜雨](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
+| 5 | [拿铁云窗](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
+<!-- AUTO:HOT_ZH:END -->
 
-#### 1. 让 AI 帮你选装主题
+<a name="创作者贡献墙与排行榜"></a>
 
-直接复制发送给你的 AI 助手：
+## 创作者
 
-```text
-请读取 https://cdn.jsdelivr.net/gh/yuzhiqiang1993/antigravity-themes@main/registry.json，
-按我的偏好（如：暗色护眼 / 浅色极简 / 日夜双模式）推荐 2-3 套 Antigravity 主题；
-我选定后，下载对应 dist/*.agtheme，核对 SHA-256 摘要，安全解压到 ~/.gemini/config/plugins/<theme.id>/，
-完成后告诉我如何在 Antigravity 里启用。
+每收录一套主题，作者得 100 分。浅色和暗色都做了，额外加 25 分。每点热度再加 1 分。总分相同时，作品总热度高的作者排在前面。维护者不参与排名。
+
+<!-- AUTO:CREATORS_ZH:START -->
+目前收录的主题都来自维护者。欢迎[分享你的主题](#分享你的主题)。
+
+### 维护者
+
+<table><tr>
+  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>10 套主题 · 热度 8</sub></td>
+</tr></table>
+<!-- AUTO:CREATORS_ZH:END -->
+
+## 分享你的主题
+
+在 Studio 里做好主题后，可以直接[提个 Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml)，附上导出的 `.agtheme` 或公开仓库链接。最好再贴一张带代码块的对话截图，方便大家看清正文和代码的配色。
+
+### 提交 Pull Request
+
+1. Fork 并克隆仓库，把主题放在 `themes/<github-handle>/<theme-slug>/` 下。目录名用小写字母、数字和短横线。
+2. 在 `plugin.json` 的 `author.url` 填上你的 GitHub 主页。更新已有主题时，记得调高 `version`，Studio 会提示用户更新。
+3. 在仓库根目录用 Node.js 18 或更高版本运行校验。通过后，只提交自己的主题目录。
+
+```sh
+node scripts/build-registry.mjs --check
 ```
 
-#### 2. 让 AI 帮你设计新主题并提 PR 上榜
+主题包遵循 Antigravity 的 `/theme` 规范，只包含配置和可选的壁纸，不含脚本。目录示例和图片限制见[投稿指南](CONTRIBUTING.md)。
 
-Fork 并克隆本仓库后，直接对 AI 助手说：
+提 PR 后，可以在 GitHub Actions 的校验报告里查看色卡和文字对比度。合并后，主题会自动打包，出现在本页画廊和 Studio 的主题广场里。
+
+<a name="ai-助手使用与贡献指南"></a>
+
+<details>
+<summary>让 AI 助手帮你设计一套主题</summary>
+
+克隆仓库后，可以像这样把想法告诉 AI 助手。
 
 ```text
-请先阅读本仓库的 AGENTS.md 和 themes/iron-pink/ 作为参考，
-在 themes/<你的GitHub用户名>/<主题英文slug>/ 下为我创作一套「<风格描述>」日夜双模式 Antigravity 主题：
-1. 提供 plugin.json（填写我的 GitHub 主页用于贡献墙头像）、meta.json（中英双语）与 dark.json / light.json（含完整 18 项 syntax）；
-2. 编写纯 SVG 动态壁纸（home / chat / chatColumn，不含脚本和外链，带 prefers-reduced-motion）；
-3. 用脚本验算所有正文、按钮与高亮色满足 WCAG AA 对比度；
-4. 运行 node scripts/build-registry.mjs --check 确认全部通过，不要修改 dist/、registry.json 和 README.md。
+帮我做一套海边灯塔主题。浅色版是清晨的薄雾，暗色版只留一束暖黄的灯光。
+灯塔放在主页右上角。对话区只保留海面的底色，让正文和注释都看得清。
+
+先读 AGENTS.md，参考 themes/nordic-snow/ 的目录结构和语法配色。
+在 themes/<我的 GitHub 用户名>/ 下新建 lighthouse 目录，写好中英文说明和两套配色。
+检查正文、按钮和代码的对比度，再运行 node scripts/build-registry.mjs --check。
+只改新主题目录，完成后给我看两种模式的预览。
 ```
 
----
-
-### 分享你的主题（上墙只需 3 分钟）
-
-1. **提 PR（最快，自动进榜）**：
-   - 把主题目录放到 `themes/<your-github-handle>/<theme-slug>/`（不同作者可自由使用相同主题名，CI 会联合你的 GitHub ID 与 slug 生成全局唯一标识并隔离安装与下载统计）；
-   - 在 `plugin.json` 的 `author.url` 填上你的 GitHub 主页地址（自动拉取头像与名片链接）；
-   - 本地运行 `node scripts/build-registry.mjs --check` 确认无报错后提 PR（PR 评论区会自动生成色卡预览、对比度检测与预计积分报告）；
-   - 合并到 `main` 后，GitHub Actions 自动打包 `.agtheme`、更新 `registry.json`、刷新本页贡献墙与画廊并清理 CDN 缓存。详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-2. **用 Issue 投稿（零 Git 门槛）**：
-   不想操作 Git，可以直接使用 [Submit a Theme Issue 模板](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 拖入你在 Studio 导出的 `.agtheme` 或贴出主题仓库地址。
+</details>
 
 ---
 
 ## English
 
-### Usage
+[Install a theme](#install-a-theme) · [Gallery](#theme-gallery) · [Creators](#creators) · [Share a theme](#share-a-theme) · [中文](#中文)
 
-- **One-click inside Antigravity Studio (Recommended)**
-  Open **Host Enhancements → Host Themes → Community Themes**. Click **Preview** to inspect or remix any theme in the 1:1 workbench, or click **Install** to verify SHA-256 + security rules and extract it into `~/.gemini/config/plugins/`. Then select it in Antigravity App (**Settings → Appearance → Preset**).
-- **Via an AI Coding Agent**
-  Point your AI assistant (Antigravity, Claude Code, Codex, Cursor, etc.) to **[AGENTS.md](AGENTS.md)** to browse, verify SHA-256, and install themes—or to design and validate a brand-new PR from scratch.
-- **Manual install**
-  Download any `dist/<id>.agtheme` archive (standard ZIP), verify its `sha256` against [`registry.json`](registry.json), and extract it to `~/.gemini/config/plugins/<id>/`.
+These community themes change the colors, syntax highlighting and wallpapers in Antigravity App. Preview them in Antigravity Studio or download a package from the [gallery](#theme-gallery).
 
-### Contributors Wall & Leaderboard
+### Install a theme
 
-Every merged theme goes live inside **Antigravity Studio** and puts your **GitHub avatar, profile link, theme count, and live install count** on this wall. Official starter packs are badged separately (✨) so community creators compete fairly for **🥇 / 🥈 / 🥉** spots (`Score = Themes × 100 + Dual-Mode × 25 + Installs`).
+1. In [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio), open **Customize → Themes → Discover**.
+2. Choose a theme and click **Install to App**. Studio checks the SHA-256 digest and the contents of the package.
+3. Open **Installed** and click **Apply Now**, or switch themes in Antigravity App under **Settings → Appearance → Preset**.
 
-<!-- AUTO:CREATORS_EN:START -->
-> 👑 **Community #1 Seat Is Open!** Official starter themes are badged separately and never block community rankings. Submit the **first community theme** to claim **🥇 Community #1** on both this Contributors Wall and the Antigravity Studio client.
+To see how code looks before you install, open **Preview & Tune → Chat & Code**. If you change the palette or wallpaper, choose **Save as Custom** to keep your own copy.
 
-> Join now: [Submit via PR](CONTRIBUTING.md) · [Create with AI](AGENTS.md) · [Submit via Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml)
+<details>
+<summary>Install a .agtheme file manually</summary>
 
-#### Official Maintainers (Badged Separately)
+1. Download a `.agtheme` from the [gallery](#theme-gallery). If GitHub opens a file page, click **Download raw file**.
+2. Find the filename in [registry.json](registry.json) and compare its `sha256` with the digest of your download. **Stop if they differ.** For [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) on macOS, run this command in your download directory.
 
-<table><tr>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>✨ Official · 10 themes · 8 installs</sub></td>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml"><b>+ Join the Wall →</b></a><br/><sub>Auto-listed on merge</sub></td>
-</tr></table>
-<!-- AUTO:CREATORS_EN:END -->
+   ```sh
+   shasum -a 256 nordic-snow-1ad724f4.agtheme
+   ```
 
-#### Top Themes by Installs
+3. Extract the ZIP archive to `~/.gemini/config/plugins/<id>/`. Use the full filename without `.agtheme`, including the eight-character suffix. For Nordic Snow, the manifest should be at `~/.gemini/config/plugins/nordic-snow-1ad724f4/plugin.json`.
+4. Select the theme in Antigravity App under **Settings → Appearance → Preset**.
 
-<!-- AUTO:HOT_EN:START -->
-| Rank | Theme | Mode | Creator | Installs | Archive |
-| :---: | :--- | :---: | :--- | :---: | :--- |
-| 🥇 #1 | **Floating Greenhouse** | Light & Dark | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`floating-greenhouse-a5df1555.agtheme`](dist/floating-greenhouse-a5df1555.agtheme) |
-| 🥈 #2 | **Iron Pink** | Light & Dark | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`iron-pink-90adab86.agtheme`](dist/iron-pink-90adab86.agtheme) |
-| 🥉 #3 | **Nordic Snow** | Light & Dark | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`nordic-snow-1ad724f4.agtheme`](dist/nordic-snow-1ad724f4.agtheme) |
-| #4 | **Kyoto Midnight Rain** | Dark | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`kyoto-midnight-rain-0f63387e.agtheme`](dist/kyoto-midnight-rain-0f63387e.agtheme) |
-| #5 | **Latte Cloud** | Light | [@yuzhiqiang1993](https://github.com/yuzhiqiang1993) ✨ | 1 | [`latte-cloud-4fc6a70a.agtheme`](dist/latte-cloud-4fc6a70a.agtheme) |
-<!-- AUTO:HOT_EN:END -->
+</details>
 
-### Theme Gallery
+You can also ask a coding assistant to follow [AGENTS.md](AGENTS.md) to find a theme, verify the download and install it.
+
+### Theme gallery
 
 <!-- AUTO:GALLERY_EN:START -->
-**10** curated & community themes indexed in [`registry.json`](registry.json) with SHA-256 digests and prebuilt `.agtheme` packages:
+Browse **10** themes. Click a wallpaper to view the image or a theme name to see its files. [How to install](#install-a-theme)
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="themes/sakura-washi"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/faf5f2/faf5f2.png" width="12" height="12" alt="#faf5f2"/> <img src="https://placehold.co/12x12/a83e58/a83e58.png" width="12" height="12" alt="#a83e58"/> <img src="https://placehold.co/12x12/3c2d31/3c2d31.png" width="12" height="12" alt="#3c2d31"/> · Light · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>Warm washi paper with soft sakura branches overhead, inspired by Rosé Pine Dawn.</sub><br/><sub><code>yuzhiqiang1993/sakura-washi</code> · <a href="dist/sakura-washi-ca7795f4.agtheme">Download .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/latte-cloud"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="Latte Cloud"/></a><br/><strong><a href="themes/latte-cloud">Latte Cloud</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/eff1f5/eff1f5.png" width="12" height="12" alt="#eff1f5"/> <img src="https://placehold.co/12x12/4f5bd5/4f5bd5.png" width="12" height="12" alt="#4f5bd5"/> <img src="https://placehold.co/12x12/383b52/383b52.png" width="12" height="12" alt="#383b52"/> · Light · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>Soft misty grey palette inspired by Catppuccin Latte with sunny clouds, easy on the eyes.</sub><br/><sub><code>yuzhiqiang1993/latte-cloud</code> · <a href="dist/latte-cloud-4fc6a70a.agtheme">Download .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light <img src="https://placehold.co/12x12/faf5f2/faf5f2.png" width="12" height="12" alt="#faf5f2"/> <img src="https://placehold.co/12x12/a83e58/a83e58.png" width="12" height="12" alt="#a83e58"/> <img src="https://placehold.co/12x12/3c2d31/3c2d31.png" width="12" height="12" alt="#3c2d31"/><br/>Warm washi paper with soft sakura branches overhead, inspired by Rosé Pine Dawn.<br/><a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="Latte Cloud"/></a><br/><strong><a href="themes/latte-cloud">Latte Cloud</a></strong> · Light <img src="https://placehold.co/12x12/eff1f5/eff1f5.png" width="12" height="12" alt="#eff1f5"/> <img src="https://placehold.co/12x12/4f5bd5/4f5bd5.png" width="12" height="12" alt="#4f5bd5"/> <img src="https://placehold.co/12x12/383b52/383b52.png" width="12" height="12" alt="#383b52"/><br/>Soft misty grey palette inspired by Catppuccin Latte with sunny clouds, easy on the eyes.<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/matcha-mist"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">Matcha Mist</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/f5f2e6/f5f2e6.png" width="12" height="12" alt="#f5f2e6"/> <img src="https://placehold.co/12x12/3f6f46/3f6f46.png" width="12" height="12" alt="#3f6f46"/> <img src="https://placehold.co/12x12/364035/364035.png" width="12" height="12" alt="#364035"/> · Light · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>Warm cream paper with misty bamboo groves, following Everforest Light for long reading sessions.</sub><br/><sub><code>yuzhiqiang1993/matcha-mist</code> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">Download .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/nordic-snow"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="Nordic Snow"/></a><br/><strong><a href="themes/nordic-snow">Nordic Snow</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/141b26/141b26.png" width="12" height="12" alt="#141b26"/> <img src="https://placehold.co/12x12/7cc4e6/7cc4e6.png" width="12" height="12" alt="#7cc4e6"/> <img src="https://placehold.co/12x12/e7eef7/e7eef7.png" width="12" height="12" alt="#e7eef7"/> <img src="https://placehold.co/12x12/f6f8fb/f6f8fb.png" width="12" height="12" alt="#f6f8fb"/> · Light & Dark · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>Light &amp; Dark pair: pale Nordic snow ridges by day, animated aurora and snowfall by night.</sub><br/><sub><code>yuzhiqiang1993/nordic-snow</code> · <a href="dist/nordic-snow-1ad724f4.agtheme">Download .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">Matcha Mist</a></strong> · Light <img src="https://placehold.co/12x12/f5f2e6/f5f2e6.png" width="12" height="12" alt="#f5f2e6"/> <img src="https://placehold.co/12x12/3f6f46/3f6f46.png" width="12" height="12" alt="#3f6f46"/> <img src="https://placehold.co/12x12/364035/364035.png" width="12" height="12" alt="#364035"/><br/>Warm cream paper with misty bamboo groves, following Everforest Light for long reading sessions.<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/nordic-snow/assets/home-light.webp"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="Nordic Snow"/></a><br/><strong><a href="themes/nordic-snow">Nordic Snow</a></strong> · Light & Dark <img src="https://placehold.co/12x12/141b26/141b26.png" width="12" height="12" alt="#141b26"/> <img src="https://placehold.co/12x12/7cc4e6/7cc4e6.png" width="12" height="12" alt="#7cc4e6"/> <img src="https://placehold.co/12x12/e7eef7/e7eef7.png" width="12" height="12" alt="#e7eef7"/> <img src="https://placehold.co/12x12/f6f8fb/f6f8fb.png" width="12" height="12" alt="#f6f8fb"/><br/>Light &amp; Dark pair: pale Nordic snow ridges by day, animated aurora and snowfall by night.<br/><a href="dist/nordic-snow-1ad724f4.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/floating-greenhouse"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="Floating Greenhouse"/></a><br/><strong><a href="themes/floating-greenhouse">Floating Greenhouse</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/0a151c/0a151c.png" width="12" height="12" alt="#0a151c"/> <img src="https://placehold.co/12x12/34d399/34d399.png" width="12" height="12" alt="#34d399"/> <img src="https://placehold.co/12x12/e3f4ec/e3f4ec.png" width="12" height="12" alt="#e3f4ec"/> <img src="https://placehold.co/12x12/eaf2ea/eaf2ea.png" width="12" height="12" alt="#eaf2ea"/> · Light & Dark · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>16-bit pixel floating greenhouse in Light and Dark: drifting clouds by day, fireflies by night.</sub><br/><sub><code>yuzhiqiang1993/floating-greenhouse</code> · <a href="dist/floating-greenhouse-a5df1555.agtheme">Download .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/porcelain-ink"><img src="themes/porcelain-ink/assets/porcelain-day.svg" width="420" alt="Porcelain Ink"/></a><br/><strong><a href="themes/porcelain-ink">Porcelain Ink</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/0b1018/0b1018.png" width="12" height="12" alt="#0b1018"/> <img src="https://placehold.co/12x12/60a5fa/60a5fa.png" width="12" height="12" alt="#60a5fa"/> <img src="https://placehold.co/12x12/e8edf5/e8edf5.png" width="12" height="12" alt="#e8edf5"/> <img src="https://placehold.co/12x12/f5f3ec/f5f3ec.png" width="12" height="12" alt="#f5f3ec"/> · Light & Dark · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 0 installs<br/><sub>Porcelain-blue ink wash in Light and Dark: glazed paper daylight and moonlit ink peaks.</sub><br/><sub><code>yuzhiqiang1993/porcelain-ink</code> · <a href="dist/porcelain-ink-ee73972c.agtheme">Download .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/floating-greenhouse/assets/greenhouse-daylight.svg"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="Floating Greenhouse"/></a><br/><strong><a href="themes/floating-greenhouse">Floating Greenhouse</a></strong> · Light & Dark <img src="https://placehold.co/12x12/0a151c/0a151c.png" width="12" height="12" alt="#0a151c"/> <img src="https://placehold.co/12x12/34d399/34d399.png" width="12" height="12" alt="#34d399"/> <img src="https://placehold.co/12x12/e3f4ec/e3f4ec.png" width="12" height="12" alt="#e3f4ec"/> <img src="https://placehold.co/12x12/eaf2ea/eaf2ea.png" width="12" height="12" alt="#eaf2ea"/><br/>16-bit pixel floating greenhouse in Light and Dark: drifting clouds by day, fireflies by night.<br/><a href="dist/floating-greenhouse-a5df1555.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/porcelain-ink/assets/porcelain-day.svg"><img src="themes/porcelain-ink/assets/porcelain-day.svg" width="420" alt="Porcelain Ink"/></a><br/><strong><a href="themes/porcelain-ink">Porcelain Ink</a></strong> · Light & Dark <img src="https://placehold.co/12x12/0b1018/0b1018.png" width="12" height="12" alt="#0b1018"/> <img src="https://placehold.co/12x12/60a5fa/60a5fa.png" width="12" height="12" alt="#60a5fa"/> <img src="https://placehold.co/12x12/e8edf5/e8edf5.png" width="12" height="12" alt="#e8edf5"/> <img src="https://placehold.co/12x12/f5f3ec/f5f3ec.png" width="12" height="12" alt="#f5f3ec"/><br/>Porcelain-blue ink wash in Light and Dark: glazed paper daylight and moonlit ink peaks.<br/><a href="dist/porcelain-ink-ee73972c.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/iron-pink"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="Iron Pink"/></a><br/><strong><a href="themes/iron-pink">Iron Pink</a></strong> <code>v1.0.1</code><br/><img src="https://placehold.co/12x12/0f0c12/0f0c12.png" width="12" height="12" alt="#0f0c12"/> <img src="https://placehold.co/12x12/ff4d94/ff4d94.png" width="12" height="12" alt="#ff4d94"/> <img src="https://placehold.co/12x12/f5eef3/f5eef3.png" width="12" height="12" alt="#f5eef3"/> <img src="https://placehold.co/12x12/f8f4f7/f8f4f7.png" width="12" height="12" alt="#f8f4f7"/> · Light & Dark · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>High-contrast tactical pink in Light and Dark: obsidian &amp; cool porcelain shells paired with electric hot pink, icy cyan accents, and an animated mecha prism wallpaper.</sub><br/><sub><code>yuzhiqiang1993/iron-pink</code> · <a href="dist/iron-pink-90adab86.agtheme">Download .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain.svg" width="420" alt="Kyoto Midnight Rain"/></a><br/><strong><a href="themes/kyoto-midnight-rain">Kyoto Midnight Rain</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/0c0e17/0c0e17.png" width="12" height="12" alt="#0c0e17"/> <img src="https://placehold.co/12x12/f59e0b/f59e0b.png" width="12" height="12" alt="#f59e0b"/> <img src="https://placehold.co/12x12/ece7df/ece7df.png" width="12" height="12" alt="#ece7df"/> · Dark · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>Midnight shrine rain with warm amber lanterns and drifting petals on a soft dark canvas.</sub><br/><sub><code>yuzhiqiang1993/kyoto-midnight-rain</code> · <a href="dist/kyoto-midnight-rain-0f63387e.agtheme">Download .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/iron-pink/assets/home-light.svg"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="Iron Pink"/></a><br/><strong><a href="themes/iron-pink">Iron Pink</a></strong> · Light & Dark <img src="https://placehold.co/12x12/0f0c12/0f0c12.png" width="12" height="12" alt="#0f0c12"/> <img src="https://placehold.co/12x12/ff4d94/ff4d94.png" width="12" height="12" alt="#ff4d94"/> <img src="https://placehold.co/12x12/f5eef3/f5eef3.png" width="12" height="12" alt="#f5eef3"/> <img src="https://placehold.co/12x12/f8f4f7/f8f4f7.png" width="12" height="12" alt="#f8f4f7"/><br/>High-contrast tactical pink in Light and Dark: obsidian &amp; cool porcelain shells paired with electric hot pink, icy cyan accents, and an animated mecha prism wallpaper.<br/><a href="dist/iron-pink-90adab86.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain.svg" width="420" alt="Kyoto Midnight Rain"/></a><br/><strong><a href="themes/kyoto-midnight-rain">Kyoto Midnight Rain</a></strong> · Dark <img src="https://placehold.co/12x12/0c0e17/0c0e17.png" width="12" height="12" alt="#0c0e17"/> <img src="https://placehold.co/12x12/f59e0b/f59e0b.png" width="12" height="12" alt="#f59e0b"/> <img src="https://placehold.co/12x12/ece7df/ece7df.png" width="12" height="12" alt="#ece7df"/><br/>Midnight shrine rain with warm amber lanterns and drifting petals on a soft dark canvas.<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/abyssal-biolume"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="Abyssal Biolume"/></a><br/><strong><a href="themes/abyssal-biolume">Abyssal Biolume</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/040d18/040d18.png" width="12" height="12" alt="#040d18"/> <img src="https://placehold.co/12x12/22d3ee/22d3ee.png" width="12" height="12" alt="#22d3ee"/> <img src="https://placehold.co/12x12/e2f5fb/e2f5fb.png" width="12" height="12" alt="#e2f5fb"/> · Dark · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 0 installs<br/><sub>Deep-sea blue-teal dark theme with glowing jellyfish and drifting caustic light beams.</sub><br/><sub><code>yuzhiqiang1993/abyssal-biolume</code> · <a href="dist/abyssal-biolume-dc40e06a.agtheme">Download .agtheme</a></sub></td>
-    <td width="50%" valign="top"><a href="themes/sunken-dragon"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">Sunken Dragon</a></strong> <code>v1.0.0</code><br/><img src="https://placehold.co/12x12/131117/131117.png" width="12" height="12" alt="#131117"/> <img src="https://placehold.co/12x12/f97316/f97316.png" width="12" height="12" alt="#f97316"/> <img src="https://placehold.co/12x12/f4f1ea/f4f1ea.png" width="12" height="12" alt="#f4f1ea"/> · Dark · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a> ✨ · 1 install<br/><sub>Monokai-inspired charcoal dark palette with lava-orange accents, citadel silhouettes, and dragon fire.</sub><br/><sub><code>yuzhiqiang1993/sunken-dragon</code> · <a href="dist/sunken-dragon-e141d72c.agtheme">Download .agtheme</a></sub></td>
+    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="Abyssal Biolume"/></a><br/><strong><a href="themes/abyssal-biolume">Abyssal Biolume</a></strong> · Dark <img src="https://placehold.co/12x12/040d18/040d18.png" width="12" height="12" alt="#040d18"/> <img src="https://placehold.co/12x12/22d3ee/22d3ee.png" width="12" height="12" alt="#22d3ee"/> <img src="https://placehold.co/12x12/e2f5fb/e2f5fb.png" width="12" height="12" alt="#e2f5fb"/><br/>Deep-sea blue-teal dark theme with glowing jellyfish and drifting caustic light beams.<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon.svg"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">Sunken Dragon</a></strong> · Dark <img src="https://placehold.co/12x12/131117/131117.png" width="12" height="12" alt="#131117"/> <img src="https://placehold.co/12x12/f97316/f97316.png" width="12" height="12" alt="#f97316"/> <img src="https://placehold.co/12x12/f4f1ea/f4f1ea.png" width="12" height="12" alt="#f4f1ea"/><br/>Monokai-inspired charcoal dark palette with lava-orange accents, citadel silhouettes, and dragon fire.<br/><a href="dist/sunken-dragon-e141d72c.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
 <!-- AUTO:GALLERY_EN:END -->
 
-### For AI Agents & Contributors
+#### Popular themes
 
-- **AI Agent Instructions**: Read **[AGENTS.md](AGENTS.md)** for the full schema, contrast floors, SVG security rules, SHA-256 install flow, and PR checklist.
-- **Pull Request**: Add your `/theme` folder under `themes/<your-github-handle>/<theme-slug>/` and run `node scripts/build-registry.mjs --check` (do not edit `dist/`, `registry.json`, or `README.md`). Our PR bot posts an automatic palette swatch & WCAG contrast preview report; merging into `main` triggers CI to build `.agtheme` archives, update `registry.json`, refresh this `README.md`, and purge jsDelivr cache. See [CONTRIBUTING.md](CONTRIBUTING.md).
-- **Issue Submission**: Prefer not to use Git? Open a [Submit a Theme issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with your `.agtheme` package or repository link.
+The rankings refresh daily. Popularity is the higher of the Studio install count and the number of jsDelivr downloads over the past year. Ties favor themes with both light and dark modes, then go by folder name.
+
+<!-- AUTO:HOT_EN:START -->
+| Rank | Download | Popularity |
+| :---: | :--- | ---: |
+| 1 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
+| 2 | [Iron Pink](dist/iron-pink-90adab86.agtheme) | 1 |
+| 3 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 1 |
+| 4 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
+| 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
+<!-- AUTO:HOT_EN:END -->
+
+### Creators
+
+Creators earn 100 points per theme and another 25 for each theme with both light and dark modes. The combined popularity of their themes counts toward the score and breaks ties. Maintainers are listed separately.
+
+<!-- AUTO:CREATORS_EN:START -->
+So far, all themes come from the maintainers. [Share a theme](#share-a-theme) to add yours.
+
+#### Maintainers
+
+<table><tr>
+  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>10 themes · Popularity 8</sub></td>
+</tr></table>
+<!-- AUTO:CREATORS_EN:END -->
+
+### Share a theme
+
+[Open an issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with your `.agtheme` export or a link to a public repository. A screenshot of a conversation with a code block helps others see how the colors work together.
+
+To submit a pull request, add your theme under `themes/<github-handle>/<theme-slug>/` and set `author.url` in `plugin.json` to your GitHub profile. Bump `version` when you update a theme so Studio can notify users.
+
+Run the check from the repository root with Node.js 18 or later. Include only your theme directory in the pull request.
+
+```sh
+node scripts/build-registry.mjs --check
+```
+
+Packs follow the Antigravity `/theme` format and contain only configuration files and optional wallpapers. See [AGENTS.md](AGENTS.md) for the schema and [CONTRIBUTING.md](CONTRIBUTING.md) for examples.
+
+The GitHub Actions report shows palette swatches and text contrast ratios. Once the pull request merges, the theme appears in the gallery and in Studio.
 
 ## License
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — source-available; MIT-style permissive terms for everyone except Anthropic, PBC.
+[![MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square)](LICENSE)
+
+本仓库采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)。第 2 条列出了对 Anthropic 等主体的授权限制。
+
+Section 2 of the [license](LICENSE) specifies the exclusions that apply to Anthropic and other covered parties.

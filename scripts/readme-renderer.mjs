@@ -97,15 +97,9 @@ function renderCreatorWall(contributors, lang, submitUrl) {
   const lines = [];
 
   if (community.length === 0) {
-    if (lang === 'zh') {
-      lines.push('> 👑 **社区榜首虚位以待！** 官方首发团队仅单独标注、不占用社区争榜席位。提交仓库的 **第 1 套社区主题** 即可锁定 **🥇 社区 #1** 与首任社区创作者席位，头像将同步登上本页贡献墙与 Antigravity Studio 客户端。');
-      lines.push('');
-      lines.push(`> 立即参与：[通过 PR 投稿](CONTRIBUTING.md) · [让 AI 帮你生成主题](AGENTS.md) · [用 Issue 投稿](${submitUrl})`);
-    } else {
-      lines.push('> 👑 **Community #1 Seat Is Open!** Official starter themes are badged separately and never block community rankings. Submit the **first community theme** to claim **🥇 Community #1** on both this Contributors Wall and the Antigravity Studio client.');
-      lines.push('');
-      lines.push(`> Join now: [Submit via PR](CONTRIBUTING.md) · [Create with AI](AGENTS.md) · [Submit via Issue](${submitUrl})`);
-    }
+    lines.push(lang === 'zh'
+      ? '目前收录的主题都来自维护者。欢迎[分享你的主题](#分享你的主题)。'
+      : 'So far, all themes come from the maintainers. [Share a theme](#share-a-theme) to add yours.');
   } else {
     // 社区创作者头像网格（每行 5 人）
     lines.push('<table>');
@@ -114,8 +108,8 @@ function renderCreatorWall(contributors, lang, submitUrl) {
       lines.push('  <tr>');
       for (const c of community.slice(i, i + cols)) {
         const sub = lang === 'zh'
-          ? `${rankMedal(c.community_rank)} · ${c.theme_count} 套 · ${formatCount(c.downloads)} 安装`
-          : `${rankMedal(c.community_rank)} · ${c.theme_count} themes · ${formatCount(c.downloads)} installs`;
+          ? `${rankMedal(c.community_rank)} · ${formatCount(c.score)} 分`
+          : `${rankMedal(c.community_rank)} · ${formatCount(c.score)} points`;
         lines.push(`    ${renderAvatarCell(c, sub, submitUrl)}`);
       }
       lines.push('  </tr>');
@@ -124,34 +118,31 @@ function renderCreatorWall(contributors, lang, submitUrl) {
     lines.push('');
     // 社区创作者排行榜明细表（Top 20）
     if (lang === 'zh') {
-      lines.push('| 社区排名 | 创作者 | 收录主题 | 累计安装 | 积分 | 代表作品 |');
+      lines.push('| 排名 | 创作者 | 主题数 | 热度 | 积分 | 代表作 |');
       lines.push('| :--- | :--- | :---: | :---: | :---: | :--- |');
     } else {
-      lines.push('| Rank | Creator | Themes | Installs | Score | Highlights |');
+      lines.push('| Rank | Creator | Themes | Popularity | Score | Highlights |');
       lines.push('| :--- | :--- | :---: | :---: | :---: | :--- |');
     }
     for (const c of community.slice(0, 20)) {
       const topIds = (c.themes || []).slice(0, 3).map((id) => `\`${id.replace(/-[0-9a-f]{8}$/i, '')}\``).join(', ');
       lines.push(
-        `| ${rankMedal(c.community_rank)} | ${authorLabel(c)} | ${c.theme_count} | ${formatCount(c.downloads)} | ${formatCount(c.score)} | ${topIds} |`,
+        `| ${c.community_rank} | ${authorLabel(c)} | ${c.theme_count} | ${formatCount(c.downloads)} | ${formatCount(c.score)} | ${topIds} |`,
       );
     }
   }
 
   if (officials.length > 0) {
     lines.push('');
-    lines.push(lang === 'zh' ? '#### 官方首发与维护者（独立标注，不占社区榜席位）' : '#### Official Maintainers (Badged Separately)');
+    lines.push(lang === 'zh' ? '### 维护者' : '#### Maintainers');
     lines.push('');
     lines.push('<table><tr>');
     for (const c of officials) {
       const sub = lang === 'zh'
-        ? `✨ 官方精选 · ${c.theme_count} 套 · ${formatCount(c.downloads)} 安装`
-        : `✨ Official · ${c.theme_count} themes · ${formatCount(c.downloads)} installs`;
+        ? `${c.theme_count} 套主题 · 热度 ${formatCount(c.downloads)}`
+        : `${c.theme_count} ${c.theme_count === 1 ? 'theme' : 'themes'} · Popularity ${formatCount(c.downloads)}`;
       lines.push(`  ${renderAvatarCell(c, sub, submitUrl)}`);
     }
-    const ctaText = lang === 'zh' ? '成为下一位创作者 →' : 'Join the Wall →';
-    const ctaSub = lang === 'zh' ? 'PR 合并自动上墙' : 'Auto-listed on merge';
-    lines.push(`  <td align="center" width="150"><a href="${escapeHtmlAttr(submitUrl)}"><b>+ ${ctaText}</b></a><br/><sub>${ctaSub}</sub></td>`);
     lines.push('</tr></table>');
   }
 
@@ -165,25 +156,13 @@ function renderHotRanking(themes, lang) {
     if (dualDiff !== 0) return dualDiff;
     return a.slug.localeCompare(b.slug);
   });
-  const top = ranked.slice(0, 5);
-  const lines = [];
-  if (lang === 'zh') {
-    lines.push('| 热度 | 主题 | 模式 | 创作者 | 累计安装 | 归档 |');
-    lines.push('| :---: | :--- | :---: | :--- | :---: | :--- |');
-  } else {
-    lines.push('| Rank | Theme | Mode | Creator | Installs | Archive |');
-    lines.push('| :---: | :--- | :---: | :--- | :---: | :--- |');
-  }
-  top.forEach((t, idx) => {
-    const title = lang === 'zh' && t.display_name_zh
-      ? `**${escapeMd(t.display_name_zh)}** · ${escapeMd(t.display_name)}`
-      : `**${escapeMd(t.display_name)}**`;
-    const badge = isOfficialContributor({ id: t.author_key, github: t.author?.github })
-      ? (lang === 'zh' ? ' ✨' : ' ✨')
-      : '';
-    lines.push(
-      `| ${rankMedal(idx + 1)} | ${title} | ${modeText(t, lang)} | ${authorLabel(t.author)}${badge} | ${formatCount(t.downloads)} | [\`${t.id}.agtheme\`](${t.archive_path}) |`,
-    );
+  const lines = [
+    lang === 'zh' ? '| 排名 | 主题包下载 | 热度 |' : '| Rank | Download | Popularity |',
+    '| :---: | :--- | ---: |',
+  ];
+  ranked.slice(0, 5).forEach((t, idx) => {
+    const title = escapeMd(lang === 'zh' && t.display_name_zh ? t.display_name_zh : t.display_name);
+    lines.push(`| ${idx + 1} | [${title}](${t.archive_path}) | ${formatCount(t.downloads)} |`);
   });
   return lines.join('\n');
 }
@@ -191,8 +170,8 @@ function renderHotRanking(themes, lang) {
 function renderThemeGallery(themes, lang) {
   const lines = [];
   const heading = lang === 'zh'
-    ? `共收录 **${themes.length}** 套社区与官方精选主题（均含 SHA-256 校验与可一键安装的 \`.agtheme\` 归档）：`
-    : `**${themes.length}** curated & community themes indexed in [\`registry.json\`](registry.json) with SHA-256 digests and prebuilt \`.agtheme\` packages:`;
+    ? `共 **${themes.length}** 套主题。点壁纸看原图，点主题名看配置。[如何安装](#安装主题)`
+    : `Browse **${themes.length}** themes. Click a wallpaper to view the image or a theme name to see its files. [How to install](#install-a-theme)`;
   lines.push(heading);
   lines.push('');
 
@@ -201,28 +180,17 @@ function renderThemeGallery(themes, lang) {
   for (let i = 0; i < themes.length; i += 2) {
     lines.push('  <tr>');
     for (const t of themes.slice(i, i + 2)) {
-      const title = lang === 'zh' && t.display_name_zh
-        ? `${escapeMd(t.display_name_zh)} · ${escapeMd(t.display_name)}`
-        : escapeMd(t.display_name);
+      const title = lang === 'zh' && t.display_name_zh ? t.display_name_zh : t.display_name;
       const desc = escapeMd(lang === 'zh' && t.description_zh ? t.description_zh : t.description);
-      const cover = t.cover_path
-        ? `<img src="${escapeHtmlAttr(t.cover_path)}" width="420" alt="${escapeHtmlAttr(title)}"/>`
-        : '';
+      const cover = escapeHtmlAttr(t.cover_path);
       const swatches = collectSwatches(t);
-      const installCount = Number(t.downloads || 0);
-      const installLabel = lang === 'zh' ? '安装' : (installCount === 1 ? 'install' : 'installs');
-      const downloadLabel = lang === 'zh' ? '下载 .agtheme' : 'Download .agtheme';
-      const creatorTag = isOfficialContributor({ id: t.author_key, github: t.author?.github })
-        ? `${authorLabel(t.author, true)} ✨`
-        : authorLabel(t.author, true);
+      const downloadLabel = lang === 'zh' ? '下载' : 'Download';
       lines.push(
         `    <td width="50%" valign="top">` +
-        `${cover ? `<a href="${escapeHtmlAttr(t.source_path)}">${cover}</a><br/>` : ''}` +
-        `<strong><a href="${escapeHtmlAttr(t.source_path)}">${title}</a></strong> ` +
-        `<code>v${escapeMd(t.version)}</code><br/>` +
-        `${swatches} · ${modeText(t, lang)} · ${creatorTag} · ${formatCount(installCount)} ${installLabel}<br/>` +
-        `<sub>${desc}</sub><br/>` +
-        `<sub><code>${escapeMd(t.uid)}</code> · <a href="${escapeHtmlAttr(t.archive_path)}">${downloadLabel}</a></sub>` +
+        `${cover ? `<a href="${cover}"><img src="${cover}" width="420" alt="${escapeHtmlAttr(title)}"/></a><br/>` : ''}` +
+        `<strong><a href="${escapeHtmlAttr(t.source_path)}">${escapeMd(title)}</a></strong> · ${modeText(t, lang)} ${swatches}<br/>` +
+        `${desc}<br/>` +
+        `<a href="${escapeHtmlAttr(t.archive_path)}">${downloadLabel} v${escapeMd(t.version)}</a> · ${authorLabel(t.author, true)}` +
         `</td>`,
       );
     }
