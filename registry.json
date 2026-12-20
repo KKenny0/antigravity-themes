@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T08:46:36.156Z",
+  "generated_at": "2026-12-20T08:49:26.910Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "themes": [
     {
@@ -29,8 +29,8 @@
       "cover_rendering": "auto",
       "cover_background": "#faf5f2",
       "archive_path": "dist/sakura-washi.agtheme",
-      "sha256": "1fe6d868a2665c155519b176a60d1a251865dc35045153ea2fcf33b4176018f6",
-      "size_bytes": 54064,
+      "sha256": "cb4cbbf418cac16902a39e1f6310787f98b5d5b16dfa14b1a5ebbc203ba6f3c8",
+      "size_bytes": 54074,
       "variants": [
         {
           "id": "sakura-washi-light",
@@ -74,8 +74,8 @@
       "cover_rendering": "auto",
       "cover_background": "#eff1f5",
       "archive_path": "dist/latte-cloud.agtheme",
-      "sha256": "23d81f4417c98301b8ec3ce757a404cf4f957b9c4003efa34d2d2c5a9f35f70e",
-      "size_bytes": 21293,
+      "sha256": "cf9c2d7c26da8df7d31df4204f4ebd88ef2c749e9c78d776407fc6cd59e93665",
+      "size_bytes": 21302,
       "variants": [
         {
           "id": "latte-cloud-light",
@@ -119,8 +119,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f5f2e6",
       "archive_path": "dist/matcha-mist.agtheme",
-      "sha256": "2275b115bc0cff7ebafe9b43cb31acfddabcbfb5966feed23f80870e31e77595",
-      "size_bytes": 60269,
+      "sha256": "51539b5d7cf2f4c9beced632f0ddfcba0918ebac3b467495f474f1b64959c568",
+      "size_bytes": 60278,
       "variants": [
         {
           "id": "matcha-mist-light",
@@ -165,8 +165,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f6f8fb",
       "archive_path": "dist/nordic-snow.agtheme",
-      "sha256": "1cdec27506682a765966908ed4ed10f1cc56419d42823dbb0ecb11d4bb3b56ac",
-      "size_bytes": 24946,
+      "sha256": "9fc8d8594bed7e0833a9b2630dd2de303182a9816dd262517aa5fc33317b80f3",
+      "size_bytes": 24952,
       "variants": [
         {
           "id": "nordic-snow-dark",
@@ -224,8 +224,8 @@
       "cover_rendering": "pixelated",
       "cover_background": "#eaf2ea",
       "archive_path": "dist/floating-greenhouse.agtheme",
-      "sha256": "88983ceb81d0a0013dac74ff0bebfdc1fdd4d89f6b5deeaca20f91ac6402b309",
-      "size_bytes": 3947,
+      "sha256": "030eba033a638065b292ffd76cc8bb048928e7af5a32bf6ede31b88bfe78835f",
+      "size_bytes": 3967,
       "variants": [
         {
           "id": "floating-greenhouse-starlight",
@@ -283,8 +283,8 @@
       "cover_rendering": "auto",
       "cover_background": "#f5f3ec",
       "archive_path": "dist/porcelain-ink.agtheme",
-      "sha256": "3590544ee9e471561e05b08e3a624f76ded4fb93a146ded5b227871645e381e8",
-      "size_bytes": 3486,
+      "sha256": "8a38ebfac4b0d30c39982eca470e6bedcfadbd40d04b3d3d327352ee9c972220",
+      "size_bytes": 3513,
       "variants": [
         {
           "id": "porcelain-ink-dark",
@@ -342,8 +342,8 @@
       "cover_rendering": "auto",
       "cover_background": "#0c0e17",
       "archive_path": "dist/kyoto-midnight-rain.agtheme",
-      "sha256": "bb391ceb2350088c0cc692f54bbe2a74a5cac928790f99e89a5f088e469e07f3",
-      "size_bytes": 3479,
+      "sha256": "c51b1c6de64888a48214205ae64fe00c06747d3e0c21973ca4b0f301968a7f2f",
+      "size_bytes": 3493,
       "variants": [
         {
           "id": "kyoto-midnight-rain-dark",
@@ -387,8 +387,8 @@
       "cover_rendering": "auto",
       "cover_background": "#040d18",
       "archive_path": "dist/abyssal-biolume.agtheme",
-      "sha256": "4ba7f590d924331647930906afc9c99615ed2b749347b0588b567bbca078728a",
-      "size_bytes": 2753,
+      "sha256": "7fbf8aefac3d30bfa1e585c2278bbd507ca23e806e15f7242e91f553b1223853",
+      "size_bytes": 2760,
       "variants": [
         {
           "id": "abyssal-biolume-dark",
@@ -432,8 +432,8 @@
       "cover_rendering": "auto",
       "cover_background": "#131117",
       "archive_path": "dist/sunken-dragon.agtheme",
-      "sha256": "ad35f45de283c214d9314c3dfec75f1d4e951dfdcc2cca4ef1a1491c697d668d",
-      "size_bytes": 2649,
+      "sha256": "3f315e797604e13c3e6ce9c7a879a746ff2c422d374e718d32de6368cc9da43f",
+      "size_bytes": 2664,
       "variants": [
         {
           "id": "sunken-dragon-dark",
