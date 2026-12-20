@@ -1,18 +1,20 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T11:54:05.922Z",
+  "generated_at": "2026-12-20T12:03:10.556Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "contributors": [
     {
       "rank": 1,
+      "community_rank": 0,
+      "is_official": true,
       "id": "yuzhiqiang1993",
       "name": "yuzhiqiang1993",
       "github": "yuzhiqiang1993",
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 10,
-      "downloads": 0,
-      "score": 1100,
+      "downloads": 4,
+      "score": 1104,
       "themes": [
         "sakura-washi-ca7795f4",
         "latte-cloud-4fc6a70a",
@@ -169,7 +171,7 @@
       "archive_path": "dist/matcha-mist-0c0fa1f6.agtheme",
       "sha256": "9d8027dbcaedfdc9fd0a64295f34d462fc6a3e04f5263f935f99572293dca0f9",
       "size_bytes": 60352,
-      "downloads": 0,
+      "downloads": 1,
       "variants": [
         {
           "id": "matcha-mist-light-0c0fa1f6",
@@ -290,7 +292,7 @@
       "archive_path": "dist/floating-greenhouse-a5df1555.agtheme",
       "sha256": "a10e4bf015caad55b4fbd40dae403813e832bbbc1f89673f9d32e935bdf3bc74",
       "size_bytes": 4057,
-      "downloads": 0,
+      "downloads": 1,
       "variants": [
         {
           "id": "floating-greenhouse-starlight-a5df1555",
@@ -493,7 +495,7 @@
       "archive_path": "dist/kyoto-midnight-rain-0f63387e.agtheme",
       "sha256": "08f39033f5c3d74fabc281eb2c7d1abe01348f088560bcc4d5ca388d72c24606",
       "size_bytes": 3579,
-      "downloads": 0,
+      "downloads": 1,
       "variants": [
         {
           "id": "kyoto-midnight-rain-dark-0f63387e",
@@ -599,7 +601,7 @@
       "archive_path": "dist/sunken-dragon-e141d72c.agtheme",
       "sha256": "809b09bd08c23546a44bab37edde04318d6ec54ceafa26ee933951df1946828e",
       "size_bytes": 2746,
-      "downloads": 0,
+      "downloads": 1,
       "variants": [
         {
           "id": "sunken-dragon-dark-e141d72c",
