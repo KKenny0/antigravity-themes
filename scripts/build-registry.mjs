@@ -34,7 +34,7 @@ const INLINE_REGISTRY_LOCALES = ALLOWED_LOCALES;
 const REPO_SLUG = 'yuzhiqiang1993/antigravity-themes';
 const REPO_URL = `https://github.com/${REPO_SLUG}`;
 const SITE_URL = 'https://yuzhiqiang1993.github.io/antigravity-themes/';
-const SUBMIT_URL = `${REPO_URL}/issues/new?template=submit-theme.yml`;
+const SUBMIT_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 const JSDELIVR_STATS_URL = `https://data.jsdelivr.com/v1/stats/packages/gh/${REPO_SLUG}@main/files?period=year`;
 const STUDIO_STATS_URL = process.env.ANTIGRAVITY_STUDIO_STATS_URL || 'https://studio.agycockpit.com/api/v1/themes/stats';
 
