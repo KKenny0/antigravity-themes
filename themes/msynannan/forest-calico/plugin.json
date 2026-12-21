@@ -1,0 +1,109 @@
+{
+  "name": "forest-calico",
+  "displayName": "Forest Calico",
+  "description": "Morning sun and moonlight drift across a mossy bridge while a chubby calico naps in the glade, peeking up only when you start typing.",
+  "version": "1.0.0",
+  "author": {
+    "name": "msynannan",
+    "url": "https://github.com/msynannan"
+  },
+  "tags": ["dual", "light", "dark", "forest", "pixel-art", "cozy", "cat", "animated"],
+  "i18n": {
+    "en": {
+      "displayName": "Forest Calico",
+      "description": "Morning sun and moonlight drift across a mossy bridge while a chubby calico naps in the glade, peeking up only when you start typing.",
+      "labels": {
+        "light": "Forest Calico",
+        "dark": "Forest Calico"
+      }
+    },
+    "zh-CN": {
+      "displayName": "幽林三花",
+      "description": "晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。",
+      "labels": {
+        "light": "幽林三花",
+        "dark": "幽林三花"
+      }
+    }
+  },
+  "composerPet": {
+    "version": 1,
+    "name": "Forest Calico",
+    "sprite": "assets/calico-fatcat.png",
+    "sheetLayout": "single-4x8",
+    "rendering": "pixelated",
+    "displaySize": 46,
+    "narrowSize": 36,
+    "facing": "left",
+    "groundOffsetY": 9,
+    "palette": {
+      "light": {
+        "water": "#d9873b",
+        "glint": "#b85619",
+        "paper": "#faf5e6",
+        "ink": "#2b2319"
+      },
+      "dark": {
+        "water": "#ffb270",
+        "glint": "#ffed72",
+        "paper": "#202b2f",
+        "ink": "#f7edd8"
+      }
+    },
+    "effects": {
+      "ripple": true,
+      "bubbles": false,
+      "subagentSquad": true
+    },
+    "captions": {
+      "zh-CN": {
+        "sleep": "蜷着打盹…",
+        "typing": "喵？要开工啦？",
+        "thinking": "眯眼想想…",
+        "deepThinking": "翻个身深想 · {sec}s",
+        "idea": "唔，想到了，慢慢干",
+        "replying": "慢悠悠吐字中…",
+        "replySpeed": "打字中 · {tps}",
+        "replyTurbo": "难得跑这么快 · {tps}",
+        "waitConfirm": "喵，等你点个确认呀",
+        "compacting": "理理毛，压下记忆…",
+        "switching": "换个舒服的号躺…",
+        "switched": "换好号，接着来…",
+        "toolFallback": "伸爪拨弄一下…",
+        "working": "慢慢干活中…",
+        "retrying": "打个哈欠重来一次…",
+        "errQuota": "小鱼干吃光啦",
+        "errRate": "太快啦，歇会儿 (429)",
+        "errCtx": "脑瓜装太满啦",
+        "errAuth": "门禁卡找不着了",
+        "errBusy": "对面也在打盹呢",
+        "errNet": "网线被猫踩松了",
+        "errGeneric": "哎呀，滚歪了"
+      },
+      "en": {
+        "sleep": "Curled up napping…",
+        "typing": "Meow? Time to work?",
+        "thinking": "Half-asleep thinking…",
+        "deepThinking": "Deep nap-think · {sec}s",
+        "idea": "Ooh, got it, on it",
+        "replying": "Purring out words…",
+        "replySpeed": "Typing · {tps}",
+        "replyTurbo": "Rare zoomies · {tps}",
+        "waitConfirm": "Meow, your turn to ok",
+        "compacting": "Grooming memory…",
+        "switching": "Switching cozy slot…",
+        "switched": "Comfy now, resuming…",
+        "toolFallback": "Poking a tool…",
+        "working": "Working lazily…",
+        "retrying": "Yawn, trying again…",
+        "errQuota": "Out of treats",
+        "errRate": "Too fast, nap time",
+        "errCtx": "Head too full",
+        "errAuth": "Lost the keycard",
+        "errBusy": "Upstream napping",
+        "errNet": "Stepped on the cable",
+        "errGeneric": "Oops, rolled off"
+      }
+    }
+  }
+}

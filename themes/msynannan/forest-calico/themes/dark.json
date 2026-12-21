@@ -1,0 +1,57 @@
+{
+  "id": "forest-calico-dark",
+  "label": "Forest Calico",
+  "mode": "dark",
+  "seeds": {
+    "background": "#1c2529",
+    "foreground": "#f2fffc",
+    "primary": "#a2e57b",
+    "primaryForeground": "#0d1f0a",
+    "codeForeground": "#a2e57b",
+    "sidebar": "#151d20eb",
+    "card": "#243035",
+    "homeGlow": "#ffb2702c",
+    "border": "#3f53598c",
+    "cardBorder": "#4c636990",
+    "link": "#7cd5f1",
+    "success": "#a2e57b",
+    "warning": "#ffed72",
+    "error": "#ff8091",
+    "sidebarStrong": "#11171af5",
+    "cardStrong": "#2b393f",
+    "borderStrong": "#567077b8",
+    "cardBorderStrong": "#64828ac2"
+  },
+  "syntax": {
+    "comment": "#869a9e",
+    "punctuation": "#b4c3c4",
+    "property": "#7cd5f1",
+    "deleted": "#ff8091",
+    "inserted": "#a2e57b",
+    "tag": "#ff788a",
+    "constant": "#baa0f8",
+    "number": "#baa0f8",
+    "string": "#ffed72",
+    "attrName": "#7cd5f1",
+    "builtin": "#7cd5f1",
+    "operator": "#ff788a",
+    "variable": "#f2fffc",
+    "attrValue": "#ffed72",
+    "keyword": "#ff788a",
+    "function": "#a2e57b",
+    "className": "#ffb270",
+    "regex": "#ffb270"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.96
+    },
+    "chat": {
+      "src": "assets/chat-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.88
+    }
+  }
+}
