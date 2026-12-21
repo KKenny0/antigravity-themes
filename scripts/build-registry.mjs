@@ -92,6 +92,7 @@ const RESERVED_DARK = new Set([
 
 // 官方精选展示顺序（按 slug 优先）；未列出的社区新主题自动按 uid 排在其后
 const FEATURED_ORDER = [
+  'antigravity-studio',
   'sakura-washi',
   'latte-cloud',
   'matcha-mist',

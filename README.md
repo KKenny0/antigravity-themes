@@ -13,10 +13,10 @@
 </p>
 
 <p align="center">
-  <img src="themes/nordic-snow/assets/home-light.webp" width="49%" alt="初雪极境浅色版，晨光下的雪山和松林"/>
-  <img src="themes/nordic-snow/assets/home-dark.svg" width="49%" alt="初雪极境暗色版，夜空中的极光和飘雪"/>
+  <img src="themes/antigravity-studio/assets/home-light.svg" width="49%" alt="Antigravity Studio 浅色版，阳光照进浅海珊瑚礁，像素章鱼在上方游动"/>
+  <img src="themes/antigravity-studio/assets/home-dark.svg" width="49%" alt="Antigravity Studio 暗色版，夜潜发光海底遗迹，像素章鱼在上方游动"/>
   <br/>
-  <sub><a href="themes/nordic-snow">初雪极境 · Nordic Snow</a> 的主页壁纸（左为浅色，右为暗色）</sub>
+  <sub><a href="themes/antigravity-studio">Antigravity Studio</a> 的主页壁纸（左为浅色，右为暗色）</sub>
 </p>
 
 <a name="中文"></a>
