@@ -63,6 +63,7 @@ const MAX_ARCHIVE_BYTES = 20 * 1024 * 1024;
 const MAX_THEMES_PER_PACK = 32;
 
 const ALLOWED_PET_CAPTION_KEYS = new Set([
+  'typing',
   'thinking',
   'deepThinking',
   'idea',

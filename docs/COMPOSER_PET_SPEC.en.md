@@ -2,7 +2,7 @@
 
 [简体中文](COMPOSER_PET_SPEC.md) · **English**
 
-> Declarative companion protocol for the Antigravity App composer bar: theme authors write **zero JavaScript**—just ship **1 sprite sheet + a few lines in `plugin.json`** to get a character that reacts live to session activity (slow-walk thinking, 2× working speed, turbo streaming sprint, confirm-needed wave, account-switch retries, typed errors, 1:1 subagent mini-squad, auto-hide when scrolling history, and reduced-motion support).
+> Declarative companion protocol for the Antigravity App composer bar: theme authors write **zero JavaScript**—just ship **1 sprite sheet + a few lines in `plugin.json`** to get a character that reacts live to session activity (typing prompts, slower movement while thinking, faster movement during tool calls, turbo streaming sprint, confirm-needed wave, account-switch retries, typed errors, 1:1 subagent mini-squad, auto-hide when scrolling history, and reduced-motion support).
 
 ---
 
@@ -84,8 +84,8 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
     },
     "effects": { "ripple": true, "bubbles": true, "subagentSquad": true },
     "captions": {
-      "en": { "thinking": "Thinking…", "idea": "Got it, on it!" },
-      "zh-CN": { "thinking": "思考中…", "idea": "想到了，开干" }
+      "en": { "typing": "Got big plans?", "thinking": "Thinking…", "idea": "Got it, on it!" },
+      "zh-CN": { "typing": "准备干点什么大事？", "thinking": "思考中…", "idea": "想到了，开干" }
     }
   }
 }
@@ -112,11 +112,13 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 
 ---
 
-## 4. Caption Keys (19 States)
+## 4. Caption Keys (21 States)
 
-Supported optional keys under `captions.en` / `captions["zh-CN"]` (placeholders in braces):
+Use `typing` for the idle pet’s greeting when the user types. The pet stays in place and hides the greeting after 1.35 seconds of inactivity or when the input is cleared. Thinking and deep thinking run at `0.4x`, while tool calls run at `1.1x`.
 
-- Thinking & execution: `thinking`, `deepThinking` (`{sec}`), `idea`, `working`, `toolFallback`, `compacting`
+All keys under `captions.en` and `captions["zh-CN"]` are optional. Braces mark placeholders.
+
+- **Input and execution** · `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `working`, `toolFallback`, `compacting`
 - Streaming & retries: `replying`, `replySpeed` (`{tps}`), `replyTurbo` (`{tps}`), `waitConfirm`, `switching`, `switched`, `retrying`
 - Errors: `errQuota`, `errRate`, `errCtx`, `errAuth`, `errBusy`, `errNet`, `errGeneric`
 

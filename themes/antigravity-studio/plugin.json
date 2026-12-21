@@ -2,7 +2,7 @@
   "name": "antigravity-studio",
   "displayName": "Antigravity Studio",
   "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
@@ -61,6 +61,7 @@
     },
     "captions": {
       "zh-CN": {
+        "typing": "准备干点什么大事？",
         "thinking": "思考中…",
         "deepThinking": "深度思考 · {sec}s",
         "idea": "想到了，开干",
@@ -69,6 +70,7 @@
         "waitConfirm": "等你确认！"
       },
       "en": {
+        "typing": "Got big plans?",
         "thinking": "Thinking…",
         "deepThinking": "Deep thinking · {sec}s",
         "idea": "Got it, on it!",
