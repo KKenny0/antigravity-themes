@@ -1,7 +1,7 @@
 <h1 align="center">Antigravity Themes</h1>
 
 <p align="center">
-  Antigravity App 社区主题库。支持在 <a href="https://github.com/yuzhiqiang1993/antigravity-studio">Antigravity Studio</a> 一键安装，或直接下载 <code>.agtheme</code>。
+  Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能用，也支持通过 AI 助手或 <a href="https://github.com/yuzhiqiang1993/antigravity-studio">Antigravity Studio</a> 安装。
 </p>
 
 <p align="center">
@@ -58,38 +58,34 @@
 
 ## 安装
 
-推荐用 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)：
+所有主题都是 Antigravity 原生插件格式，不用装额外软件，任选下面一种方式即可：
 
-1. 打开 **应用定制 → 外观主题 → 主题广场**，选好主题点 **安装**。
-2. 到 **已安装** 点 **立即应用**（或在 Antigravity App 的 **设置 → 外观 → 预设** 切换）。
+### 方式一：让 AI 助手直接装
 
-点 **预览编辑** 可以提前看代码高亮，也能改配色后另存为自己的主题。
-
-<details>
-<summary>手动安装 .agtheme</summary>
-
-1. 从[主题画廊](#主题画廊)下载 `.agtheme`，核对 [registry.json](registry.json) 中对应的 `sha256`（如 `shasum -a 256 antigravity-studio-4a215d63.agtheme`），不一致就停。
-2. 当作 ZIP 解压到 `~/.gemini/config/plugins/<id>/`（`<id>` 为去掉 `.agtheme` 的文件名，使 `plugin.json` 位于该目录下）。
-3. 在 Antigravity App 的 **设置 → 外观 → 预设** 里选中。
-
-</details>
-
-<details>
-<summary>让 AI 助手安装</summary>
-
-把仓库地址发给支持读写文件的 AI 助手，它会按 [AGENTS.md](AGENTS.md) 挑选、校验并安装：
+直接在 Antigravity（或任何支持本地文件的 AI 助手）里发一句，它会按 [AGENTS.md](AGENTS.md) 挑选、校验并安装：
 
 ```text
 读一下 https://github.com/yuzhiqiang1993/antigravity-themes 的 AGENTS.md，帮我挑一套暗色主题并安装。
 ```
 
-</details>
+### 方式二：手动下载 `.agtheme`
+
+1. 从[主题画廊](#主题画廊)下载 `.agtheme`，核对 [registry.json](registry.json) 里对应的 `sha256`（如 `shasum -a 256 antigravity-studio-4a215d63.agtheme`），不一致就停。
+2. 当作 ZIP 解压到 `~/.gemini/config/plugins/<id>/`（`<id>` 为去掉 `.agtheme` 的文件名，使 `plugin.json` 位于该目录下）。
+3. 到 Antigravity App 的 **设置 → 外观 → 预设** 选中。
+
+### 方式三：用 Antigravity Studio（可选）
+
+如果装了 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)，可以可视化预览、在线改配色并一键安装：
+
+1. 打开 **应用定制 → 外观主题 → 主题广场**，选好主题点 **安装**（或点 **预览编辑** 改配色/壁纸）。
+2. 到 **已安装** 点 **立即应用**，或在 Antigravity App 里切换。
 
 <a name="分享你的主题"></a>
 
 ## 投稿
 
-- **提 Issue（不用 Git）**：在 Studio 导出 `.agtheme`，[提交 Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 上传附件或贴出仓库链接。
+- **提 Issue（不用 Git）**：[提交 Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 附上 `.agtheme` 压缩包或仓库链接。
 - **提 PR**：把主题放到 `themes/<github-handle>/<theme-slug>/`，跑通校验后只提交该目录（细则见 [CONTRIBUTING.md](CONTRIBUTING.md)）：
 
   ```sh
@@ -128,7 +124,7 @@
 
 [Gallery](#theme-gallery) · [Install](#install) · [Contribute](#contribute) · [Creators](#creators) · [中文](#中文)
 
-Community themes for Antigravity App. Install with one click in [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio) or download a `.agtheme` package directly.
+Community themes for Antigravity App. Pure theme packs—install directly into Antigravity via an AI agent or manual unzip, or use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio).
 
 ### Theme gallery
 
@@ -167,38 +163,34 @@ Community themes for Antigravity App. Install with one click in [Antigravity Stu
 
 ### Install
 
-With [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio):
+Every theme uses Antigravity's native plugin format—no extra software required. Pick any option:
 
-1. Open **Customize → Themes → Discover** and click **Install to App**.
-2. Click **Apply Now** under **Installed** (or switch in Antigravity App under **Settings → Appearance → Preset**).
+#### 1. Let an AI agent install it
 
-Click **Preview & Tune** to inspect syntax colors or save a customized copy.
-
-<details>
-<summary>Manual install (.agtheme)</summary>
-
-1. Download a `.agtheme` from the [gallery](#theme-gallery) and verify its `sha256` against [registry.json](registry.json) (e.g. `shasum -a 256 antigravity-studio-4a215d63.agtheme`). Stop on mismatch.
-2. Extract the ZIP to `~/.gemini/config/plugins/<id>/` (`<id>` is the filename without `.agtheme`, with `plugin.json` directly inside).
-3. Select it in Antigravity App under **Settings → Appearance → Preset**.
-
-</details>
-
-<details>
-<summary>Install with an AI agent</summary>
-
-Point your coding agent to [AGENTS.md](AGENTS.md) to browse, verify, and install a theme:
+Send this to Antigravity (or any coding agent with local file access); it follows [AGENTS.md](AGENTS.md) to pick, verify, and install:
 
 ```text
 Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes, recommend a dark theme, and install it after I pick one.
 ```
 
-</details>
+#### 2. Manual install (`.agtheme`)
+
+1. Download a `.agtheme` from the [gallery](#theme-gallery) and verify its `sha256` against [registry.json](registry.json) (e.g. `shasum -a 256 antigravity-studio-4a215d63.agtheme`). Stop on mismatch.
+2. Extract the ZIP to `~/.gemini/config/plugins/<id>/` (`<id>` is the filename without `.agtheme`, with `plugin.json` directly inside).
+3. Select it in Antigravity App under **Settings → Appearance → Preset**.
+
+#### 3. With Antigravity Studio (optional)
+
+If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio), you can preview, tweak colors, and install with one click:
+
+1. Open **Customize → Themes → Discover** and click **Install to App** (or **Preview & Tune** to customize).
+2. Click **Apply Now** under **Installed**, or switch inside Antigravity App.
 
 <a name="share-a-theme"></a>
 
 ### Contribute
 
-- **Issue (no Git)**: Export a `.agtheme` from Studio and [open an issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with the file or repo link.
+- **Issue (no Git)**: [Open an issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with a `.agtheme` archive or repo link.
 - **Pull request**: Add your theme under `themes/<github-handle>/<theme-slug>/`, run the check, and commit only your theme folder (see [CONTRIBUTING.md](CONTRIBUTING.md)):
 
   ```sh
