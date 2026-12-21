@@ -1,8 +1,16 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-21T10:21:17.862Z",
+  "generated_at": "2026-12-21T12:43:52.221Z",
   "themes": {
+    "msynannan/forest-calico": {
+      "displayName": "幽林三花",
+      "description": "晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。",
+      "labels": {
+        "dark": "幽林三花",
+        "light": "幽林三花"
+      }
+    },
     "yuzhiqiang1993/abyssal-biolume": {
       "displayName": "深渊荧光",
       "description": "日夜双模式海洋主题：白天是浅海日光光束与清透水母，夜里潜入深海青蓝荧光世界。",

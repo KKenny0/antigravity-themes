@@ -20,7 +20,7 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 ## 主题画廊
 
 <!-- AUTO:GALLERY_ZH:START -->
-共 11 套主题。
+共 12 套主题。
 
 <table>
   <tr>
@@ -45,7 +45,7 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon-light.svg"><img src="themes/sunken-dragon/assets/sunken-dragon-light.svg" width="420" alt="沉渊火龙"/></a><br/><strong><a href="themes/sunken-dragon">沉渊火龙</a></strong> · 日夜双模式<br/>Monokai 风格的日夜古堡火龙主题：白天是暖羊皮纸与暮霞龙堡，夜里是深炭黑与熔岩龙息。<br/><a href="dist/sunken-dragon-e141d72c.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%"></td>
+    <td width="50%" valign="top"><a href="themes/msynannan/forest-calico/assets/home-light.svg"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="幽林三花"/></a><br/><strong><a href="themes/msynannan/forest-calico">幽林三花</a></strong> · 日夜双模式<br/>晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。<br/><a href="dist/forest-calico-c9be0801.agtheme">下载 v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
   </tr>
 </table>
 <!-- AUTO:GALLERY_ZH:END -->
@@ -97,7 +97,7 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 <!-- AUTO:HOT_ZH:START -->
 | # | 主题 | 安装 |
 | :---: | :--- | ---: |
-| 1 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 12 |
+| 1 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 13 |
 | 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
 | 3 | [樱雪和纸](dist/sakura-washi-ca7795f4.agtheme) | 4 |
 | 4 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 3 |
@@ -109,6 +109,18 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 ## 创作者
 
 <!-- AUTO:CREATORS_ZH:START -->
+<table>
+  <tr>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 125 分</sub></td>
+  </tr>
+</table>
+
+| 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 0 | 125 | `forest-calico` |
+
+### 维护者
+
 <table><tr>
   <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 套主题</sub></td>
 </tr></table>

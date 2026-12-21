@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T10:21:17.862Z",
+  "generated_at": "2026-12-21T12:43:52.222Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,8 +16,8 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 11,
-      "downloads": 33,
-      "score": 1408,
+      "downloads": 34,
+      "score": 1409,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -30,6 +30,22 @@
         "kyoto-midnight-rain-0f63387e",
         "abyssal-biolume-dc40e06a",
         "sunken-dragon-e141d72c"
+      ]
+    },
+    {
+      "rank": 2,
+      "community_rank": 1,
+      "is_official": false,
+      "id": "msynannan",
+      "name": "msynannan",
+      "github": "msynannan",
+      "url": "https://github.com/msynannan",
+      "avatar_url": "https://avatars.githubusercontent.com/msynannan?s=64",
+      "theme_count": 1,
+      "downloads": 0,
+      "score": 125,
+      "themes": [
+        "forest-calico-c9be0801"
       ]
     }
   ],
@@ -91,7 +107,7 @@
       "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
       "sha256": "ba387933f544d06c09e62460c7f83d54c6863b191f014f2393cc3a303811560a",
       "size_bytes": 127757,
-      "downloads": 12,
+      "downloads": 13,
       "variants": [
         {
           "id": "antigravity-studio-dark-4a215d63",
@@ -994,6 +1010,96 @@
             "sidebar": "#f0eae0eb",
             "primary": "#c2410c",
             "foreground": "#2c2328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "forest-calico-c9be0801",
+      "uid": "msynannan/forest-calico",
+      "slug": "forest-calico",
+      "author_key": "msynannan",
+      "source_path": "themes/msynannan/forest-calico",
+      "name": "forest-calico-c9be0801",
+      "display_name": "Forest Calico",
+      "display_name_zh": "幽林三花",
+      "description": "Morning sun and moonlight drift across a mossy bridge while a chubby calico naps in the glade, peeking up only when you start typing.",
+      "description_zh": "晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。",
+      "i18n": {
+        "en": {
+          "displayName": "Forest Calico",
+          "description": "Morning sun and moonlight drift across a mossy bridge while a chubby calico naps in the glade, peeking up only when you start typing.",
+          "labels": {
+            "dark": "Forest Calico",
+            "light": "Forest Calico"
+          }
+        },
+        "zh-CN": {
+          "displayName": "幽林三花",
+          "description": "晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。",
+          "labels": {
+            "dark": "幽林三花",
+            "light": "幽林三花"
+          }
+        }
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "msynannan",
+        "url": "https://github.com/msynannan",
+        "github": "msynannan",
+        "avatar": "https://avatars.githubusercontent.com/msynannan?s=64"
+      },
+      "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/msynannan/forest-calico",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dual",
+        "light",
+        "dark",
+        "forest",
+        "pixel-art",
+        "cozy",
+        "cat",
+        "animated"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "has_composer_pet": true,
+      "cover_path": "themes/msynannan/forest-calico/assets/home-light.svg",
+      "cover_rendering": "pixelated",
+      "cover_background": "#f3ecda",
+      "archive_path": "dist/forest-calico-c9be0801.agtheme",
+      "sha256": "ad96a507d8f7894a3ef6d6cd0dec0ccc65d1b79c77a03ea885d832cfd29665b2",
+      "size_bytes": 288261,
+      "downloads": 0,
+      "variants": [
+        {
+          "id": "forest-calico-dark-c9be0801",
+          "label": "Forest Calico",
+          "label_zh": "幽林三花",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#1c2529",
+            "surface": "#243035",
+            "sidebar": "#151d20eb",
+            "primary": "#a2e57b",
+            "foreground": "#f2fffc"
+          }
+        },
+        {
+          "id": "forest-calico-light-c9be0801",
+          "label": "Forest Calico",
+          "label_zh": "幽林三花",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#f3ecda",
+            "surface": "#faf5e6f0",
+            "sidebar": "#e6dec7ee",
+            "primary": "#226a3e",
+            "foreground": "#2b2319"
           }
         }
       ]

@@ -20,7 +20,7 @@ Community themes for Antigravity App. Pure theme packs—install directly via an
 ## Theme gallery
 
 <!-- AUTO:GALLERY_EN:START -->
-11 themes.
+12 themes.
 
 <table>
   <tr>
@@ -45,7 +45,7 @@ Community themes for Antigravity App. Pure theme packs—install directly via an
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon-light.svg"><img src="themes/sunken-dragon/assets/sunken-dragon-light.svg" width="420" alt="Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">Sunken Dragon</a></strong> · Light & Dark<br/>Monokai-inspired citadel and dragon in Light and Dark: warm parchment sunset by day, charcoal lava fire by night.<br/><a href="dist/sunken-dragon-e141d72c.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%"></td>
+    <td width="50%" valign="top"><a href="themes/msynannan/forest-calico/assets/home-light.svg"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="Forest Calico"/></a><br/><strong><a href="themes/msynannan/forest-calico">Forest Calico</a></strong> · Light & Dark<br/>Morning sun and moonlight drift across a mossy bridge while a chubby calico naps in the glade, peeking up only when you start typing.<br/><a href="dist/forest-calico-c9be0801.agtheme">Download v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
   </tr>
 </table>
 <!-- AUTO:GALLERY_EN:END -->
@@ -95,7 +95,7 @@ If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-st
 <!-- AUTO:HOT_EN:START -->
 | # | Theme | Installs |
 | :---: | :--- | ---: |
-| 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 12 |
+| 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 13 |
 | 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
 | 3 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 4 |
 | 4 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 3 |
@@ -105,6 +105,18 @@ If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-st
 ## Creators
 
 <!-- AUTO:CREATORS_EN:START -->
+<table>
+  <tr>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 125 pts</sub></td>
+  </tr>
+</table>
+
+| Rank | Creator | Themes | Installs | Score | Highlights |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 0 | 125 | `forest-calico` |
+
+### Maintainers
+
 <table><tr>
   <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 themes</sub></td>
 </tr></table>
