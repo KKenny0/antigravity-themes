@@ -1,0 +1,81 @@
+{
+  "name": "antigravity-studio",
+  "displayName": "Antigravity Studio",
+  "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+  "version": "1.2.0",
+  "author": {
+    "name": "yuzhiqiang1993",
+    "url": "https://github.com/yuzhiqiang1993"
+  },
+  "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/antigravity-studio",
+  "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+  "studioUid": "yuzhiqiang1993/antigravity-studio",
+  "studioSlug": "antigravity-studio",
+  "tags": ["dual", "light", "dark", "pixel-art", "octopus", "animated"],
+  "i18n": {
+    "en": {
+      "displayName": "Antigravity Studio",
+      "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+      "labels": {
+        "light": "Antigravity Studio",
+        "dark": "Antigravity Studio"
+      }
+    },
+    "zh-CN": {
+      "displayName": "Antigravity Studio",
+      "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+      "labels": {
+        "light": "Antigravity Studio",
+        "dark": "Antigravity Studio"
+      }
+    }
+  },
+  "composerPet": {
+    "version": 1,
+    "name": "Studio Octopus",
+    "sprite": "assets/octopus.png",
+    "sheetLayout": "dual-8x8",
+    "rendering": "pixelated",
+    "displaySize": 44,
+    "narrowSize": 36,
+    "facing": "left",
+    "groundOffsetY": 9,
+    "palette": {
+      "light": {
+        "water": "#3894ea",
+        "glint": "#076ed0",
+        "paper": "#f4faff",
+        "ink": "#1259a4"
+      },
+      "dark": {
+        "water": "#52dafa",
+        "glint": "#86f9ff",
+        "paper": "#102944",
+        "ink": "#acf4ff"
+      }
+    },
+    "effects": {
+      "ripple": true,
+      "bubbles": true,
+      "subagentSquad": true
+    },
+    "captions": {
+      "zh-CN": {
+        "thinking": "思考中…",
+        "deepThinking": "深度思考 · {sec}s",
+        "idea": "想到了，开干",
+        "replySpeed": "输出中 · {tps}",
+        "replyTurbo": "飙速输出 · {tps}",
+        "waitConfirm": "等你确认！"
+      },
+      "en": {
+        "thinking": "Thinking…",
+        "deepThinking": "Deep thinking · {sec}s",
+        "idea": "Got it, on it!",
+        "replySpeed": "Replying · {tps}",
+        "replyTurbo": "Turbo · {tps}",
+        "waitConfirm": "Confirm needed!"
+      }
+    }
+  }
+}

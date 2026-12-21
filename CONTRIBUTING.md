@@ -108,6 +108,7 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
    - SVG 内严禁包含 `<script>`、`javascript:`、`foreignObject`、`on*=` 事件、`<!DOCTYPE` 或外部资源 `href`/`url(...)`（仅允许静态图形与纯 CSS `@keyframes` 动画，推荐配合 `@media (prefers-reduced-motion: reduce)`）。
 4. **必须有合法色板**：`seeds` 需提供有效的不透明十六进制 `background`、`foreground`、`primary`（建议完整补齐 `primaryForeground`、`codeForeground` 与 18 项 `syntax` token，且正文/按钮均满足 WCAG AA 对比度）。
 5. **语义化版本号**：`plugin.json` 中的 `version` 需采用 `major.minor.patch` 格式（如 `1.0.0`）。后续优化配色或壁纸时，调高版本号即可触发 Studio 客户端一键升级提示。
+6. **可选：输入框互动伙伴（`composerPet`）**：想要像官方 Studio 主题一样在输入框上沿拥有随思考/编辑文件/飙速输出/等待确认/多子代理实时联动的专属像素伙伴，只需按 [Composer Pet 制作规范](docs/COMPOSER_PET_SPEC.md) 提供 1 张 4×8 或 8×8 透明 PNG/WebP 精灵图（`≤ 128 KiB`）并在 `plugin.json` 声明 `composerPet`，零 JS 即可获得全套细化动效。参考样板：`themes/antigravity-studio/`。
 
 ---
 

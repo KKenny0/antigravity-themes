@@ -143,7 +143,18 @@ themes/<github-handle>/<theme-slug>/
   - `chat` (`1600x900`): Keep subtle and low-contrast — prose and thinking rows sit directly on top with no opaque bubbles.
   - `chatColumn` (`800x900`, `preserveAspectRatio="none"`): Rendered with `object-fill` across the reading column; use stretch-safe horizontal gradients to cushion text readability without distorting geometry.
 
-### 3.5 Pre-PR Checklist & Prohibitions
+### 3.5 Optional Declarative Composer Pet (`composerPet` in `plugin.json`)
+
+Themes can optionally ship an interactive pixel-art or illustrated companion that patrols above the Antigravity App composer bar via Antigravity Studio's Composer HUD — **zero JavaScript required**. See [`docs/COMPOSER_PET_SPEC.md`](docs/COMPOSER_PET_SPEC.md) and the reference pack `themes/antigravity-studio/` for the full grid map and templates.
+
+- **Minimal setup**: add `"composerPet": { "version": 1, "sprite": "assets/pet.png" }` to `plugin.json`.
+- **Sprite sheets**: `.png` or `.webp` only (`<= 128 KiB`, max `1024x1024`, square frames `>= 16px`, magic bytes verified):
+  - `single-4x8` (`width:height = 2:1`, e.g., `512x256`): 4 rows × 8 cols (`Row 0` idle/typing, `Row 1` walk/reply, `Row 2` tool/wave, `Row 3` col 0 sleep, col 1 error, cols 2..7 thinking 6-frame loop with 1→2→3 dots above the head).
+  - `dual-8x8` (`width:height = 1:1`, e.g., `512x512`): Rows 0..3 light mode, Rows 4..7 dark mode.
+  - Or supply separate `spriteLight` and `spriteDark` (each 4×8).
+- **Optional customization**: `rendering` (`"pixelated"` | `"auto"`), `facing` (`"left"` | `"right"`), `displaySize` (`28..56`), `narrowSize` (`24..48`), `groundOffsetY` (`-10..20`), `palette.{light,dark}.{water,glint,paper,ink}` (opaque hex), `effects.{ripple,bubbles,subagentSquad}`, and plain-text bilingual `captions` (`en` / `zh-CN`, each `<= 28` chars).
+
+### 3.6 Pre-PR Checklist & Prohibitions
 
 1. Run the official validator from the repo root:
    ```bash

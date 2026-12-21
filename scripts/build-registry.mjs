@@ -44,8 +44,37 @@ const MAX_MANIFEST_BYTES = 32 * 1024;
 const MAX_THEME_JSON_BYTES = 64 * 1024;
 const MAX_SVG_BYTES = 512 * 1024;
 const MAX_RASTER_BYTES = 4 * 1024 * 1024;
+const MAX_PET_SPRITE_BYTES = 128 * 1024;
+const MAX_PET_SPRITE_DIM = 1024;
+const PET_SPRITE_COLS = 8;
+const PET_MIN_FRAME_SIZE = 16;
+const MAX_PET_NAME_CHARS = 48;
+const MAX_PET_CAPTION_CHARS = 28;
 const MAX_ARCHIVE_BYTES = 20 * 1024 * 1024;
 const MAX_THEMES_PER_PACK = 32;
+
+const ALLOWED_PET_CAPTION_KEYS = new Set([
+  'thinking',
+  'deepThinking',
+  'idea',
+  'replying',
+  'replySpeed',
+  'replyTurbo',
+  'waitConfirm',
+  'compacting',
+  'switching',
+  'switched',
+  'toolFallback',
+  'working',
+  'retrying',
+  'errQuota',
+  'errRate',
+  'errCtx',
+  'errAuth',
+  'errBusy',
+  'errNet',
+  'errGeneric',
+]);
 
 const RESERVED_BOTH = new Set(['default', 'catppuccin', 'everforest', 'gruvbox material']);
 const RESERVED_LIGHT = new Set(['default light', 'legacy light', 'one light', 'solarized light']);
@@ -323,6 +352,247 @@ function validateWallpaper(packDir, relSrc, errors) {
   }
   errors.push(`Unsupported wallpaper extension ${ext}: ${relSrc}`);
   return null;
+}
+
+function parsePngDimensions(buf) {
+  if (
+    buf.length < 24 ||
+    buf[0] !== 0x89 ||
+    buf[1] !== 0x50 ||
+    buf[2] !== 0x4e ||
+    buf[3] !== 0x47 ||
+    buf[4] !== 0x0d ||
+    buf[5] !== 0x0a ||
+    buf[6] !== 0x1a ||
+    buf[7] !== 0x0a ||
+    buf.subarray(12, 16).toString('ascii') !== 'IHDR'
+  ) {
+    return null;
+  }
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function parseWebpDimensions(buf) {
+  if (
+    buf.length < 30 ||
+    buf.subarray(0, 4).toString('ascii') !== 'RIFF' ||
+    buf.subarray(8, 12).toString('ascii') !== 'WEBP'
+  ) {
+    return null;
+  }
+  const chunk = buf.subarray(12, 16).toString('ascii');
+  if (chunk === 'VP8X') {
+    const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+    const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+    return { width, height };
+  }
+  if (chunk === 'VP8L') {
+    if (buf[20] !== 0x2f) return null;
+    const bits = buf.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+  }
+  if (chunk === 'VP8 ') {
+    if (buf[23] !== 0x9d || buf[24] !== 0x01 || buf[25] !== 0x2a) return null;
+    return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+  }
+  return null;
+}
+
+function hasControlChars(str) {
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i);
+    if (code < 0x20 || code === 0x7f) return true;
+  }
+  return false;
+}
+
+function validatePetSpriteFile(packDir, relSrc, expectedLayout, fieldLabel, errors) {
+  const trimmed = String(relSrc || '').trim();
+  if (!trimmed || trimmed.includes('://') || trimmed.startsWith('/') || trimmed.startsWith('\\')) {
+    errors.push(`${fieldLabel}: invalid sprite path "${relSrc}"`);
+    return false;
+  }
+  const normalized = path.posix.normalize(trimmed.replaceAll('\\', '/'));
+  if (!normalized.startsWith('assets/') || normalized.includes('..')) {
+    errors.push(`${fieldLabel}: sprite must live under assets/ ("${relSrc}")`);
+    return false;
+  }
+  const packReal = fs.realpathSync(packDir);
+  const absPath = path.resolve(path.join(packDir, normalized));
+  if (!absPath.startsWith(packReal + path.sep) && !absPath.startsWith(path.resolve(packDir) + path.sep)) {
+    errors.push(`${fieldLabel}: sprite escapes pack directory ("${relSrc}")`);
+    return false;
+  }
+  if (!fs.existsSync(absPath)) {
+    errors.push(`${fieldLabel}: sprite file not found ("${relSrc}")`);
+    return false;
+  }
+  const lstat = fs.lstatSync(absPath);
+  if (lstat.isSymbolicLink() || !lstat.isFile()) {
+    errors.push(`${fieldLabel}: sprite must be a regular file, not a symlink ("${relSrc}")`);
+    return false;
+  }
+  if (!fs.realpathSync(absPath).startsWith(packReal + path.sep)) {
+    errors.push(`${fieldLabel}: sprite real path escapes pack directory ("${relSrc}")`);
+    return false;
+  }
+  const ext = path.extname(absPath).toLowerCase();
+  if (ext !== '.png' && ext !== '.webp') {
+    errors.push(`${fieldLabel}: only transparent .png or .webp sprites are supported (got "${ext}")`);
+    return false;
+  }
+  const raw = fs.readFileSync(absPath);
+  if (raw.length === 0 || raw.length > MAX_PET_SPRITE_BYTES) {
+    errors.push(`${fieldLabel}: sprite size ${raw.length} bytes out of range (1..${MAX_PET_SPRITE_BYTES})`);
+    return false;
+  }
+  const dims = ext === '.png' ? parsePngDimensions(raw) : parseWebpDimensions(raw);
+  if (!dims) {
+    errors.push(`${fieldLabel}: file header does not match valid ${ext} image ("${relSrc}")`);
+    return false;
+  }
+  const { width: w, height: h } = dims;
+  if (w <= 0 || h <= 0 || w > MAX_PET_SPRITE_DIM || h > MAX_PET_SPRITE_DIM) {
+    errors.push(`${fieldLabel}: sprite dimensions ${w}x${h} exceed ${MAX_PET_SPRITE_DIM}x${MAX_PET_SPRITE_DIM}`);
+    return false;
+  }
+  if (w % PET_SPRITE_COLS !== 0) {
+    errors.push(`${fieldLabel}: sprite width ${w} must be divisible by ${PET_SPRITE_COLS} columns`);
+    return false;
+  }
+  const frame = w / PET_SPRITE_COLS;
+  if (frame < PET_MIN_FRAME_SIZE) {
+    errors.push(`${fieldLabel}: frame size ${frame}px is smaller than ${PET_MIN_FRAME_SIZE}px`);
+    return false;
+  }
+  if (expectedLayout === 'single-4x8' && h !== frame * 4) {
+    errors.push(`${fieldLabel}: expected single-4x8 height ${frame * 4}px (4 rows x ${frame}px), got ${h}px`);
+    return false;
+  }
+  if (expectedLayout === 'dual-8x8' && h !== frame * 8) {
+    errors.push(`${fieldLabel}: expected dual-8x8 height ${frame * 8}px (8 rows x ${frame}px), got ${h}px`);
+    return false;
+  }
+  if (!expectedLayout && h !== frame * 4 && h !== frame * 8) {
+    errors.push(`${fieldLabel}: sprite ${w}x${h} does not match 4x8 (${frame * 4}px) or 8x8 (${frame * 8}px) grid`);
+    return false;
+  }
+  return true;
+}
+
+function validateComposerPet(packDir, rawPet, errors) {
+  if (rawPet === undefined || rawPet === null) return false;
+  if (typeof rawPet !== 'object' || Array.isArray(rawPet)) {
+    errors.push('composerPet must be an object');
+    return false;
+  }
+  if (rawPet.version !== undefined && rawPet.version !== 1) {
+    errors.push(`composerPet.version must be 1 (got ${JSON.stringify(rawPet.version)})`);
+  }
+  if (rawPet.name !== undefined) {
+    if (typeof rawPet.name !== 'string' || hasControlChars(rawPet.name) || Array.from(rawPet.name.trim()).length > MAX_PET_NAME_CHARS) {
+      errors.push(`composerPet.name must be plain text within ${MAX_PET_NAME_CHARS} characters`);
+    }
+  }
+  const layout = rawPet.sheetLayout === undefined ? '' : String(rawPet.sheetLayout).trim().toLowerCase();
+  if (layout && layout !== 'single-4x8' && layout !== 'dual-8x8') {
+    errors.push(`composerPet.sheetLayout must be "single-4x8" or "dual-8x8" (got "${rawPet.sheetLayout}")`);
+  }
+  const hasSprite = typeof rawPet.sprite === 'string' && rawPet.sprite.trim() !== '';
+  const hasLight = typeof rawPet.spriteLight === 'string' && rawPet.spriteLight.trim() !== '';
+  const hasDark = typeof rawPet.spriteDark === 'string' && rawPet.spriteDark.trim() !== '';
+  if (!hasSprite && !hasLight && !hasDark) {
+    errors.push('composerPet must specify at least one of sprite, spriteLight, or spriteDark');
+  }
+  if (hasSprite) validatePetSpriteFile(packDir, rawPet.sprite, layout, 'composerPet.sprite', errors);
+  if (hasLight) validatePetSpriteFile(packDir, rawPet.spriteLight, 'single-4x8', 'composerPet.spriteLight', errors);
+  if (hasDark) validatePetSpriteFile(packDir, rawPet.spriteDark, 'single-4x8', 'composerPet.spriteDark', errors);
+
+  if (rawPet.rendering !== undefined && !['pixelated', 'auto'].includes(String(rawPet.rendering).toLowerCase())) {
+    errors.push(`composerPet.rendering must be "pixelated" or "auto" (got "${rawPet.rendering}")`);
+  }
+  if (rawPet.facing !== undefined && !['left', 'right'].includes(String(rawPet.facing).toLowerCase())) {
+    errors.push(`composerPet.facing must be "left" or "right" (got "${rawPet.facing}")`);
+  }
+  const checkIntRange = (field, lo, hi) => {
+    if (rawPet[field] === undefined) return;
+    if (!Number.isInteger(rawPet[field]) || rawPet[field] < lo || rawPet[field] > hi) {
+      errors.push(`composerPet.${field} must be an integer in ${lo}..${hi} (got ${JSON.stringify(rawPet[field])})`);
+    }
+  };
+  checkIntRange('displaySize', 28, 56);
+  checkIntRange('narrowSize', 24, 48);
+  checkIntRange('groundOffsetY', -10, 20);
+
+  if (rawPet.palette !== undefined) {
+    if (!rawPet.palette || typeof rawPet.palette !== 'object' || Array.isArray(rawPet.palette)) {
+      errors.push('composerPet.palette must be an object with light/dark keys');
+    } else {
+      for (const [mode, colors] of Object.entries(rawPet.palette)) {
+        if (mode !== 'light' && mode !== 'dark') {
+          errors.push(`composerPet.palette.${mode} is not allowed (only "light" and "dark")`);
+          continue;
+        }
+        if (!colors || typeof colors !== 'object' || Array.isArray(colors)) {
+          errors.push(`composerPet.palette.${mode} must be an object`);
+          continue;
+        }
+        for (const [k, v] of Object.entries(colors)) {
+          if (!['water', 'glint', 'paper', 'ink'].includes(k)) {
+            errors.push(`composerPet.palette.${mode}.${k} is not a valid palette token`);
+          } else if (v !== '' && !isOpaqueHex(v)) {
+            errors.push(`composerPet.palette.${mode}.${k} must be opaque #rgb or #rrggbb (got "${v}")`);
+          }
+        }
+      }
+    }
+  }
+
+  if (rawPet.effects !== undefined) {
+    if (!rawPet.effects || typeof rawPet.effects !== 'object' || Array.isArray(rawPet.effects)) {
+      errors.push('composerPet.effects must be an object');
+    } else {
+      for (const [k, v] of Object.entries(rawPet.effects)) {
+        if (!['ripple', 'bubbles', 'subagentSquad'].includes(k)) {
+          errors.push(`composerPet.effects.${k} is not a supported effect flag`);
+        } else if (typeof v !== 'boolean') {
+          errors.push(`composerPet.effects.${k} must be a boolean`);
+        }
+      }
+    }
+  }
+
+  if (rawPet.captions !== undefined) {
+    if (!rawPet.captions || typeof rawPet.captions !== 'object' || Array.isArray(rawPet.captions)) {
+      errors.push('composerPet.captions must be an object keyed by "zh-CN" and/or "en"');
+    } else {
+      for (const [loc, dict] of Object.entries(rawPet.captions)) {
+        const norm = normalizeLocaleTag(loc);
+        if (!norm || !ALLOWED_LOCALES.has(norm)) {
+          errors.push(`composerPet.captions: unsupported locale "${loc}" (only "zh-CN" and "en" are allowed)`);
+          continue;
+        }
+        if (!dict || typeof dict !== 'object' || Array.isArray(dict)) {
+          errors.push(`composerPet.captions.${loc} must be an object`);
+          continue;
+        }
+        for (const [k, v] of Object.entries(dict)) {
+          if (!ALLOWED_PET_CAPTION_KEYS.has(k)) {
+            errors.push(`composerPet.captions.${loc}.${k} is not a recognized caption key`);
+            continue;
+          }
+          if (typeof v !== 'string' || hasControlChars(v)) {
+            errors.push(`composerPet.captions.${loc}.${k} must be a plain string without control characters`);
+            continue;
+          }
+          if (Array.from(v.trim()).length > MAX_PET_CAPTION_CHARS) {
+            errors.push(`composerPet.captions.${loc}.${k} exceeds ${MAX_PET_CAPTION_CHARS} characters`);
+          }
+        }
+      }
+    }
+  }
+  return true;
 }
 
 // 零依赖标准 ZIP 打包器（兼容 Go archive/zip 与所有主流解压工具）
@@ -862,6 +1132,7 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
     });
   }
 
+  const hasComposerPet = validateComposerPet(packDir, manifest.composerPet, errors);
   const i18n = buildNormalizedPackI18n(manifest, meta, variants, slug, errors);
   if (errors.length > 0) return { errors };
 
@@ -893,6 +1164,7 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
       hasLight,
       hasDark,
       hasWallpaper,
+      hasComposerPet,
       coverRel,
       coverRendering,
       coverBg,
@@ -977,6 +1249,7 @@ function finalizeThemePack(parsed) {
     hasLight,
     hasDark,
     hasWallpaper,
+    hasComposerPet,
     coverRel,
     coverRendering,
     coverBg,
@@ -1049,6 +1322,7 @@ function finalizeThemePack(parsed) {
     has_light: hasLight,
     has_dark: hasDark,
     has_wallpaper: hasWallpaper,
+    has_composer_pet: Boolean(hasComposerPet),
     cover_path: coverRel,
     cover_rendering: coverRendering,
     cover_background: coverBg,
@@ -1164,7 +1438,7 @@ async function main() {
     themes.push(res.entry);
     finalizedPacks.push({ ...parsed, entry: res.entry, fullI18n: res.fullI18n });
     console.log(
-      `✓ ${res.entry.uid} -> ${res.entry.id} (${res.entry.variants.length} variant${res.entry.variants.length > 1 ? 's' : ''}, ${(res.entry.size_bytes / 1024).toFixed(1)} KB, sha256=${res.entry.sha256.slice(0, 12)})`,
+      `✓ ${res.entry.uid} -> ${res.entry.id} (${res.entry.variants.length} variant${res.entry.variants.length > 1 ? 's' : ''}${res.entry.has_composer_pet ? ', pet' : ''}, ${(res.entry.size_bytes / 1024).toFixed(1)} KB, sha256=${res.entry.sha256.slice(0, 12)})`,
     );
   }
 
