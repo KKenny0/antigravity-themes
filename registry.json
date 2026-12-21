@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-20T16:05:04.174Z",
+  "generated_at": "2026-12-21T01:25:34.001Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -15,9 +15,9 @@
       "github": "yuzhiqiang1993",
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
-      "theme_count": 10,
-      "downloads": 8,
-      "score": 1108,
+      "theme_count": 11,
+      "downloads": 16,
+      "score": 1241,
       "themes": [
         "sakura-washi-ca7795f4",
         "latte-cloud-4fc6a70a",
@@ -28,7 +28,8 @@
         "iron-pink-90adab86",
         "kyoto-midnight-rain-0f63387e",
         "abyssal-biolume-dc40e06a",
-        "sunken-dragon-e141d72c"
+        "sunken-dragon-e141d72c",
+        "antigravity-studio-4a215d63"
       ]
     }
   ],
@@ -78,6 +79,7 @@
       "has_light": true,
       "has_dark": false,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/sakura-washi/assets/home.webp",
       "cover_rendering": "auto",
       "cover_background": "#faf5f2",
@@ -147,6 +149,7 @@
       "has_light": true,
       "has_dark": false,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/latte-cloud/assets/home.webp",
       "cover_rendering": "auto",
       "cover_background": "#eff1f5",
@@ -216,6 +219,7 @@
       "has_light": true,
       "has_dark": false,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/matcha-mist/assets/home.webp",
       "cover_rendering": "auto",
       "cover_background": "#f5f2e6",
@@ -288,6 +292,7 @@
       "has_light": true,
       "has_dark": true,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/nordic-snow/assets/home-light.webp",
       "cover_rendering": "auto",
       "cover_background": "#f6f8fb",
@@ -373,6 +378,7 @@
       "has_light": true,
       "has_dark": true,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/floating-greenhouse/assets/greenhouse-daylight.svg",
       "cover_rendering": "pixelated",
       "cover_background": "#eaf2ea",
@@ -458,6 +464,7 @@
       "has_light": true,
       "has_dark": true,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/porcelain-ink/assets/porcelain-day.svg",
       "cover_rendering": "auto",
       "cover_background": "#f5f3ec",
@@ -545,6 +552,7 @@
       "has_light": true,
       "has_dark": true,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/iron-pink/assets/home-light.svg",
       "cover_rendering": "auto",
       "cover_background": "#f8f4f7",
@@ -628,6 +636,7 @@
       "has_light": false,
       "has_dark": true,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/kyoto-midnight-rain/assets/kyoto-rain.svg",
       "cover_rendering": "auto",
       "cover_background": "#0c0e17",
@@ -697,6 +706,7 @@
       "has_light": false,
       "has_dark": true,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/abyssal-biolume/assets/abyssal-biolume.svg",
       "cover_rendering": "auto",
       "cover_background": "#040d18",
@@ -766,6 +776,7 @@
       "has_light": false,
       "has_dark": true,
       "has_wallpaper": true,
+      "has_composer_pet": false,
       "cover_path": "themes/sunken-dragon/assets/sunken-dragon.svg",
       "cover_rendering": "auto",
       "cover_background": "#131117",
@@ -786,6 +797,95 @@
             "sidebar": "#0d0b10e0",
             "primary": "#f97316",
             "foreground": "#f4f1ea"
+          }
+        }
+      ]
+    },
+    {
+      "id": "antigravity-studio-4a215d63",
+      "uid": "yuzhiqiang1993/antigravity-studio",
+      "slug": "antigravity-studio",
+      "legacy_id": "antigravity-studio",
+      "author_key": "yuzhiqiang1993",
+      "source_path": "themes/antigravity-studio",
+      "name": "antigravity-studio-4a215d63",
+      "display_name": "Antigravity Studio",
+      "display_name_zh": "Antigravity Studio",
+      "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+      "description_zh": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+      "i18n": {
+        "en": {
+          "displayName": "Antigravity Studio",
+          "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+          "labels": {
+            "dark": "Antigravity Studio",
+            "light": "Antigravity Studio"
+          }
+        },
+        "zh-CN": {
+          "displayName": "Antigravity Studio",
+          "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+          "labels": {
+            "dark": "Antigravity Studio",
+            "light": "Antigravity Studio"
+          }
+        }
+      },
+      "version": "1.2.0",
+      "author": {
+        "name": "yuzhiqiang1993",
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
+      },
+      "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/antigravity-studio",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dual",
+        "light",
+        "dark",
+        "pixel-art",
+        "octopus",
+        "animated"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "has_composer_pet": true,
+      "cover_path": "themes/antigravity-studio/assets/home-light.svg",
+      "cover_rendering": "pixelated",
+      "cover_background": "#f4faff",
+      "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
+      "sha256": "a05a4c3d72b63a48e4506d0c1e883f62e4eea7e33e236d261c76c531de63fa38",
+      "size_bytes": 127726,
+      "downloads": 8,
+      "variants": [
+        {
+          "id": "antigravity-studio-dark-4a215d63",
+          "label": "Antigravity Studio",
+          "label_zh": "Antigravity Studio",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#080f20",
+            "surface": "#101e36",
+            "sidebar": "#07132cf5",
+            "primary": "#5adfff",
+            "foreground": "#e8f4ff"
+          }
+        },
+        {
+          "id": "antigravity-studio-light-4a215d63",
+          "label": "Antigravity Studio",
+          "label_zh": "Antigravity Studio",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#f4faff",
+            "surface": "#ffffff",
+            "sidebar": "#e7f3fdf5",
+            "primary": "#115adc",
+            "foreground": "#0f2342"
           }
         }
       ]

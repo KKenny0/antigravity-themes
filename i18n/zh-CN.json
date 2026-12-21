@@ -1,13 +1,21 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-20T16:05:04.173Z",
+  "generated_at": "2026-12-21T01:25:34.000Z",
   "themes": {
     "yuzhiqiang1993/abyssal-biolume": {
       "displayName": "深渊荧光",
       "description": "深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。",
       "labels": {
         "dark": "深渊荧光"
+      }
+    },
+    "yuzhiqiang1993/antigravity-studio": {
+      "displayName": "Antigravity Studio",
+      "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+      "labels": {
+        "dark": "Antigravity Studio",
+        "light": "Antigravity Studio"
       }
     },
     "yuzhiqiang1993/floating-greenhouse": {

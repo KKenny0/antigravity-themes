@@ -61,7 +61,7 @@
 ## 主题画廊
 
 <!-- AUTO:GALLERY_ZH:START -->
-共 **10** 套主题。点壁纸看原图，点主题名看配置。[如何安装](#安装主题)
+共 **11** 套主题。点壁纸看原图，点主题名看配置。[如何安装](#安装主题)
 
 <table>
   <tr>
@@ -84,6 +84,10 @@
     <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="深渊荧光"/></a><br/><strong><a href="themes/abyssal-biolume">深渊荧光</a></strong> · 暗色 <img src="https://placehold.co/12x12/040d18/040d18.png" width="12" height="12" alt="#040d18"/> <img src="https://placehold.co/12x12/22d3ee/22d3ee.png" width="12" height="12" alt="#22d3ee"/> <img src="https://placehold.co/12x12/e2f5fb/e2f5fb.png" width="12" height="12" alt="#e2f5fb"/><br/>深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon.svg"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="沉渊火龙"/></a><br/><strong><a href="themes/sunken-dragon">沉渊火龙</a></strong> · 暗色 <img src="https://placehold.co/12x12/131117/131117.png" width="12" height="12" alt="#131117"/> <img src="https://placehold.co/12x12/f97316/f97316.png" width="12" height="12" alt="#f97316"/> <img src="https://placehold.co/12x12/f4f1ea/f4f1ea.png" width="12" height="12" alt="#f4f1ea"/><br/>偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。<br/><a href="dist/sunken-dragon-e141d72c.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · 日夜双模式 <img src="https://placehold.co/12x12/080f20/080f20.png" width="12" height="12" alt="#080f20"/> <img src="https://placehold.co/12x12/5adfff/5adfff.png" width="12" height="12" alt="#5adfff"/> <img src="https://placehold.co/12x12/e8f4ff/e8f4ff.png" width="12" height="12" alt="#e8f4ff"/> <img src="https://placehold.co/12x12/f4faff/f4faff.png" width="12" height="12" alt="#f4faff"/><br/>Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。<br/><a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%"></td>
+  </tr>
 </table>
 <!-- AUTO:GALLERY_ZH:END -->
 
@@ -94,11 +98,11 @@
 <!-- AUTO:HOT_ZH:START -->
 | 排名 | 主题包下载 | 热度 |
 | :---: | :--- | ---: |
-| 1 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
-| 2 | [猛男粉](dist/iron-pink-90adab86.agtheme) | 1 |
-| 3 | [初雪极境](dist/nordic-snow-1ad724f4.agtheme) | 1 |
-| 4 | [京都夜雨](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
-| 5 | [拿铁云窗](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 8 |
+| 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
+| 3 | [猛男粉](dist/iron-pink-90adab86.agtheme) | 1 |
+| 4 | [初雪极境](dist/nordic-snow-1ad724f4.agtheme) | 1 |
+| 5 | [京都夜雨](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
 <!-- AUTO:HOT_ZH:END -->
 
 <a name="创作者贡献墙与排行榜"></a>
@@ -113,7 +117,7 @@
 ### 维护者
 
 <table><tr>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>10 套主题 · 热度 8</sub></td>
+  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 套主题 · 热度 16</sub></td>
 </tr></table>
 <!-- AUTO:CREATORS_ZH:END -->
 
@@ -190,7 +194,7 @@ You can also ask a coding assistant to follow [AGENTS.md](AGENTS.md) to find a t
 ### Theme gallery
 
 <!-- AUTO:GALLERY_EN:START -->
-Browse **10** themes. Click a wallpaper to view the image or a theme name to see its files. [How to install](#install-a-theme)
+Browse **11** themes. Click a wallpaper to view the image or a theme name to see its files. [How to install](#install-a-theme)
 
 <table>
   <tr>
@@ -213,6 +217,10 @@ Browse **10** themes. Click a wallpaper to view the image or a theme name to see
     <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="Abyssal Biolume"/></a><br/><strong><a href="themes/abyssal-biolume">Abyssal Biolume</a></strong> · Dark <img src="https://placehold.co/12x12/040d18/040d18.png" width="12" height="12" alt="#040d18"/> <img src="https://placehold.co/12x12/22d3ee/22d3ee.png" width="12" height="12" alt="#22d3ee"/> <img src="https://placehold.co/12x12/e2f5fb/e2f5fb.png" width="12" height="12" alt="#e2f5fb"/><br/>Deep-sea blue-teal dark theme with glowing jellyfish and drifting caustic light beams.<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon.svg"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">Sunken Dragon</a></strong> · Dark <img src="https://placehold.co/12x12/131117/131117.png" width="12" height="12" alt="#131117"/> <img src="https://placehold.co/12x12/f97316/f97316.png" width="12" height="12" alt="#f97316"/> <img src="https://placehold.co/12x12/f4f1ea/f4f1ea.png" width="12" height="12" alt="#f4f1ea"/><br/>Monokai-inspired charcoal dark palette with lava-orange accents, citadel silhouettes, and dragon fire.<br/><a href="dist/sunken-dragon-e141d72c.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · Light & Dark <img src="https://placehold.co/12x12/080f20/080f20.png" width="12" height="12" alt="#080f20"/> <img src="https://placehold.co/12x12/5adfff/5adfff.png" width="12" height="12" alt="#5adfff"/> <img src="https://placehold.co/12x12/e8f4ff/e8f4ff.png" width="12" height="12" alt="#e8f4ff"/> <img src="https://placehold.co/12x12/f4faff/f4faff.png" width="12" height="12" alt="#f4faff"/><br/>The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%"></td>
+  </tr>
 </table>
 <!-- AUTO:GALLERY_EN:END -->
 
@@ -223,11 +231,11 @@ The rankings refresh daily. Popularity is the higher of the Studio install count
 <!-- AUTO:HOT_EN:START -->
 | Rank | Download | Popularity |
 | :---: | :--- | ---: |
-| 1 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
-| 2 | [Iron Pink](dist/iron-pink-90adab86.agtheme) | 1 |
-| 3 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 1 |
-| 4 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
-| 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 8 |
+| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
+| 3 | [Iron Pink](dist/iron-pink-90adab86.agtheme) | 1 |
+| 4 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 1 |
+| 5 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
 <!-- AUTO:HOT_EN:END -->
 
 ### Creators
@@ -240,7 +248,7 @@ So far, all themes come from the maintainers. [Share a theme](#share-a-theme) to
 #### Maintainers
 
 <table><tr>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>10 themes · Popularity 8</sub></td>
+  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 themes · Popularity 16</sub></td>
 </tr></table>
 <!-- AUTO:CREATORS_EN:END -->
 
