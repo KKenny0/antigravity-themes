@@ -58,20 +58,6 @@ function swatchImg(hex) {
   return `<img src="https://placehold.co/12x12/${safe}/${safe}.png" width="12" height="12" alt="#${safe}"/>`;
 }
 
-function collectSwatches(theme) {
-  const colors = [];
-  for (const v of theme.variants || []) {
-    for (const c of [v.preview?.background, v.preview?.primary, v.preview?.foreground]) {
-      if (!c) continue;
-      const hex = c.toLowerCase().slice(0, 7);
-      if (!colors.includes(hex)) colors.push(hex);
-      if (colors.length >= 4) break;
-    }
-    if (colors.length >= 4) break;
-  }
-  return colors.map(swatchImg).join(' ');
-}
-
 function isOfficialContributor(c) {
   const id = String(c?.id || '').toLowerCase();
   const gh = String(c?.github || '').toLowerCase();
@@ -96,11 +82,7 @@ function renderCreatorWall(contributors, lang, submitUrl) {
   const officials = contributors.filter((c) => isOfficialContributor(c));
   const lines = [];
 
-  if (community.length === 0) {
-    lines.push(lang === 'zh'
-      ? '目前收录的主题都来自维护者。欢迎[分享你的主题](#分享你的主题)。'
-      : 'So far, all themes come from the maintainers. [Share a theme](#share-a-theme) to add yours.');
-  } else {
+  if (community.length > 0) {
     // 社区创作者头像网格（每行 5 人）
     lines.push('<table>');
     const cols = 5;
@@ -109,7 +91,7 @@ function renderCreatorWall(contributors, lang, submitUrl) {
       for (const c of community.slice(i, i + cols)) {
         const sub = lang === 'zh'
           ? `${rankMedal(c.community_rank)} · ${formatCount(c.score)} 分`
-          : `${rankMedal(c.community_rank)} · ${formatCount(c.score)} points`;
+          : `${rankMedal(c.community_rank)} · ${formatCount(c.score)} pts`;
         lines.push(`    ${renderAvatarCell(c, sub, submitUrl)}`);
       }
       lines.push('  </tr>');
@@ -118,10 +100,10 @@ function renderCreatorWall(contributors, lang, submitUrl) {
     lines.push('');
     // 社区创作者排行榜明细表（Top 20）
     if (lang === 'zh') {
-      lines.push('| 排名 | 创作者 | 主题数 | 热度 | 积分 | 代表作 |');
+      lines.push('| 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |');
       lines.push('| :--- | :--- | :---: | :---: | :---: | :--- |');
     } else {
-      lines.push('| Rank | Creator | Themes | Popularity | Score | Highlights |');
+      lines.push('| Rank | Creator | Themes | Installs | Score | Highlights |');
       lines.push('| :--- | :--- | :---: | :---: | :---: | :--- |');
     }
     for (const c of community.slice(0, 20)) {
@@ -133,14 +115,16 @@ function renderCreatorWall(contributors, lang, submitUrl) {
   }
 
   if (officials.length > 0) {
-    lines.push('');
-    lines.push(lang === 'zh' ? '### 维护者' : '#### Maintainers');
-    lines.push('');
+    if (community.length > 0) {
+      lines.push('');
+      lines.push(lang === 'zh' ? '### 维护者' : '#### Maintainers');
+      lines.push('');
+    }
     lines.push('<table><tr>');
     for (const c of officials) {
       const sub = lang === 'zh'
-        ? `${c.theme_count} 套主题 · 热度 ${formatCount(c.downloads)}`
-        : `${c.theme_count} ${c.theme_count === 1 ? 'theme' : 'themes'} · Popularity ${formatCount(c.downloads)}`;
+        ? `${c.theme_count} 套主题`
+        : `${c.theme_count} ${c.theme_count === 1 ? 'theme' : 'themes'}`;
       lines.push(`  ${renderAvatarCell(c, sub, submitUrl)}`);
     }
     lines.push('</tr></table>');
@@ -157,7 +141,7 @@ function renderHotRanking(themes, lang) {
     return a.slug.localeCompare(b.slug);
   });
   const lines = [
-    lang === 'zh' ? '| 排名 | 主题包下载 | 热度 |' : '| Rank | Download | Popularity |',
+    lang === 'zh' ? '| # | 主题 | 安装 |' : '| # | Theme | Installs |',
     '| :---: | :--- | ---: |',
   ];
   ranked.slice(0, 5).forEach((t, idx) => {
@@ -170,8 +154,8 @@ function renderHotRanking(themes, lang) {
 function renderThemeGallery(themes, lang) {
   const lines = [];
   const heading = lang === 'zh'
-    ? `共 **${themes.length}** 套主题。点壁纸看原图，点主题名看配置。[如何安装](#安装主题)`
-    : `Browse **${themes.length}** themes. Click a wallpaper to view the image or a theme name to see its files. [How to install](#install-a-theme)`;
+    ? `共 ${themes.length} 套主题。`
+    : `${themes.length} themes.`;
   lines.push(heading);
   lines.push('');
 
@@ -183,12 +167,11 @@ function renderThemeGallery(themes, lang) {
       const title = lang === 'zh' && t.display_name_zh ? t.display_name_zh : t.display_name;
       const desc = escapeMd(lang === 'zh' && t.description_zh ? t.description_zh : t.description);
       const cover = escapeHtmlAttr(t.cover_path);
-      const swatches = collectSwatches(t);
       const downloadLabel = lang === 'zh' ? '下载' : 'Download';
       lines.push(
         `    <td width="50%" valign="top">` +
         `${cover ? `<a href="${cover}"><img src="${cover}" width="420" alt="${escapeHtmlAttr(title)}"/></a><br/>` : ''}` +
-        `<strong><a href="${escapeHtmlAttr(t.source_path)}">${escapeMd(title)}</a></strong> · ${modeText(t, lang)} ${swatches}<br/>` +
+        `<strong><a href="${escapeHtmlAttr(t.source_path)}">${escapeMd(title)}</a></strong> · ${modeText(t, lang)}<br/>` +
         `${desc}<br/>` +
         `<a href="${escapeHtmlAttr(t.archive_path)}">${downloadLabel} v${escapeMd(t.version)}</a> · ${authorLabel(t.author, true)}` +
         `</td>`,
