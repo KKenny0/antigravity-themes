@@ -81,14 +81,27 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 
 ## 投稿
 
-- **提 Issue（不用 Git）**：[提交 Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 附上 `.agtheme` 压缩包或仓库链接。
-- **提 PR**：把主题放到自己用户名下的 `themes/<github-handle>/<theme-slug>/`（必须同时提供浅色和暗色双模式，且仅改动该目录），跑通校验后提交（细则见 [CONTRIBUTING.md](CONTRIBUTING.md)）：
+**优先通过 Pull Request 投稿**——仓库会自动运行权限边界、SVG 安全与 WCAG 对比度校验，并生成双模式可视化评审卡片；合并后自动打包上架、更新创作者榜并归属 GitHub Contributors，后续升级 `version` 也更省事。
 
-  ```sh
-  node scripts/build-registry.mjs --check
-  ```
+### 方式一：让 AI 助手一键生成 / 整理并提 PR（最推荐）
 
-- **AI 协作**：克隆仓库后让 AI 读 [AGENTS.md](AGENTS.md)，告诉它你想要的风格即可生成并通过校验。
+无论是**从零设计主题**，还是**提交你在 Studio 导出的 `.agtheme`**，直接把下面这句发给 Antigravity（或 Claude Code / Codex / Cursor 等编程助手），它会按 [AGENTS.md](AGENTS.md) 全程代劳并跑通自动化校验：
+
+```text
+读一下 https://github.com/yuzhiqiang1993/antigravity-themes 的 AGENTS.md，帮我把这套主题（或这个 .agtheme 文件）按规范整理到 themes/<我的GitHub用户名>/<主题名>/，跑通 node scripts/build-registry.mjs --check 后直接 Fork 并提 PR。
+```
+
+### 方式二：手动提 PR
+
+把主题放到自己用户名下的 `themes/<github-handle>/<theme-slug>/`（须同时包含浅色和暗色双模式，且仅改动该目录），本地跑通校验后提交（完整规范见 [CONTRIBUTING.md](CONTRIBUTING.md)）：
+
+```sh
+node scripts/build-registry.mjs --check
+```
+
+### 兜底方式：提 Issue（不推荐，仅限无法使用 Git / AI 助手）
+
+该方式无法触发自动校验与预览卡片，且需维护者人工核验代收、后续升级版本也较麻烦，**不推荐使用**。仅当确实无法走 PR 时，可通过 [Issue 兜底表单](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 上传 `.agtheme`（需先改为 `.agtheme.zip`）或贴出公开仓库链接。
 
 <a name="ai-助手使用与贡献指南"></a>
 

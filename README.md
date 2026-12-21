@@ -81,14 +81,27 @@ If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-st
 
 ## Contribute
 
-- **Issue (no Git)**: [Open an issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with a `.agtheme` archive or repo link.
-- **Pull request**: Add your theme under your own `themes/<github-handle>/<theme-slug>/` folder (both light and dark modes required; touch only your own folder), run the check, and submit (see [CONTRIBUTING.en.md](CONTRIBUTING.en.md)):
+**Open a Pull Request first**—CI automatically validates ownership boundaries, SVG safety, and WCAG contrast, posts a side-by-side preview card, packages and publishes your theme on merge, credits you as a GitHub Contributor, and makes future `version` bumps effortless.
 
-  ```sh
-  node scripts/build-registry.mjs --check
-  ```
+### 1. Let an AI agent build / package and open the PR (recommended)
 
-- **With AI**: Clone the repo, point your agent to [AGENTS.md](AGENTS.md), and describe the style you want.
+Whether you are **designing from scratch** or **submitting a `.agtheme` exported from Studio**, send this to Antigravity (or Claude Code / Codex / Cursor); it follows [AGENTS.md](AGENTS.md) end to end:
+
+```text
+Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes, put this theme (or my exported .agtheme) under themes/<my-github-handle>/<theme-slug>/, make sure `node scripts/build-registry.mjs --check` passes, then fork and open a PR.
+```
+
+### 2. Open a Pull Request manually
+
+Add your theme under your own `themes/<github-handle>/<theme-slug>/` folder (both light and dark modes required; touch only your own folder), run the local validator, and submit a PR (see [CONTRIBUTING.en.md](CONTRIBUTING.en.md)):
+
+```sh
+node scripts/build-registry.mjs --check
+```
+
+### Fallback: Issue submission (not recommended — only if you cannot use Git or an AI agent)
+
+Issue submissions bypass automated CI validation and preview cards, require manual maintainer handling, and make future version updates cumbersome—**not recommended**. Only if you genuinely cannot open a PR, use the [fallback issue form](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) to attach an exported `.agtheme` (rename to `.agtheme.zip` for GitHub upload) or link a public repo.
 
 ## Popular themes
 

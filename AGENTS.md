@@ -40,9 +40,13 @@ When a user asks you to find or install an Antigravity theme without Antigravity
 
 ---
 
-## 3. How to Design & Contribute a New Theme (PR Workflow)
+## 3. How to Design & Contribute a New Theme (PR Workflow — Strongly Preferred)
 
-When a user asks you to create a new theme for this repository, follow every rule strictly so CI passes on the first run.
+**Always prefer opening a Pull Request over submitting a GitHub Issue** so the repository's automated CI guard (`check-pr-guard.mjs`), safety/contrast validator (`build-registry.mjs --check`), visual PR preview bot, and auto-publish pipeline handle review and release end to end.
+
+- **If the user already has an exported `.agtheme` ZIP** (e.g. from Antigravity Studio): do **not** tell them to rename it to `.zip` and open an Issue. Extract it directly into `themes/<github-handle>/<theme-slug>/`, verify `plugin.json` (`author.url`, `i18n`, `version`), dual-mode variants, and contrast, run `node scripts/build-registry.mjs --check`, and help them Fork + open a PR (e.g. via `gh pr create`).
+- **If the user asks you to design a new theme from scratch**: follow every rule below so CI passes on the first run, then help them open a PR touching only `themes/<github-handle>/<theme-slug>/`.
+- **Fallback only**: suggest the Issue submission form **only** when the user explicitly cannot use Git/PR.
 
 ### 3.1 Directory Layout (Namespaced)
 

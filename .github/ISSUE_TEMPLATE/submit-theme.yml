@@ -1,8 +1,20 @@
-name: 投稿主题 / Submit a Theme
-description: 不熟悉 Git PR？直接上传你导出的 .agtheme 压缩包或贴出主题仓库链接。
+name: 投稿主题（不推荐，兜底通道）/ Submit a Theme (Not Recommended, Fallback)
+description: 不推荐，仅适合完全不用 Git/AI 的人工兜底投稿；优先推荐让 AI 或直接提 PR，可自动校验并秒出预览卡片。
 title: "[Theme] "
 labels: ["theme-submission"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 推荐优先通过 Pull Request 投稿（全自动审核，最快收录）
+
+        本仓库已接入完整的 **PR 自动审核流水线**：提 PR 后会自动完成所有权检查、安全扫描、WCAG 对比度校验并生成双模式可视化预览卡片；合并后自动打包上架、更新创作者榜、计入 GitHub Contributors，后续升级版本（如 `1.1.0`）也只需再推 commit。
+
+        - **最省事（让 AI 助手代提 PR）**：直接把本地 `.agtheme` 文件或设计想法发给 Antigravity / Claude Code / Codex / Cursor 等 AI 助手，复制这句发给它即可：
+          > 读一下 `https://github.com/yuzhiqiang1993/antigravity-themes` 的 `AGENTS.md`，帮我把这套主题（或我导出的 `.agtheme`）整理到 `themes/<我的GitHub用户名>/<主题名>/`，跑通 `node scripts/build-registry.mjs --check` 后直接 Fork 并提 PR。
+        - **自己提 PR**：把主题目录放到 `themes/<你的GitHub用户名>/<主题名>/`，本地跑通 `node scripts/build-registry.mjs --check` 后提交（详见 [CONTRIBUTING.md](https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.md) / [English](https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md)）。
+
+        **仅当你确实无法使用 Git 或 AI 助手时**，再继续填写下方表单由维护者人工核验代收。
   - type: input
     id: name
     attributes:
@@ -21,7 +33,7 @@ body:
     id: package
     attributes:
       label: 主题包链接或附件 / .agtheme Package or Repo Link
-      description: 可以在 Antigravity Studio「宿主主题」里点击导出 .agtheme，直接把文件拖到这里上传，或贴出你的 GitHub 主题仓库地址。
+      description: 可以在 Antigravity Studio「宿主主题」里点击导出 .agtheme（GitHub 表单不支持 .agtheme 后缀，上传前需先改名为 .agtheme.zip），或贴出你的公开 GitHub 主题仓库地址。
     validations:
       required: true
   - type: textarea
