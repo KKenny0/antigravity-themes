@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T02:07:19.382Z",
+  "generated_at": "2026-12-21T02:38:11.386Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,8 +16,8 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 11,
-      "downloads": 17,
-      "score": 1242,
+      "downloads": 19,
+      "score": 1394,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -91,7 +91,7 @@
       "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
       "sha256": "3f15a6a406614b1a909a2ecac16955c53efd198f6ec001fda2ad2956b417612c",
       "size_bytes": 127726,
-      "downloads": 9,
+      "downloads": 10,
       "variants": [
         {
           "id": "antigravity-studio-dark-4a215d63",
@@ -133,25 +133,27 @@
       "name": "sakura-washi-ca7795f4",
       "display_name": "Sakura Washi",
       "display_name_zh": "樱雪和纸",
-      "description": "Warm washi paper with soft sakura branches overhead, inspired by Rosé Pine Dawn.",
-      "description_zh": "暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。",
+      "description": "Rosé Pine inspired Light & Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.",
+      "description_zh": "Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。",
       "i18n": {
         "en": {
           "displayName": "Sakura Washi",
-          "description": "Warm washi paper with soft sakura branches overhead, inspired by Rosé Pine Dawn.",
+          "description": "Rosé Pine inspired Light & Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.",
           "labels": {
+            "dark": "Sakura Washi",
             "light": "Sakura Washi"
           }
         },
         "zh-CN": {
           "displayName": "樱雪和纸",
-          "description": "暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。",
+          "description": "Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。",
           "labels": {
+            "dark": "樱雪和纸",
             "light": "樱雪和纸"
           }
         }
       },
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -161,22 +163,38 @@
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/sakura-washi",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
       "tags": [
+        "dual",
         "light",
+        "dark",
         "watercolor",
         "sakura"
       ],
       "has_light": true,
-      "has_dark": false,
+      "has_dark": true,
       "has_wallpaper": true,
       "has_composer_pet": false,
       "cover_path": "themes/sakura-washi/assets/home.webp",
       "cover_rendering": "auto",
       "cover_background": "#faf5f2",
       "archive_path": "dist/sakura-washi-ca7795f4.agtheme",
-      "sha256": "18dac442c280234b38cd608909855d481247c253c7d63d41523d4bd0e3fe2068",
-      "size_bytes": 54283,
+      "sha256": "3233439de5e8c064ba002e6fc86617ee319b517a58944478e3a1e43b28fe05ed",
+      "size_bytes": 58434,
       "downloads": 1,
       "variants": [
+        {
+          "id": "sakura-washi-dark-ca7795f4",
+          "label": "Sakura Washi",
+          "label_zh": "樱雪和纸",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#18131c",
+            "surface": "#221b28",
+            "sidebar": "#130f17eb",
+            "primary": "#ea8ca3",
+            "foreground": "#f2e8ee"
+          }
+        },
         {
           "id": "sakura-washi-light-ca7795f4",
           "label": "Sakura Washi",
@@ -203,25 +221,27 @@
       "name": "latte-cloud-4fc6a70a",
       "display_name": "Latte Cloud",
       "display_name_zh": "拿铁云窗",
-      "description": "Soft misty grey palette inspired by Catppuccin Latte with sunny clouds, easy on the eyes.",
-      "description_zh": "Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。",
+      "description": "Catppuccin-inspired Light & Dark cloud pair: misty sky and cumulus clouds by day, moonlit indigo clouds by night.",
+      "description_zh": "Catppuccin 风格的日夜云窗主题：白天是雾灰蓝天与晴日积云，夜里是深靛星月与柔云。",
       "i18n": {
         "en": {
           "displayName": "Latte Cloud",
-          "description": "Soft misty grey palette inspired by Catppuccin Latte with sunny clouds, easy on the eyes.",
+          "description": "Catppuccin-inspired Light & Dark cloud pair: misty sky and cumulus clouds by day, moonlit indigo clouds by night.",
           "labels": {
+            "dark": "Latte Cloud",
             "light": "Latte Cloud"
           }
         },
         "zh-CN": {
           "displayName": "拿铁云窗",
-          "description": "Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。",
+          "description": "Catppuccin 风格的日夜云窗主题：白天是雾灰蓝天与晴日积云，夜里是深靛星月与柔云。",
           "labels": {
+            "dark": "拿铁云窗",
             "light": "拿铁云窗"
           }
         }
       },
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -231,22 +251,38 @@
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/latte-cloud",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
       "tags": [
+        "dual",
         "light",
+        "dark",
         "sky",
         "pastel"
       ],
       "has_light": true,
-      "has_dark": false,
+      "has_dark": true,
       "has_wallpaper": true,
       "has_composer_pet": false,
       "cover_path": "themes/latte-cloud/assets/home.webp",
       "cover_rendering": "auto",
       "cover_background": "#eff1f5",
       "archive_path": "dist/latte-cloud-4fc6a70a.agtheme",
-      "sha256": "2249cc32d809fb8953783b8fc1ccdfd8d86562f5b9854e09dd247408d6df5e3b",
-      "size_bytes": 21517,
+      "sha256": "b35c2f024a1e89495d4595f6b42d7c99976936663ef39c9a4a3300533d6c3b2a",
+      "size_bytes": 24491,
       "downloads": 1,
       "variants": [
+        {
+          "id": "latte-cloud-dark-4fc6a70a",
+          "label": "Latte Cloud",
+          "label_zh": "拿铁云窗",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#181b2a",
+            "surface": "#21253a",
+            "sidebar": "#131623eb",
+            "primary": "#8da2fb",
+            "foreground": "#e6ebfa"
+          }
+        },
         {
           "id": "latte-cloud-light-4fc6a70a",
           "label": "Latte Cloud",
@@ -273,25 +309,27 @@
       "name": "matcha-mist-0c0fa1f6",
       "display_name": "Matcha Mist",
       "display_name_zh": "抹茶晨雾",
-      "description": "Warm cream paper with misty bamboo groves, following Everforest Light for long reading sessions.",
-      "description_zh": "米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。",
+      "description": "Everforest-inspired Light & Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.",
+      "description_zh": "Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。",
       "i18n": {
         "en": {
           "displayName": "Matcha Mist",
-          "description": "Warm cream paper with misty bamboo groves, following Everforest Light for long reading sessions.",
+          "description": "Everforest-inspired Light & Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.",
           "labels": {
+            "dark": "Matcha Mist",
             "light": "Matcha Mist"
           }
         },
         "zh-CN": {
           "displayName": "抹茶晨雾",
-          "description": "米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。",
+          "description": "Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。",
           "labels": {
+            "dark": "抹茶晨雾",
             "light": "抹茶晨雾"
           }
         }
       },
-      "version": "1.0.1",
+      "version": "1.1.0",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -301,22 +339,38 @@
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/matcha-mist",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
       "tags": [
+        "dual",
         "light",
+        "dark",
         "bamboo",
         "eye-care"
       ],
       "has_light": true,
-      "has_dark": false,
+      "has_dark": true,
       "has_wallpaper": true,
       "has_composer_pet": false,
       "cover_path": "themes/matcha-mist/assets/home.webp",
       "cover_rendering": "auto",
       "cover_background": "#f5f2e6",
       "archive_path": "dist/matcha-mist-0c0fa1f6.agtheme",
-      "sha256": "05a1e688ecc042b9185ed61659e21fe1daa978869c1bf64fa69c05f63a19ddef",
-      "size_bytes": 60490,
+      "sha256": "0dd4cc7d2b3be88db9683bd29ac2ba83fd3bc8ebd2fe678df4d6335e20b8f5d5",
+      "size_bytes": 64415,
       "downloads": 1,
       "variants": [
+        {
+          "id": "matcha-mist-dark-0c0fa1f6",
+          "label": "Matcha Mist",
+          "label_zh": "抹茶晨雾",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#1b221d",
+            "surface": "#232c25",
+            "sidebar": "#151b17eb",
+            "primary": "#8fc483",
+            "foreground": "#e5ebd8"
+          }
+        },
         {
           "id": "matcha-mist-light-0c0fa1f6",
           "label": "Matcha Mist",
@@ -474,7 +528,7 @@
       "archive_path": "dist/floating-greenhouse-a5df1555.agtheme",
       "sha256": "5c3fae8ba850cd779854a641cc71baed546b8bffb0291a68b1dcf66e0fa0a2c9",
       "size_bytes": 4212,
-      "downloads": 1,
+      "downloads": 2,
       "variants": [
         {
           "id": "floating-greenhouse-starlight-a5df1555",
@@ -690,25 +744,27 @@
       "name": "kyoto-midnight-rain-0f63387e",
       "display_name": "Kyoto Midnight Rain",
       "display_name_zh": "京都夜雨",
-      "description": "Midnight shrine rain with warm amber lanterns and drifting petals on a soft dark canvas.",
-      "description_zh": "深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。",
+      "description": "Kyoto shrine rain in Light and Dark: misty crimson torii and sakura by day, glowing amber lanterns by night.",
+      "description_zh": "日夜双模式京都雨景：白天是雾雨神社、朱红鸟居与樱瓣，夜里亮起暖黄灯笼与细雨涟漪。",
       "i18n": {
         "en": {
           "displayName": "Kyoto Midnight Rain",
-          "description": "Midnight shrine rain with warm amber lanterns and drifting petals on a soft dark canvas.",
+          "description": "Kyoto shrine rain in Light and Dark: misty crimson torii and sakura by day, glowing amber lanterns by night.",
           "labels": {
-            "dark": "Kyoto Midnight Rain"
+            "dark": "Kyoto Midnight Rain",
+            "light": "Kyoto Midnight Rain"
           }
         },
         "zh-CN": {
           "displayName": "京都夜雨",
-          "description": "深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。",
+          "description": "日夜双模式京都雨景：白天是雾雨神社、朱红鸟居与樱瓣，夜里亮起暖黄灯笼与细雨涟漪。",
           "labels": {
-            "dark": "京都夜雨"
+            "dark": "京都夜雨",
+            "light": "京都夜雨"
           }
         }
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Antigravity Studio",
         "url": "https://github.com/yuzhiqiang1993",
@@ -718,20 +774,22 @@
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/kyoto-midnight-rain",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
       "tags": [
+        "dual",
+        "light",
         "dark",
         "animated",
         "warm"
       ],
-      "has_light": false,
+      "has_light": true,
       "has_dark": true,
       "has_wallpaper": true,
       "has_composer_pet": false,
-      "cover_path": "themes/kyoto-midnight-rain/assets/kyoto-rain.svg",
+      "cover_path": "themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg",
       "cover_rendering": "auto",
-      "cover_background": "#0c0e17",
+      "cover_background": "#f7f3ec",
       "archive_path": "dist/kyoto-midnight-rain-0f63387e.agtheme",
-      "sha256": "e79ab3f17eb235fb4e3ef7b31a3b2dedb6b46bdbd374aeb4170416dbcd55ec8b",
-      "size_bytes": 3722,
+      "sha256": "d826b6b1b985c316357653af4cc07a77d8aa6dbe8544f30d63474703d5010e53",
+      "size_bytes": 7855,
       "downloads": 1,
       "variants": [
         {
@@ -747,6 +805,20 @@
             "primary": "#f59e0b",
             "foreground": "#ece7df"
           }
+        },
+        {
+          "id": "kyoto-midnight-rain-light-0f63387e",
+          "label": "Kyoto Midnight Rain",
+          "label_zh": "京都夜雨",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#f7f3ec",
+            "surface": "#fcf9f4",
+            "sidebar": "#efe9dfeb",
+            "primary": "#b45309",
+            "foreground": "#2e2826"
+          }
         }
       ]
     },
@@ -760,25 +832,27 @@
       "name": "abyssal-biolume-dc40e06a",
       "display_name": "Abyssal Biolume",
       "display_name_zh": "深渊荧光",
-      "description": "Deep-sea blue-teal dark theme with glowing jellyfish and drifting caustic light beams.",
-      "description_zh": "深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。",
+      "description": "Ocean jellyfish in Light and Dark: sunlit shallow caustics by day, glowing deep-sea bioluminescence by night.",
+      "description_zh": "日夜双模式海洋主题：白天是浅海日光光束与清透水母，夜里潜入深海青蓝荧光世界。",
       "i18n": {
         "en": {
           "displayName": "Abyssal Biolume",
-          "description": "Deep-sea blue-teal dark theme with glowing jellyfish and drifting caustic light beams.",
+          "description": "Ocean jellyfish in Light and Dark: sunlit shallow caustics by day, glowing deep-sea bioluminescence by night.",
           "labels": {
-            "dark": "Abyssal Biolume"
+            "dark": "Abyssal Biolume",
+            "light": "Abyssal Biolume"
           }
         },
         "zh-CN": {
           "displayName": "深渊荧光",
-          "description": "深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。",
+          "description": "日夜双模式海洋主题：白天是浅海日光光束与清透水母，夜里潜入深海青蓝荧光世界。",
           "labels": {
-            "dark": "深渊荧光"
+            "dark": "深渊荧光",
+            "light": "深渊荧光"
           }
         }
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Antigravity Studio",
         "url": "https://github.com/yuzhiqiang1993",
@@ -788,20 +862,22 @@
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/abyssal-biolume",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
       "tags": [
+        "dual",
+        "light",
         "dark",
         "animated",
         "ocean"
       ],
-      "has_light": false,
+      "has_light": true,
       "has_dark": true,
       "has_wallpaper": true,
       "has_composer_pet": false,
-      "cover_path": "themes/abyssal-biolume/assets/abyssal-biolume.svg",
+      "cover_path": "themes/abyssal-biolume/assets/abyssal-biolume-light.svg",
       "cover_rendering": "auto",
-      "cover_background": "#040d18",
+      "cover_background": "#eef7fb",
       "archive_path": "dist/abyssal-biolume-dc40e06a.agtheme",
-      "sha256": "1e2ab23be15b95adc3b6a053de570f2788f3bcd4621f2644f1dee85f8e66c022",
-      "size_bytes": 2998,
+      "sha256": "90d723ec15205c6ec8b2abbd6eb354b861deb314a95cb15b85353939da92a81c",
+      "size_bytes": 6554,
       "downloads": 0,
       "variants": [
         {
@@ -817,6 +893,20 @@
             "primary": "#22d3ee",
             "foreground": "#e2f5fb"
           }
+        },
+        {
+          "id": "abyssal-biolume-light-dc40e06a",
+          "label": "Abyssal Biolume",
+          "label_zh": "深渊荧光",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#eef7fb",
+            "surface": "#f7fcfe",
+            "sidebar": "#e3f1f8eb",
+            "primary": "#0b748f",
+            "foreground": "#143242"
+          }
         }
       ]
     },
@@ -830,25 +920,27 @@
       "name": "sunken-dragon-e141d72c",
       "display_name": "Sunken Dragon",
       "display_name_zh": "沉渊火龙",
-      "description": "Monokai-inspired charcoal dark palette with lava-orange accents, citadel silhouettes, and dragon fire.",
-      "description_zh": "偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。",
+      "description": "Monokai-inspired citadel and dragon in Light and Dark: warm parchment sunset by day, charcoal lava fire by night.",
+      "description_zh": "Monokai 风格的日夜古堡火龙主题：白天是暖羊皮纸与暮霞龙堡，夜里是深炭黑与熔岩龙息。",
       "i18n": {
         "en": {
           "displayName": "Sunken Dragon",
-          "description": "Monokai-inspired charcoal dark palette with lava-orange accents, citadel silhouettes, and dragon fire.",
+          "description": "Monokai-inspired citadel and dragon in Light and Dark: warm parchment sunset by day, charcoal lava fire by night.",
           "labels": {
-            "dark": "Sunken Dragon"
+            "dark": "Sunken Dragon",
+            "light": "Sunken Dragon"
           }
         },
         "zh-CN": {
           "displayName": "沉渊火龙",
-          "description": "偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。",
+          "description": "Monokai 风格的日夜古堡火龙主题：白天是暖羊皮纸与暮霞龙堡，夜里是深炭黑与熔岩龙息。",
           "labels": {
-            "dark": "沉渊火龙"
+            "dark": "沉渊火龙",
+            "light": "沉渊火龙"
           }
         }
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": {
         "name": "Antigravity Studio",
         "url": "https://github.com/yuzhiqiang1993",
@@ -858,20 +950,22 @@
       "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/sunken-dragon",
       "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
       "tags": [
+        "dual",
+        "light",
         "dark",
         "animated",
         "monokai"
       ],
-      "has_light": false,
+      "has_light": true,
       "has_dark": true,
       "has_wallpaper": true,
       "has_composer_pet": false,
-      "cover_path": "themes/sunken-dragon/assets/sunken-dragon.svg",
+      "cover_path": "themes/sunken-dragon/assets/sunken-dragon-light.svg",
       "cover_rendering": "auto",
-      "cover_background": "#131117",
+      "cover_background": "#f8f4ee",
       "archive_path": "dist/sunken-dragon-e141d72c.agtheme",
-      "sha256": "96c550e440f83e5e60330b18ed7dc561af749096782d7a36fbf94056c341d0a4",
-      "size_bytes": 2901,
+      "sha256": "80e2ec2e2f16d9e4a154642914160d935633022556d1511e0221385c1dc5b574",
+      "size_bytes": 6293,
       "downloads": 1,
       "variants": [
         {
@@ -886,6 +980,20 @@
             "sidebar": "#0d0b10e0",
             "primary": "#f97316",
             "foreground": "#f4f1ea"
+          }
+        },
+        {
+          "id": "sunken-dragon-light-e141d72c",
+          "label": "Sunken Dragon",
+          "label_zh": "沉渊火龙",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#f8f4ee",
+            "surface": "#fdfbf7",
+            "sidebar": "#f0eae0eb",
+            "primary": "#c2410c",
+            "foreground": "#2c2328"
           }
         }
       ]

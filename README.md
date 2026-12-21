@@ -29,11 +29,11 @@
 <table>
   <tr>
     <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · 日夜双模式<br/>Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。<br/><a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸</a></strong> · 浅色<br/>暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。<br/><a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸</a></strong> · 日夜双模式<br/>Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。<br/><a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="拿铁云窗"/></a><br/><strong><a href="themes/latte-cloud">拿铁云窗</a></strong> · 浅色<br/>Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾</a></strong> · 浅色<br/>米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="拿铁云窗"/></a><br/><strong><a href="themes/latte-cloud">拿铁云窗</a></strong> · 日夜双模式<br/>Catppuccin 风格的日夜云窗主题：白天是雾灰蓝天与晴日积云，夜里是深靛星月与柔云。<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾</a></strong> · 日夜双模式<br/>Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="themes/nordic-snow/assets/home-light.webp"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="初雪极境"/></a><br/><strong><a href="themes/nordic-snow">初雪极境</a></strong> · 日夜双模式<br/>日夜双模式：白天是浅灰蓝的北欧雪岭，晚上切到深蓝极夜，带动态极光和落雪。<br/><a href="dist/nordic-snow-1ad724f4.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
@@ -44,11 +44,11 @@
     <td width="50%" valign="top"><a href="themes/iron-pink/assets/home-light.svg"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="猛男粉"/></a><br/><strong><a href="themes/iron-pink">猛男粉</a></strong> · 日夜双模式<br/>硬核反差猛男粉日夜双模式：暗夜钛黑与冷瓷白骨架配高纯度电光猛男粉与冰青撞色，附机甲棱晶动态壁纸。<br/><a href="dist/iron-pink-90adab86.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain.svg" width="420" alt="京都夜雨"/></a><br/><strong><a href="themes/kyoto-midnight-rain">京都夜雨</a></strong> · 暗色<br/>深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="深渊荧光"/></a><br/><strong><a href="themes/abyssal-biolume">深渊荧光</a></strong> · 暗色<br/>深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg" width="420" alt="京都夜雨"/></a><br/><strong><a href="themes/kyoto-midnight-rain">京都夜雨</a></strong> · 日夜双模式<br/>日夜双模式京都雨景：白天是雾雨神社、朱红鸟居与樱瓣，夜里亮起暖黄灯笼与细雨涟漪。<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume-light.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume-light.svg" width="420" alt="深渊荧光"/></a><br/><strong><a href="themes/abyssal-biolume">深渊荧光</a></strong> · 日夜双模式<br/>日夜双模式海洋主题：白天是浅海日光光束与清透水母，夜里潜入深海青蓝荧光世界。<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon.svg"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="沉渊火龙"/></a><br/><strong><a href="themes/sunken-dragon">沉渊火龙</a></strong> · 暗色<br/>偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。<br/><a href="dist/sunken-dragon-e141d72c.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon-light.svg"><img src="themes/sunken-dragon/assets/sunken-dragon-light.svg" width="420" alt="沉渊火龙"/></a><br/><strong><a href="themes/sunken-dragon">沉渊火龙</a></strong> · 日夜双模式<br/>Monokai 风格的日夜古堡火龙主题：白天是暖羊皮纸与暮霞龙堡，夜里是深炭黑与熔岩龙息。<br/><a href="dist/sunken-dragon-e141d72c.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%"></td>
   </tr>
 </table>
@@ -101,11 +101,11 @@
 <!-- AUTO:HOT_ZH:START -->
 | # | 主题 | 安装 |
 | :---: | :--- | ---: |
-| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 9 |
-| 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 10 |
+| 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 2 |
 | 3 | [猛男粉](dist/iron-pink-90adab86.agtheme) | 1 |
-| 4 | [初雪极境](dist/nordic-snow-1ad724f4.agtheme) | 1 |
-| 5 | [京都夜雨](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
+| 4 | [京都夜雨](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
+| 5 | [拿铁云窗](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
 <!-- AUTO:HOT_ZH:END -->
 
 <a name="创作者贡献墙与排行榜"></a>
@@ -134,11 +134,11 @@ Community themes for Antigravity App. Pure theme packs—install directly into A
 <table>
   <tr>
     <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · Light & Dark<br/>The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light<br/>Warm washi paper with soft sakura branches overhead, inspired by Rosé Pine Dawn.<br/><a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light & Dark<br/>Rosé Pine inspired Light &amp; Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.<br/><a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="Latte Cloud"/></a><br/><strong><a href="themes/latte-cloud">Latte Cloud</a></strong> · Light<br/>Soft misty grey palette inspired by Catppuccin Latte with sunny clouds, easy on the eyes.<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">Matcha Mist</a></strong> · Light<br/>Warm cream paper with misty bamboo groves, following Everforest Light for long reading sessions.<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="Latte Cloud"/></a><br/><strong><a href="themes/latte-cloud">Latte Cloud</a></strong> · Light & Dark<br/>Catppuccin-inspired Light &amp; Dark cloud pair: misty sky and cumulus clouds by day, moonlit indigo clouds by night.<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">Matcha Mist</a></strong> · Light & Dark<br/>Everforest-inspired Light &amp; Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
     <td width="50%" valign="top"><a href="themes/nordic-snow/assets/home-light.webp"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="Nordic Snow"/></a><br/><strong><a href="themes/nordic-snow">Nordic Snow</a></strong> · Light & Dark<br/>Light &amp; Dark pair: pale Nordic snow ridges by day, animated aurora and snowfall by night.<br/><a href="dist/nordic-snow-1ad724f4.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
@@ -149,11 +149,11 @@ Community themes for Antigravity App. Pure theme packs—install directly into A
     <td width="50%" valign="top"><a href="themes/iron-pink/assets/home-light.svg"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="Iron Pink"/></a><br/><strong><a href="themes/iron-pink">Iron Pink</a></strong> · Light & Dark<br/>High-contrast tactical pink in Light and Dark: obsidian &amp; cool porcelain shells paired with electric hot pink, icy cyan accents, and an animated mecha prism wallpaper.<br/><a href="dist/iron-pink-90adab86.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain.svg" width="420" alt="Kyoto Midnight Rain"/></a><br/><strong><a href="themes/kyoto-midnight-rain">Kyoto Midnight Rain</a></strong> · Dark<br/>Midnight shrine rain with warm amber lanterns and drifting petals on a soft dark canvas.<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume.svg" width="420" alt="Abyssal Biolume"/></a><br/><strong><a href="themes/abyssal-biolume">Abyssal Biolume</a></strong> · Dark<br/>Deep-sea blue-teal dark theme with glowing jellyfish and drifting caustic light beams.<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg" width="420" alt="Kyoto Midnight Rain"/></a><br/><strong><a href="themes/kyoto-midnight-rain">Kyoto Midnight Rain</a></strong> · Light & Dark<br/>Kyoto shrine rain in Light and Dark: misty crimson torii and sakura by day, glowing amber lanterns by night.<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume-light.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume-light.svg" width="420" alt="Abyssal Biolume"/></a><br/><strong><a href="themes/abyssal-biolume">Abyssal Biolume</a></strong> · Light & Dark<br/>Ocean jellyfish in Light and Dark: sunlit shallow caustics by day, glowing deep-sea bioluminescence by night.<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon.svg"><img src="themes/sunken-dragon/assets/sunken-dragon.svg" width="420" alt="Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">Sunken Dragon</a></strong> · Dark<br/>Monokai-inspired charcoal dark palette with lava-orange accents, citadel silhouettes, and dragon fire.<br/><a href="dist/sunken-dragon-e141d72c.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon-light.svg"><img src="themes/sunken-dragon/assets/sunken-dragon-light.svg" width="420" alt="Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">Sunken Dragon</a></strong> · Light & Dark<br/>Monokai-inspired citadel and dragon in Light and Dark: warm parchment sunset by day, charcoal lava fire by night.<br/><a href="dist/sunken-dragon-e141d72c.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%"></td>
   </tr>
 </table>
@@ -204,11 +204,11 @@ If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-st
 <!-- AUTO:HOT_EN:START -->
 | # | Theme | Installs |
 | :---: | :--- | ---: |
-| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 9 |
-| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 1 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 10 |
+| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 2 |
 | 3 | [Iron Pink](dist/iron-pink-90adab86.agtheme) | 1 |
-| 4 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 1 |
-| 5 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
+| 4 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
+| 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
 <!-- AUTO:HOT_EN:END -->
 
 ### Creators

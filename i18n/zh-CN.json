@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-21T02:07:19.382Z",
+  "generated_at": "2026-12-21T02:38:11.386Z",
   "themes": {
     "yuzhiqiang1993/abyssal-biolume": {
       "displayName": "深渊荧光",
-      "description": "深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。",
+      "description": "日夜双模式海洋主题：白天是浅海日光光束与清透水母，夜里潜入深海青蓝荧光世界。",
       "labels": {
-        "dark": "深渊荧光"
+        "dark": "深渊荧光",
+        "light": "深渊荧光"
       }
     },
     "yuzhiqiang1993/antigravity-studio": {
@@ -36,22 +37,25 @@
     },
     "yuzhiqiang1993/kyoto-midnight-rain": {
       "displayName": "京都夜雨",
-      "description": "深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。",
+      "description": "日夜双模式京都雨景：白天是雾雨神社、朱红鸟居与樱瓣，夜里亮起暖黄灯笼与细雨涟漪。",
       "labels": {
-        "dark": "京都夜雨"
+        "dark": "京都夜雨",
+        "light": "京都夜雨"
       }
     },
     "yuzhiqiang1993/latte-cloud": {
       "displayName": "拿铁云窗",
-      "description": "Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。",
+      "description": "Catppuccin 风格的日夜云窗主题：白天是雾灰蓝天与晴日积云，夜里是深靛星月与柔云。",
       "labels": {
+        "dark": "拿铁云窗",
         "light": "拿铁云窗"
       }
     },
     "yuzhiqiang1993/matcha-mist": {
       "displayName": "抹茶晨雾",
-      "description": "米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。",
+      "description": "Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。",
       "labels": {
+        "dark": "抹茶晨雾",
         "light": "抹茶晨雾"
       }
     },
@@ -73,16 +77,18 @@
     },
     "yuzhiqiang1993/sakura-washi": {
       "displayName": "樱雪和纸",
-      "description": "暖白宣纸底色，顶部垂着两枝水彩樱花，配色偏柔，参考了 Rosé Pine Dawn。",
+      "description": "Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。",
       "labels": {
+        "dark": "樱雪和纸",
         "light": "樱雪和纸"
       }
     },
     "yuzhiqiang1993/sunken-dragon": {
       "displayName": "沉渊火龙",
-      "description": "偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。",
+      "description": "Monokai 风格的日夜古堡火龙主题：白天是暖羊皮纸与暮霞龙堡，夜里是深炭黑与熔岩龙息。",
       "labels": {
-        "dark": "沉渊火龙"
+        "dark": "沉渊火龙",
+        "light": "沉渊火龙"
       }
     }
   }
