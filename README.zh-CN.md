@@ -20,34 +20,24 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 ## 主题画廊
 
 <!-- AUTO:GALLERY_ZH:START -->
-共 12 套主题。
+精选展示 6 / 共 **12** 套双模式主题 · **[打开在线主题广场，筛选并实时预览全部 12 套 →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="小章爱划水"/></a><br/><strong><a href="themes/antigravity-studio">小章爱划水</a></strong> · 日夜双模式<br/>本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。<br/><a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.6</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸</a></strong> · 日夜双模式<br/>Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。<br/><a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="小章爱划水"/></a><br/><strong><a href="themes/antigravity-studio">小章爱划水</a></strong> · 日夜双模式 · 互动宠物<br/>本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio">实时预览</a> · <a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.6</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="幽林三花"/></a><br/><strong><a href="themes/msynannan/forest-calico">幽林三花</a></strong> · 日夜双模式 · 互动宠物<br/>晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">实时预览</a> · <a href="dist/forest-calico-c9be0801.agtheme">下载 v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="拿铁云窗"/></a><br/><strong><a href="themes/latte-cloud">拿铁云窗</a></strong> · 日夜双模式<br/>Catppuccin 风格的日夜云窗主题：白天是雾灰蓝天与晴日积云，夜里是深靛星月与柔云。<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾</a></strong> · 日夜双模式<br/>Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="浮空温室"/></a><br/><strong><a href="themes/floating-greenhouse">浮空温室</a></strong> · 日夜双模式<br/>像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse">实时预览</a> · <a href="dist/floating-greenhouse-a5df1555.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸</a></strong> · 日夜双模式<br/>Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi">实时预览</a> · <a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="themes/nordic-snow/assets/home-light.webp"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="初雪极境"/></a><br/><strong><a href="themes/nordic-snow">初雪极境</a></strong> · 日夜双模式<br/>日夜双模式：白天是浅灰蓝的北欧雪岭，晚上切到深蓝极夜，带动态极光和落雪。<br/><a href="dist/nordic-snow-1ad724f4.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/floating-greenhouse/assets/greenhouse-daylight.svg"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="浮空温室"/></a><br/><strong><a href="themes/floating-greenhouse">浮空温室</a></strong> · 日夜双模式<br/>像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。<br/><a href="dist/floating-greenhouse-a5df1555.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/porcelain-ink/assets/porcelain-day.svg"><img src="themes/porcelain-ink/assets/porcelain-day.svg" width="420" alt="青花山岚"/></a><br/><strong><a href="themes/porcelain-ink">青花山岚</a></strong> · 日夜双模式<br/>水墨青花日夜双模式，白天是宣纸釉青，夜里是月下墨山，比较素净。<br/><a href="dist/porcelain-ink-ee73972c.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/iron-pink/assets/home-light.svg"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="猛男粉"/></a><br/><strong><a href="themes/iron-pink">猛男粉</a></strong> · 日夜双模式<br/>硬核反差猛男粉日夜双模式：暗夜钛黑与冷瓷白骨架配高纯度电光猛男粉与冰青撞色，附机甲棱晶动态壁纸。<br/><a href="dist/iron-pink-90adab86.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg" width="420" alt="京都夜雨"/></a><br/><strong><a href="themes/kyoto-midnight-rain">京都夜雨</a></strong> · 日夜双模式<br/>日夜双模式京都雨景：白天是雾雨神社、朱红鸟居与樱瓣，夜里亮起暖黄灯笼与细雨涟漪。<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume-light.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume-light.svg" width="420" alt="深渊荧光"/></a><br/><strong><a href="themes/abyssal-biolume">深渊荧光</a></strong> · 日夜双模式<br/>日夜双模式海洋主题：白天是浅海日光光束与清透水母，夜里潜入深海青蓝荧光世界。<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon-light.svg"><img src="themes/sunken-dragon/assets/sunken-dragon-light.svg" width="420" alt="沉渊火龙"/></a><br/><strong><a href="themes/sunken-dragon">沉渊火龙</a></strong> · 日夜双模式<br/>Monokai 风格的日夜古堡火龙主题：白天是暖羊皮纸与暮霞龙堡，夜里是深炭黑与熔岩龙息。<br/><a href="dist/sunken-dragon-e141d72c.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/msynannan/forest-calico/assets/home-light.svg"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="幽林三花"/></a><br/><strong><a href="themes/msynannan/forest-calico">幽林三花</a></strong> · 日夜双模式<br/>晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。<br/><a href="dist/forest-calico-c9be0801.agtheme">下载 v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾</a></strong> · 日夜双模式<br/>Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist">实时预览</a> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/nordic-snow"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="初雪极境"/></a><br/><strong><a href="themes/nordic-snow">初雪极境</a></strong> · 日夜双模式<br/>日夜双模式：白天是浅灰蓝的北欧雪岭，晚上切到深蓝极夜，带动态极光和落雪。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/nordic-snow">实时预览</a> · <a href="dist/nordic-snow-1ad724f4.agtheme">下载 v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
+
+<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>查看其余 6 套主题 · 前往在线主题广场搜索、筛选与实时预览 →</strong></a></p>
 <!-- AUTO:GALLERY_ZH:END -->
 
 <a name="安装主题"></a>
@@ -124,13 +114,13 @@ node scripts/build-registry.mjs --check
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 126 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 127 分</sub></td>
   </tr>
 </table>
 
 | 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 1 | 126 | `forest-calico` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 2 | 127 | `forest-calico` |
 
 ### 维护者
 
