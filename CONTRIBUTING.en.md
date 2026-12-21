@@ -6,23 +6,41 @@ Share your Antigravity `/theme` pack with the community. You can hand-craft the 
 
 ---
 
-## How Submissions Appear
+## What You Get When Merged
 
-Every merged theme is packaged and published automatically:
+Every theme merged via PR is packaged and published automatically by CI:
 
-1. **Listed in the gallery & Antigravity Studio**: Users can install via AI agent, manual `.agtheme` unzip, or one-click inside Studio.
-2. **Creators leaderboard**: Your GitHub avatar, profile link, theme count, and installs sync to `README.md`, `README.zh-CN.md`, and Studio. Maintainers are listed separately so community creators compete for the top spots (`Score = Themes × 100 + Dual-mode × 25 + Installs`).
-3. **Update notifications**: Bumping `version` (e.g. `1.0.0 → 1.1.0`) in a follow-up PR triggers update prompts for installed users.
+1. **Live showcase page & Studio store listing**: Published straight to **Antigravity Studio** (one-click preview, remix, and install) and the **[interactive Theme Showcase](https://yuzhiqiang1993.github.io/antigravity-themes/)** with a shareable permalink (`.../#<github-handle>/<theme-slug>`) showing your animated wallpapers, Light/Dark modes, and live pixel pet.
+2. **Dedicated community spotlight (no competition with maintainers)**: Your GitHub avatar, profile link, theme count, and installs sync to both READMEs, the showcase creator wall (click your card to filter all your themes), and Studio. Maintainers are listed separately so community creators compete for the **🥇 / 🥈 / 🥉** spots, and **4 of the 6 featured gallery slots** on the README homepage are reserved for community themes.
+3. **Real install counts & automatic update alerts**: Studio aggregates deduplicated install counts into your creator score (`Themes × 100 + Dual-mode × 25 + Installs`). Bumping `version` (e.g. `1.0.0 → 1.1.0`) in a follow-up PR notifies all installed users automatically.
+4. **Full contributor credit & automated review**: PR merges count toward GitHub Contributors; CI runs security and WCAG AA checks, posts a visual side-by-side preview card with wallpaper & pet sprites, builds `.agtheme`, and purges the CDN automatically.
 
 ---
 
 ## Three Ways to Contribute
 
-### 1. Build & validate with an AI coding agent (fastest)
+### 1. Build & open a PR with an AI coding agent (recommended)
 
-This repo ships a machine-readable [AGENTS.md](AGENTS.md) for Antigravity, Claude Code, Codex, Cursor, etc. Fork and clone the repo, then prompt your agent:
+This repo ships machine-readable [AGENTS.md](AGENTS.md) and [COMPOSER_PET_SPEC.en.md](docs/COMPOSER_PET_SPEC.en.md) guides for Antigravity, Claude Code, Codex, Cursor, etc. Fill in the **3 brackets** below and paste the prompt to your agent to design a dual-mode theme with a custom pixel pet and open a PR end to end:
 
-> Read `AGENTS.md` and `themes/iron-pink/` as a reference, then create a dual-mode (light & dark) Antigravity theme under `themes/<your-github-handle>/<theme-slug>/` with full 18-token syntax colors and animated `home`/`chat`/`chatColumn` SVGs. Verify WCAG AA contrast and run `node scripts/build-registry.mjs --check`. Do not modify `dist/`, `registry.json`, `README.md`, or `README.zh-CN.md`.
+```markdown
+Create a dual-mode (Light & Dark) Antigravity theme with an interactive Composer Pet for https://github.com/yuzhiqiang1993/antigravity-themes and open a Pull Request.
+
+My customization:
+- GitHub handle: [your-github-handle]
+- Theme scene & mood: [e.g. Rainy Ramen Alley — warm sunlit wooden shop by day, glowing red lanterns and misty neon rain by night]
+- Composer Pet character: [e.g. Pixel Shiba Inu wearing a red scarf, loves napping and drops playful quips while I code]
+
+Workflow & quality requirements:
+1. Clone or fork the repo, read `AGENTS.md` and `docs/COMPOSER_PET_SPEC.en.md`, and reference `themes/antigravity-studio/` and `themes/msynannan/forest-calico/`.
+2. Place all files strictly under `themes/<my-github-handle>/<kebab-case-slug>/`. Do NOT edit `dist/`, `i18n/`, `registry.json`, `README.md`, `README.zh-CN.md`, or other authors' directories.
+3. Dual-mode palette (`themes/light.json` + `themes/dark.json`): craft genuine day/night lighting contrast rather than a simple inversion; fill `seeds` and all 18 `syntax` tokens, verify WCAG AA contrast via script (target >= 7:1 body, >= 3.5:1 comments), and avoid reserved preset labels.
+4. Animated SVGs (`assets/home-{light,dark}.svg`, `assets/chat-{light,dark}.svg`): keep hero artwork in the upper half (`y: 40..420`) fading smoothly into background, keep home SVGs ideally <= 64 KiB with subtle CSS `@keyframes` and `prefers-reduced-motion`; keep chat wallpaper details along left/right edges so the reading center stays clean; forbid scripts, foreignObject, and external URLs.
+5. Composer Pet (`composerPet`): script-generate a `512×256` (`single-4x8`, 64×64 cells, transparent PNG, <= 64 KiB) pixel sprite sheet with feet near `y ≈ 55..56` covering all 32 frames (Row 0 idle, Row 1 walk/dash, Row 2 work/wave, Row 3 sleep/error/6-frame 1→2→3 thinking dots); configure Light/Dark bubble palettes, appropriate effect flags, and all 22 natural bilingual (`en` & `zh-CN`) captions (keep `{sec}`/`{tps}`, <= 28 chars each).
+6. Self-check & PR: visually inspect rendered wallpapers and sprite frames, run `node scripts/build-registry.mjs --check` until 0 errors, confirm `author.url` and `i18n`, then fork and open a PR.
+```
+
+> Already exported a `.agtheme` from Studio? Just point your agent to `AGENTS.md` to extract it into `themes/<your-github-handle>/<theme-slug>/`, verify with `--check`, and open a PR.
 
 ### 2. Design visually in Antigravity Studio
 
@@ -115,6 +133,6 @@ Commit **only** `themes/<your-github-handle>/<theme-slug>/`. After merge, GitHub
 
 ---
 
-## Prefer Not to Use Git?
+## Fallback: Submit via Issue (Not Recommended)
 
-Open a [Submit a Theme Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with your exported `.agtheme` archive or public repository link.
+Issue submissions bypass automated CI checks and visual preview cards, require manual maintainer handling, and make future version bumps cumbersome. Only if you genuinely cannot use Git or an AI agent, open the [fallback issue form](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with your exported `.agtheme` (renamed to `.agtheme.zip`) or a public repository link.

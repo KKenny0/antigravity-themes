@@ -6,14 +6,14 @@
 
 ---
 
-## 投稿上榜与创作者激励
+## 投稿合并后你能拿到什么
 
-每一份被合并的主题都会自动获得全站曝光与长期数据同步：
+每一份通过 PR 合并的主题都会由 CI 自动打包上线，立即可得：
 
-1. **自动上架 Antigravity Studio 主题广场**：全球 Studio 用户可在客户端一键预览、二创和安装你的作品。
-2. **登上社区创作者贡献墙 & 排行榜**：`README.md` 与 Studio 客户端都会展示你的 **GitHub 头像、昵称、个人主页链接、作品数与实时安装数**。
-3. **社区独立争榜（不与官方抢位）**：官方首发精选单独标注展示，社区创作者独立竞争 **🥇 / 🥈 / 🥉 社区榜席位**；热门主题榜按真实安装量全站排序，单靠一套高质量爆款主题同样可以登顶。
-4. **实时安装统计与版本推送**：Studio 客户端安装后会自动去重上报安装数，CI 定时汇总回写到 `registry.json` 与 `README.md`；日后调高 `version`（如 `1.0.0 → 1.1.0`）提 PR，所有已安装用户都会收到升级提醒。
+1. **全自动上架 + 专属互动展示页**：自动进入 **Antigravity Studio 主题广场**（用户一键预览、二创和安装）和 **[在线主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/)**，并生成你的作品专属直链（`.../#<你的GitHub用户名>/<主题名>`），发给朋友点开即可实时试切深浅色、看动态壁纸与像素宠物巡游。
+2. **不跟官方抢坑位的首页与榜单曝光**：自动挂上你的 **GitHub 头像、昵称和个人主页链接**，同步出现在中英文 README 创作者榜、宣传页创作者墙（点头像直达你的全部作品）和 Studio 客户端中。维护者单列，社区独立竞争 **🥇 / 🥈 / 🥉 榜席位**；README 首页 6 个精选橱窗里专门给社区预留了 **4 个核心席位**。
+3. **实时安装统计 + 自动推送新版更新**：Studio 会去重统计真实安装数并累加创作者积分；以后想加新动作或调配色，调高 `version`（如 `1.0.0 → 1.1.0`）再提 PR，所有已安装用户都会收到升级提醒。
+4. **完整的开源贡献记录与全自动审核**：走 PR 提交直接计入仓库 GitHub Contributors；机器人会自动校验安全与对比度、回贴生成双模式壁纸与精灵预览卡片，合并后自动打包发版并清理 CDN 缓存。
 
 ### 积分与排名规则
 
@@ -29,13 +29,30 @@
 
 ## 三种参与方式
 
-### 方式一：让 AI 助手帮你创作并提 PR（最快）
+### 方式一：让 AI 助手帮你创作并提 PR（最推荐）
 
-本仓库根目录提供了机器友好的 [AGENTS.md](AGENTS.md)，主流 AI 编程工具（Antigravity、Claude Code、Codex、Cursor 等）都能直接读懂并严格按规范生成主题。
+本仓库根目录提供了机器友好的 [AGENTS.md](AGENTS.md) 与 [COMPOSER_PET_SPEC.md](docs/COMPOSER_PET_SPEC.md)，主流 AI 编程工具（Antigravity、Claude Code、Codex、Cursor 等）都能直接读懂并严格按规范生成主题。
 
-Fork 并克隆仓库后，直接对你的 AI 助手说：
+改一下开头 **3 个中括号**，把下面这段完整提示词直接发给你的 AI 助手即可（从设计、画 32 帧精灵、验对比度到提 PR 一次走通）：
 
-> 请先阅读本仓库的 `AGENTS.md` 和 `themes/iron-pink/` 作为参考，在 `themes/<你的GitHub用户名>/<主题英文名>/` 下为我设计一套「xxx 风格」的日夜双模式 Antigravity 主题（含完整 18 项 syntax 高亮和 `home`/`chat`/`chatColumn` 动态 SVG 壁纸），用脚本验算所有配色达到 WCAG AA 对比度，并跑通 `node scripts/build-registry.mjs --check`。不要改动 `dist/`、`registry.json` 和 `README.md`。
+```markdown
+帮我为 https://github.com/yuzhiqiang1993/antigravity-themes 创作一套带互动精灵的日夜双模式 Antigravity 主题，并直接提交 Pull Request。
+
+【我的定制需求】
+- GitHub 用户名：[填你的 GitHub 用户名，如 your-handle]
+- 主题场景与氛围：[填你的脑洞，例如：雨夜拉面馆（白天暖阳木屋小店，夜里红灯笼与霓虹雨巷）]
+- 输入框互动精灵：[填角色和性格，例如：戴红围巾的像素小柴犬，平时爱摸鱼，写代码卡壳时会吐槽]
+
+【制作规范与执行步骤】
+1. 先克隆或 Fork 仓库，通读 `AGENTS.md`、`docs/COMPOSER_PET_SPEC.md`，并参考标杆主题 `themes/antigravity-studio/` 与 `themes/msynannan/forest-calico/`。
+2. 全部文件仅放在 `themes/<我的GitHub用户名>/<英文kebab-case主题名>/` 下，严禁修改 `dist/`、`i18n/`、`registry.json`、`README.md`、`README.zh-CN.md` 或其他作者目录。
+3. **日夜双模式配色（`themes/light.json` + `themes/dark.json`）**：同一场景呈现鲜明的昼夜光影反差而非简单反色；补齐 `seeds` 与全部 18 项 `syntax` 高亮色，脚本验算全部通过 WCAG AA（正文建议 ≥ 7:1，注释 ≥ 3.5:1），`label` 不占用官方保留名。
+4. **4 张动态 SVG 壁纸（`assets/home-{light,dark}.svg`、`assets/chat-{light,dark}.svg`）**：主页主视觉放在上半区（`y: 40..420`）并平滑渐隐到底色，配克制 CSS `@keyframes` 动效与 `prefers-reduced-motion`，单张尽量 ≤ 64 KiB；对话壁纸把场景收束在左右边缘、中间留纯净阅读底色；严禁脚本、外链等违禁标签。
+5. **输入框互动精灵（`composerPet`）**：用脚本绘制 `512×256`（4×8 格，每格 64×64，透明 PNG，≤ 64 KiB）像素精灵图，脚底落 `y ≈ 55..56`，按规范画齐 32 帧（Row 0 待机、Row 1 巡游、Row 2 干活招手、Row 3 休眠/异常/6 帧 1→2→3 思考点）；在 `plugin.json` 配齐浅深气泡色板、合理特效开关与自然好玩的全套 22 条中英文 `captions`（保留 `{sec}`/`{tps}`，每条 ≤ 28 字符）。
+6. **自查与提 PR**：渲染检查壁纸和精灵图视觉细节，跑通 `node scripts/build-registry.mjs --check`（0 报错），确认 `author.url` 与双语 `i18n` 完整后直接帮我 Fork 并提 PR。
+```
+
+> 已经用 Studio 导出了 `.agtheme`？也可以直接让 AI 读 `AGENTS.md`，把 `.agtheme` 解压整理到 `themes/<你的GitHub用户名>/<主题名>/`、跑通校验并提 PR。
 
 ### 方式二：用 Antigravity Studio 主题工坊可视化调校
 
@@ -127,6 +144,6 @@ PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要
 
 ---
 
-## 不熟悉 Git？
+## 兜底通道：提 Issue（不推荐）
 
-直接填写 [Submit a Theme Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml)，附上你在 Antigravity Studio 导出的 `.agtheme` 文件或你的公开仓库链接，维护者会帮你审核收录并署上你的 GitHub 账号。
+Issue 方式无法触发自动校验与预览卡片，需要维护者人工核验代收且后续发版更新较麻烦，**不推荐使用**。仅当你完全无法使用 Git 或 AI 助手时，再通过 [Issue 兜底表单](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 上传 `.agtheme`（需改为 `.agtheme.zip`）或贴出公开仓库链接。
