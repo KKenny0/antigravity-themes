@@ -101,8 +101,8 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 | 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 13 |
 | 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
 | 3 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 4 |
-| 4 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 3 |
-| 5 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 3 |
+| 4 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 3 |
+| 5 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 3 |
 <!-- AUTO:HOT_EN:END -->
 
 ## Creators
@@ -110,13 +110,13 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 <!-- AUTO:CREATORS_EN:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 127 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 128 pts</sub></td>
   </tr>
 </table>
 
 | Rank | Creator | Themes | Installs | Score | Highlights |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 2 | 127 | `forest-calico` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 3 | 128 | `forest-calico` |
 
 ### Maintainers
 
