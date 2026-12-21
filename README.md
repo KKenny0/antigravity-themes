@@ -97,8 +97,8 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 <!-- AUTO:HOT_ZH:START -->
 | # | 主题 | 安装 |
 | :---: | :--- | ---: |
-| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 10 |
-| 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 2 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 11 |
+| 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 3 |
 | 3 | [猛男粉](dist/iron-pink-90adab86.agtheme) | 1 |
 | 4 | [京都夜雨](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
 | 5 | [拿铁云窗](dist/latte-cloud-4fc6a70a.agtheme) | 1 |

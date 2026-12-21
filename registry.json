@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T02:38:11.386Z",
+  "generated_at": "2026-12-21T02:53:37.897Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,8 +16,8 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 11,
-      "downloads": 19,
-      "score": 1394,
+      "downloads": 21,
+      "score": 1396,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -91,7 +91,7 @@
       "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
       "sha256": "3f15a6a406614b1a909a2ecac16955c53efd198f6ec001fda2ad2956b417612c",
       "size_bytes": 127726,
-      "downloads": 10,
+      "downloads": 11,
       "variants": [
         {
           "id": "antigravity-studio-dark-4a215d63",
@@ -528,7 +528,7 @@
       "archive_path": "dist/floating-greenhouse-a5df1555.agtheme",
       "sha256": "5c3fae8ba850cd779854a641cc71baed546b8bffb0291a68b1dcf66e0fa0a2c9",
       "size_bytes": 4212,
-      "downloads": 2,
+      "downloads": 3,
       "variants": [
         {
           "id": "floating-greenhouse-starlight-a5df1555",

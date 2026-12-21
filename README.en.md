@@ -95,8 +95,8 @@ If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-st
 <!-- AUTO:HOT_EN:START -->
 | # | Theme | Installs |
 | :---: | :--- | ---: |
-| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 10 |
-| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 2 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 11 |
+| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 3 |
 | 3 | [Iron Pink](dist/iron-pink-90adab86.agtheme) | 1 |
 | 4 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
 | 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
