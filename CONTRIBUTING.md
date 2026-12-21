@@ -102,7 +102,7 @@ themes/<your-github-handle>/<theme-slug>/
 
 PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行校验并生成主题预览报告，检查以下红线：
 
-1. **目录边界与所有权保护**：社区 PR 仅允许修改你本人 GitHub 用户名对应的 `themes/<your-github-handle>/<theme-slug>/`，且 `plugin.json` 的 `author.url` 必须指向你的 GitHub 主页。严禁修改他人主题、官方主题、`scripts/`、`.github/` 或 `dist/`/`registry.json`/`README.md`/`README.en.md` 等自动生成文件，CI 会直接拦截。
+1. **目录边界与所有权保护**：社区 PR 仅允许修改你本人 GitHub 用户名对应的 `themes/<your-github-handle>/<theme-slug>/`，且 `plugin.json` 的 `author.url` 必须指向你的 GitHub 主页。严禁修改他人主题、官方主题、`scripts/`、`.github/` 或 `dist/`/`registry.json`/`README.md`/`README.zh-CN.md` 等自动生成文件，CI 会直接拦截。
 2. **强制日夜双模式**：每套投稿主题都必须同时提供 `light` 和 `dark` 两个变体。
 3. **纯主题包**：只允许 `plugin.json`、`meta.json`、`themes/*.json(c)` 和 `assets/*`，不接受脚本、MCP、hooks 或可执行文件。
 4. **避免占用内置保留名**：`themes/*.json` 中的 `label` 不能与 Antigravity 官方内置预设同名（例如 `Default`、`Catppuccin`、`Everforest`、`Gruvbox Material`、`One Dark Pro`、`Tokyo Night`、`Solarized Dark` 等）。
@@ -123,7 +123,7 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
 node scripts/build-registry.mjs --check
 ```
 
-PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要**手动修改 `dist/*.agtheme`、`i18n/*.json`、`registry.json`、`README.md` 或 `README.en.md` 自动生成区块。合并到 `main` 后，GitHub Actions 会自动重新打包、更新索引与静态语言包、刷新中英文 README 创作者榜与画廊，并清理 CDN 缓存。
+PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要**手动修改 `dist/*.agtheme`、`i18n/*.json`、`registry.json`、`README.md` 或 `README.zh-CN.md` 自动生成区块。合并到 `main` 后，GitHub Actions 会自动重新打包、更新索引与静态语言包、刷新中英文 README 创作者榜与画廊，并清理 CDN 缓存。
 
 ---
 

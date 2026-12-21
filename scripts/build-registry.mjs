@@ -27,7 +27,7 @@ const DIST_ROOT = path.join(REPO_ROOT, 'dist');
 const I18N_ROOT = path.join(REPO_ROOT, 'i18n');
 const REGISTRY_PATH = path.join(REPO_ROOT, 'registry.json');
 const README_PATH = path.join(REPO_ROOT, 'README.md');
-const README_EN_PATH = path.join(REPO_ROOT, 'README.en.md');
+const README_ZH_PATH = path.join(REPO_ROOT, 'README.zh-CN.md');
 // 严格白名单：仅允许中文（zh-CN）与英文（en），杜绝其他未支持语种混入主题包与社区索引
 const ALLOWED_LOCALES = new Set(['en', 'zh-CN']);
 const INLINE_REGISTRY_LOCALES = ALLOWED_LOCALES;
@@ -1563,7 +1563,7 @@ async function main() {
 
     if (!SKIP_README) {
       const updatedFiles = [];
-      for (const targetPath of [README_PATH, README_EN_PATH]) {
+      for (const targetPath of [README_PATH, README_ZH_PATH]) {
         if (updateReadmeSections(targetPath, { themes, contributors, submitUrl: SUBMIT_URL })) {
           updatedFiles.push(path.basename(targetPath));
         }

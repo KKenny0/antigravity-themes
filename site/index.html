@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Antigravity Themes — Live Theme Atelier</title>
+  <meta name="description" content="Preview Light & Dark community themes, animated SVG wallpapers, syntax palettes, and composer pets for Antigravity App."/>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1528'/%3E%3Cpath d='M16 5l9 20h-4.5l-1.8-4.2h-5.4L11.5 25H7L16 5zm0 6.8L14 17h4l-2-5.2z' fill='%235adfff'/%3E%3C/svg%3E"/>
+  <style>
+    :root {
+      --ui-bg: #f3f5f8;
+      --ui-surface: #ffffff;
+      --ui-surface-2: #eef1f6;
+      --ui-text: #141923;
+      --ui-muted: #586375;
+      --ui-border: rgba(20, 25, 35, 0.1);
+      --ui-accent: #115adc;
+      --ui-accent-fg: #ffffff;
+      --ui-shadow: 0 22px 54px rgba(15, 23, 42, 0.11), 0 2px 10px rgba(15, 23, 42, 0.05);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    }
+
+    html[data-mode="dark"] {
+      --ui-bg: #0b0e14;
+      --ui-surface: #121722;
+      --ui-surface-2: #192030;
+      --ui-text: #edf1f7;
+      --ui-muted: #8b96a8;
+      --ui-border: rgba(237, 241, 247, 0.1);
+      --ui-accent: #5adfff;
+      --ui-accent-fg: #081322;
+      --ui-shadow: 0 28px 64px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; color: inherit; }
+
+    /* Top utility bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 20px;
+      background: color-mix(in srgb, var(--ui-bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--ui-border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #0c1528;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-count {
+      font-size: 12px;
+      color: var(--ui-muted);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ui-surface-2);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      width: 210px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--ui-border);
+      background: var(--ui-surface);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--ui-accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ui-accent) 22%, transparent);
+    }
+
+    .seg {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--ui-surface-2);
+      border: 1px solid var(--ui-border);
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ui-muted);
+      cursor: pointer;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--ui-surface);
+      color: var(--ui-text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--ui-border);
+      background: var(--ui-surface);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--ui-surface-2); }
+
+    .btn-primary {
+      background: var(--ui-accent);
+      color: var(--ui-accent-fg);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); background: var(--ui-accent); }
+
+    /* Main workbench grid */
+    .shell {
+      display: grid;
+      grid-template-columns: 312px minmax(0, 1fr);
+      max-width: 1480px;
+      margin: 0 auto;
+      min-height: calc(100vh - 55px);
+    }
+
+    /* Left theme rail */
+    .rail {
+      border-right: 1px solid var(--ui-border);
+      padding: 14px 12px 28px;
+      overflow-y: auto;
+      max-height: calc(100vh - 55px);
+      position: sticky;
+      top: 55px;
+    }
+
+    .rail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rail-item {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+      padding: 7px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .rail-item:hover {
+      background: var(--ui-surface);
+      border-color: var(--ui-border);
+    }
+
+    .rail-item[aria-current="true"] {
+      background: var(--ui-surface);
+      border-color: var(--ui-accent);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--ui-accent) 26%, transparent);
+    }
+
+    .rail-thumb {
+      width: 76px;
+      height: 46px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--ui-border);
+      position: relative;
+      background: var(--ui-surface-2);
+    }
+
+    .rail-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rail-thumb.pixelated img { image-rendering: pixelated; }
+
+    .rail-meta { min-width: 0; }
+
+    .rail-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      min-width: 0;
+    }
+
+    .rail-name > span:first-child {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pet-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--ui-accent) 16%, transparent);
+      color: var(--ui-accent);
+      flex-shrink: 0;
+    }
+
+    .rail-sub {
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ui-muted);
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(127, 127, 127, 0.35);
+      display: inline-block;
+    }
+
+    .empty-msg {
+      padding: 24px 12px;
+      font-size: 13px;
+      color: var(--ui-muted);
+      text-align: center;
+    }
+
+    /* Right preview stage */
+    .stage {
+      padding: 20px 26px 40px;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Simulated Antigravity App Window */
+    .app-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--ag-border, var(--ui-border));
+      box-shadow: var(--ui-shadow);
+      background: var(--ag-bg, #080f20);
+      color: var(--ag-fg, #e8f4ff);
+      display: flex;
+      flex-direction: column;
+      min-height: 530px;
+      min-width: 0;
+      max-width: 100%;
+      position: relative;
+    }
+
+    .app-titlebar {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+      background: var(--ag-sidebar, var(--ag-bg));
+      border-bottom: 1px solid var(--ag-border, rgba(127, 127, 127, 0.2));
+      font-size: 12px;
+      user-select: none;
+    }
+
+    .traffic {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .traffic span {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      opacity: 0.78;
+    }
+
+    .traffic span:nth-child(1) { background: #ff5f56; }
+    .traffic span:nth-child(2) { background: #ffbd2e; }
+    .traffic span:nth-child(3) { background: #27c93f; }
+
+    .app-title-label {
+      font-weight: 500;
+      opacity: 0.8;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .scene-tabs {
+      display: inline-flex;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--ag-fg) 8%, transparent);
+      flex-shrink: 0;
+    }
+
+    .scene-tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--ag-fg);
+      opacity: 0.72;
+      padding: 3px 9px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .scene-tabs button[aria-pressed="true"] {
+      opacity: 1;
+      background: var(--ag-primary);
+      color: var(--ag-primary-fg);
+    }
+
+    .app-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 186px minmax(0, 1fr);
+      min-height: 492px;
+      position: relative;
+    }
+
+    .app-sidebar {
+      background: var(--ag-sidebar, var(--ag-bg));
+      border-right: 1px solid var(--ag-border, rgba(127, 127, 127, 0.18));
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      z-index: 2;
+    }
+
+    .sb-new {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--ag-primary);
+      color: var(--ag-primary-fg);
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .sb-item {
+      padding: 6px 8px;
+      border-radius: 7px;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sb-item.active {
+      opacity: 1;
+      background: color-mix(in srgb, var(--ag-fg) 9%, transparent);
+      font-weight: 500;
+    }
+
+    .sb-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--ag-border, rgba(127, 127, 127, 0.16));
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.9;
+    }
+
+    .status-dot i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    /* Main pane inside simulated Antigravity App */
+    .app-main {
+      position: relative;
+      overflow: hidden;
+      background: var(--ag-bg);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .wp-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wp-home {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, transparent 86%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 12%, rgba(0,0,0,0.6) 35%, rgba(0,0,0,0.25) 55%, rgba(0,0,0,0.07) 72%, transparent 86%);
+    }
+
+    .wp-chat {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .wp-column {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100%, 660px);
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    .wp-pixelated { image-rendering: pixelated; }
+
+    /* Home view inside simulated app */
+    .view-home {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 28px 28px 34px;
+      gap: 18px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .home-greeting {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ag-card) 80%, transparent);
+      border: 1px solid var(--ag-card-border, var(--ag-border));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    /* Chat & Code view inside simulated app */
+    .view-chat {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 24px 20px;
+      max-width: 660px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+      gap: 14px;
+    }
+
+    .chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      font-size: 13px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 11px;
+      background: var(--ag-card);
+      border: 1px solid var(--ag-card-border, var(--ag-border));
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .msg-assistant {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      line-height: 1.58;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .msg-assistant code.inline {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ag-code-fg);
+      background: color-mix(in srgb, var(--ag-fg) 7%, transparent);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .msg-assistant a.fake-link {
+      color: var(--ag-link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--ag-fg) 5%, var(--ag-bg));
+      border: 1px solid var(--ag-border, rgba(127, 127, 127, 0.2));
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.58;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    /* Composer bar + animated Composer Pet */
+    .composer-wrap {
+      width: 100%;
+      max-width: 590px;
+      min-width: 0;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .pet-stage {
+      --pet-travel: 260px;
+      position: relative;
+      height: 52px;
+      pointer-events: none;
+      overflow: hidden;
+      margin-bottom: -6px;
+    }
+
+    .pet-walker {
+      position: absolute;
+      bottom: 4px;
+      left: 8%;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      animation: petPatrol 14s ease-in-out infinite;
+    }
+
+    .pet-sprite-box {
+      width: 44px;
+      height: 44px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .pet-sprite-flip {
+      width: 100%;
+      height: 100%;
+      animation: petFlip 14s steps(1, end) infinite;
+    }
+
+    .pet-sprite-sheet {
+      display: block;
+      max-width: none;
+      animation: petSteps 1.1s steps(8, end) infinite;
+    }
+
+    .pet-bubble {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+      margin-bottom: 12px;
+      opacity: 0.94;
+    }
+
+    @keyframes petPatrol {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(var(--pet-travel)); }
+    }
+
+    @keyframes petFlip {
+      0%, 49.9% { transform: scaleX(-1); }
+      50%, 100% { transform: scaleX(1); }
+    }
+
+    @keyframes petSteps {
+      from { transform: translateX(0); }
+      to { transform: translateX(-100%); }
+    }
+
+    .composer {
+      background: var(--ag-card);
+      border: 1px solid var(--ag-card-border, var(--ag-border));
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 18px var(--ag-home-glow, transparent);
+    }
+
+    .composer-placeholder {
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    .composer-send {
+      padding: 5px 12px;
+      border-radius: 7px;
+      background: var(--ag-primary);
+      color: var(--ag-primary-fg);
+      font-size: 12px;
+      font-weight: 600;
+      border: 0;
+    }
+
+    /* Info & action strip below preview window */
+    .detail-panel {
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .detail-head > div { min-width: 0; }
+
+    .detail-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .detail-ver {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ui-muted);
+    }
+
+    .detail-desc {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ui-muted);
+      max-width: 66ch;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .detail-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--ui-border);
+      font-size: 12.5px;
+      color: var(--ui-muted);
+    }
+
+    .tag-list {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--ui-surface-2);
+      font-size: 11.5px;
+      color: var(--ui-muted);
+    }
+
+    .sha-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ui-surface-2);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ui-muted);
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .sha-bar code {
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--ui-text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 50;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: var(--ui-text);
+      color: var(--ui-bg);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pet-walker, .pet-sprite-flip, .pet-sprite-sheet { animation: none !important; }
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .top-controls {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+      .search-box {
+        flex: 1 1 130px;
+        width: auto;
+        min-width: 110px;
+      }
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .rail {
+        position: static;
+        max-height: none;
+        min-width: 0;
+        max-width: 100%;
+        border-right: 0;
+        border-bottom: 1px solid var(--ui-border);
+        padding: 10px 12px;
+      }
+      .rail-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .rail-item {
+        grid-template-columns: minmax(0, 1fr);
+        width: 152px;
+        flex-shrink: 0;
+      }
+      .rail-thumb { width: 100%; height: 76px; }
+      .stage { padding: 12px; }
+      .app-titlebar { padding: 0 10px; gap: 8px; }
+      .app-body { grid-template-columns: minmax(0, 1fr); }
+      .app-sidebar { display: none; }
+      .view-home { padding: 20px 14px 24px; }
+      .view-chat { padding: 14px; }
+      .pet-stage { --pet-travel: 110px; }
+      .detail-panel { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://github.com/yuzhiqiang1993/antigravity-themes" target="_blank" rel="noopener">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+          <path d="M16 4l10 22h-4.8l-2-4.6h-6.4L10.8 26H6L16 4zm0 7.2L13.7 17h4.6L16 11.2z" fill="#5adfff"/>
+        </svg>
+      </span>
+      <span class="brand-title">Antigravity Themes</span>
+      <span class="brand-count" id="themeCount"></span>
+    </a>
+
+    <div class="top-controls">
+      <input class="search-box" id="searchInput" type="search" placeholder="Search themes..." aria-label="Search themes"/>
+
+      <div class="seg" role="group" aria-label="Color mode">
+        <button type="button" id="btnLight" aria-pressed="false">Light</button>
+        <button type="button" id="btnDark" aria-pressed="true">Dark</button>
+      </div>
+
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" id="btnEn" aria-pressed="true">EN</button>
+        <button type="button" id="btnZh" aria-pressed="false">中文</button>
+      </div>
+
+      <a class="btn" id="btnSubmit" href="https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md" target="_blank" rel="noopener">Submit theme</a>
+      <a class="btn btn-primary" id="btnStar" href="https://github.com/yuzhiqiang1993/antigravity-themes" target="_blank" rel="noopener">★ Star on GitHub</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <aside class="rail" aria-label="Theme catalog">
+      <div class="rail-list" id="themeList"></div>
+    </aside>
+
+    <section class="stage" aria-live="polite">
+      <div class="app-frame" id="appFrame">
+        <div class="app-titlebar">
+          <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="app-title-label" id="windowTitle">Antigravity</div>
+          <div class="scene-tabs" role="group" aria-label="Preview view">
+            <button type="button" id="tabHome" aria-pressed="true">Home</button>
+            <button type="button" id="tabChat" aria-pressed="false">Chat &amp; Code</button>
+          </div>
+        </div>
+
+        <div class="app-body">
+          <nav class="app-sidebar" aria-label="Simulated sidebar">
+            <div class="sb-new" id="sbNew">+ New chat</div>
+            <div class="sb-item active" id="sbChat1">Refactor theme loader</div>
+            <div class="sb-item" id="sbChat2">Verify SVG security</div>
+            <div class="sb-item" id="sbChat3">Composer Pet grid</div>
+            <div class="sb-footer">
+              <span class="status-dot"><i id="dotSuccess"></i><span id="lblOk">Pass</span></span>
+              <span class="status-dot"><i id="dotWarn"></i><span id="lblWarn">Warn</span></span>
+              <span class="status-dot"><i id="dotError"></i><span id="lblErr">Err</span></span>
+            </div>
+          </nav>
+
+          <div class="app-main" id="appMain">
+            <div class="wp-layer" id="wpLayer"></div>
+
+            <div class="view-home" id="viewHome">
+              <div class="home-greeting" id="homeGreeting">What are we building today?</div>
+              <div class="composer-wrap">
+                <div class="pet-stage" id="petStageHome" hidden></div>
+                <div class="composer">
+                  <span class="composer-placeholder" id="composerHintHome">Ask Antigravity anything…</span>
+                  <button class="composer-send" type="button" id="composerSendHome">Send</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="view-chat" id="viewChat" hidden>
+              <div class="chat-stream">
+                <div class="msg-user" id="sampleUserMsg">Check WCAG AA contrast for every theme before packaging.</div>
+                <div class="msg-assistant">
+                  <div id="sampleAssistantLead">
+                    Validated <code class="inline">themes/light.json</code> and <code class="inline">themes/dark.json</code> against <a class="fake-link" href="#contrast" onclick="return false">WCAG AA</a>.
+                  </div>
+                  <pre class="code-block" id="sampleCode"></pre>
+                </div>
+              </div>
+              <div class="composer-wrap">
+                <div class="pet-stage" id="petStageChat" hidden></div>
+                <div class="composer">
+                  <span class="composer-placeholder" id="composerHintChat">Follow up…</span>
+                  <button class="composer-send" type="button" id="composerSendChat">Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-panel" id="detailPanel">
+        <div class="detail-head">
+          <div>
+            <div class="detail-title-row">
+              <h1 class="detail-title" id="detailTitle">Loading…</h1>
+              <span class="detail-ver" id="detailVersion"></span>
+            </div>
+            <p class="detail-desc" id="detailDesc"></p>
+          </div>
+
+          <div class="detail-actions">
+            <button type="button" class="btn btn-primary" id="btnCopyPrompt">Copy AI install prompt</button>
+            <a class="btn" id="btnDownload" href="#" download>Download .agtheme</a>
+            <a class="btn" id="btnSource" href="#" target="_blank" rel="noopener">View source</a>
+          </div>
+        </div>
+
+        <div class="sha-bar">
+          <span id="shaLabel">SHA-256</span>
+          <code id="shaValue"></code>
+          <button type="button" class="btn" id="btnCopyVerify" style="padding:3px 9px;font-size:11.5px;">Copy verify cmd</button>
+        </div>
+
+        <div class="detail-foot">
+          <div class="tag-list" id="detailTags"></div>
+          <div id="detailAuthor"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module">
+    const I18N = {
+      en: {
+        search: 'Search themes…',
+        light: 'Light',
+        dark: 'Dark',
+        submit: 'Submit theme',
+        star: '★ Star on GitHub',
+        homeTab: 'Home',
+        chatTab: 'Chat & Code',
+        newChat: '+ New chat',
+        greeting: 'What are we building today?',
+        hintHome: 'Ask Antigravity anything…',
+        hintChat: 'Follow up…',
+        send: 'Send',
+        userMsg: 'Check WCAG AA contrast and verify both Light & Dark variants.',
+        assistantLead: 'Validated <code class="inline">themes/light.json</code> and <code class="inline">themes/dark.json</code> against <a class="fake-link" href="#wcag" onclick="return false">WCAG AA</a>.',
+        copyPrompt: 'Copy AI install prompt',
+        download: 'Download .agtheme',
+        source: 'View source',
+        copyVerify: 'Copy verify cmd',
+        copiedPrompt: 'Copied AI install prompt — paste it into Antigravity or any coding agent',
+        copiedVerify: 'Copied SHA-256 verification command',
+        empty: 'No matching themes.',
+        authorPrefix: 'By',
+        installs: (n) => `${n} installs`,
+        count: (n) => `${n} themes`,
+        submitHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.en.md',
+        petBadge: 'Pet',
+      },
+      zh: {
+        search: '搜索主题…',
+        light: '浅色',
+        dark: '暗色',
+        submit: '投稿主题',
+        star: '★ Star 支持',
+        homeTab: '主页',
+        chatTab: '对话与代码',
+        newChat: '+ 新建对话',
+        greeting: '今天准备做点什么？',
+        hintHome: '向 Antigravity 提问…',
+        hintChat: '继续追问…',
+        send: '发送',
+        userMsg: '检查浅色和暗色两套主题的 WCAG AA 对比度。',
+        assistantLead: '已校验 <code class="inline">themes/light.json</code> 与 <code class="inline">themes/dark.json</code>，全部达到 <a class="fake-link" href="#wcag" onclick="return false">WCAG AA</a> 标准。',
+        copyPrompt: '复制 AI 安装指令',
+        download: '下载 .agtheme',
+        source: '查看源码',
+        copyVerify: '复制校验命令',
+        copiedPrompt: '已复制 AI 安装提示词，直接发给 Antigravity 或其他 AI 助手即可安装',
+        copiedVerify: '已复制 SHA-256 校验命令',
+        empty: '没有匹配的主题。',
+        authorPrefix: '作者',
+        installs: (n) => `${n} 次安装`,
+        count: (n) => `${n} 套双模式主题`,
+        submitHref: 'https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.md',
+        petBadge: '宠物',
+      },
+    };
+
+    const state = {
+      themes: [],
+      selectedSlug: '',
+      mode: window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark',
+      scene: 'home',
+      lang: (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en',
+      query: '',
+      packCache: new Map(),
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function stripJsonc(text) {
+      return text
+        .replace(/\/\*[\s\S]*?\*\//g, '')
+        .replace(/(^|[^:\\])\/\/.*$/gm, '$1')
+        .replace(/,\s*([}\]])/g, '$1');
+    }
+
+    async function fetchJsonc(url) {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return JSON.parse(stripJsonc(await res.text()));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    async function loadPackDetails(theme) {
+      const cached = state.packCache.get(theme.slug);
+      if (cached && cached.light && cached.dark) return cached;
+      const base = `./${theme.source_path}`;
+      const [manifest, lightDoc, darkDoc] = await Promise.all([
+        fetchJsonc(`${base}/plugin.json`).catch(() => null),
+        fetchJsonc(`${base}/themes/light.json`).catch(() => null),
+        fetchJsonc(`${base}/themes/dark.json`).catch(() => null),
+      ]);
+      const data = { manifest: manifest || {}, light: lightDoc, dark: darkDoc };
+      if (manifest && lightDoc && darkDoc) {
+        state.packCache.set(theme.slug, data);
+      }
+      return data;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderSyntaxSample(syn, fg) {
+      const c = (k, fallback) => syn?.[k] || fallback || fg;
+      const span = (key, text, fb) => `<span style="color:${c(key, fb)}">${escapeHtml(text)}</span>`;
+      return [
+        span('comment', '// Dual-mode theme verified with WCAG AA contrast'),
+        `${span('keyword', 'export async function')} ${span('function', 'applyTheme')}${span('punctuation', '(')}${span('variable', 'packId')}${span('punctuation', ':')} ${span('className', 'string')}${span('punctuation', ') {')}`,
+        `  ${span('keyword', 'const')} ${span('variable', 'url')} ${span('operator', '=')} ${span('string', '`${REGISTRY}/${packId}.agtheme`')}${span('punctuation', ';')}`,
+        `  ${span('keyword', 'const')} ${span('variable', 'minContrast')} ${span('operator', '=')} ${span('number', '4.5')}${span('punctuation', ';')}`,
+        `  ${span('keyword', 'return')} ${span('builtin', 'Promise')}${span('punctuation', '.')}${span('function', 'resolve')}${span('punctuation', '({')} ${span('property', 'ok')}${span('punctuation', ':')} ${span('constant', 'true')}${span('punctuation', ',')} ${span('property', 'ratio')}${span('punctuation', ':')} ${span('variable', 'minContrast')} ${span('punctuation', '});')}`,
+        span('punctuation', '}'),
+      ].join('\n');
+    }
+
+    function renderPet(stageEl, theme, manifest, mode) {
+      const pet = manifest?.composerPet;
+      if (!pet || typeof pet !== 'object') {
+        stageEl.hidden = true;
+        stageEl.innerHTML = '';
+        return;
+      }
+      const spriteRel = mode === 'light'
+        ? (pet.spriteLight || pet.sprite)
+        : (pet.spriteDark || pet.sprite);
+      if (!spriteRel) {
+        stageEl.hidden = true;
+        stageEl.innerHTML = '';
+        return;
+      }
+      const isDual = !pet.spriteLight && !pet.spriteDark && (pet.sheetLayout === 'dual-8x8' || !pet.sheetLayout);
+      const size = Number(pet.displaySize) || 44;
+      const cols = 8;
+      const rows = isDual ? 8 : 4;
+      const rowIndex = isDual && mode === 'dark' ? 5 : 1; // Walk / swim animation row
+      const sheetW = size * cols;
+      const sheetH = size * rows;
+      const offsetY = -(rowIndex * size);
+      const pal = pet.palette?.[mode] || (mode === 'dark'
+        ? { paper: '#102944', ink: '#acf4ff' }
+        : { paper: '#f4faff', ink: '#1259a4' });
+      const capDict = pet.captions?.[state.lang === 'zh' ? 'zh-CN' : 'en'] || {};
+      const caption = (capDict.replyTurbo || (state.lang === 'zh' ? '飙速输出 · {tps}' : 'Turbo · {tps}')).replace('{tps}', '128 t/s');
+      const src = `./${theme.source_path}/${String(spriteRel).replace(/^\.?\//, '')}`;
+      const pixelStyle = pet.rendering === 'auto' ? '' : 'image-rendering:pixelated;';
+
+      stageEl.hidden = false;
+      stageEl.innerHTML = `
+        <div class="pet-walker">
+          <div class="pet-sprite-box" style="width:${size}px;height:${size}px">
+            <div class="pet-sprite-flip">
+              <img class="pet-sprite-sheet" src="${src}" alt="${escapeHtml(pet.name || theme.display_name)}"
+                   style="width:${sheetW}px;height:${sheetH}px;margin-top:${offsetY}px;${pixelStyle}"/>
+            </div>
+          </div>
+          <span class="pet-bubble" style="background:${pal.paper};color:${pal.ink}">${escapeHtml(caption)}</span>
+        </div>
+      `;
+    }
+
+    function applyLocaleStatic() {
+      const t = I18N[state.lang];
+      document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+      $('searchInput').placeholder = t.search;
+      $('btnLight').textContent = t.light;
+      $('btnDark').textContent = t.dark;
+      $('btnSubmit').textContent = t.submit;
+      $('btnSubmit').href = t.submitHref;
+      $('btnStar').textContent = t.star;
+      $('tabHome').textContent = t.homeTab;
+      $('tabChat').textContent = t.chatTab;
+      $('sbNew').textContent = t.newChat;
+      $('homeGreeting').textContent = t.greeting;
+      $('composerHintHome').textContent = t.hintHome;
+      $('composerHintChat').textContent = t.hintChat;
+      $('composerSendHome').textContent = t.send;
+      $('composerSendChat').textContent = t.send;
+      $('sampleUserMsg').textContent = t.userMsg;
+      $('sampleAssistantLead').innerHTML = t.assistantLead;
+      $('btnCopyPrompt').textContent = t.copyPrompt;
+      $('btnDownload').textContent = t.download;
+      $('btnSource').textContent = t.source;
+      $('btnCopyVerify').textContent = t.copyVerify;
+      $('themeCount').textContent = t.count(state.themes.length);
+      $('btnEn').setAttribute('aria-pressed', String(state.lang === 'en'));
+      $('btnZh').setAttribute('aria-pressed', String(state.lang === 'zh'));
+    }
+
+    function renderRail() {
+      const q = state.query.trim().toLowerCase();
+      const listEl = $('themeList');
+      const t = I18N[state.lang];
+      const filtered = state.themes.filter((th) => {
+        if (!q) return true;
+        const hay = [th.slug, th.display_name, th.display_name_zh, th.description, th.description_zh, ...(th.tags || []), th.author?.github || '']
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-msg">${escapeHtml(t.empty)}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((th) => {
+        const title = state.lang === 'zh' && th.display_name_zh ? th.display_name_zh : th.display_name;
+        const variant = (th.variants || []).find((v) => v.mode === state.mode) || th.variants?.[0];
+        const prev = variant?.preview || {};
+        const selected = th.slug === state.selectedSlug;
+        const thumbClass = th.cover_rendering === 'pixelated' ? 'rail-thumb pixelated' : 'rail-thumb';
+        const thumbSrc = th.cover_path ? `./${th.cover_path}` : '';
+        return `
+          <button type="button" class="rail-item" data-slug="${th.slug}" aria-current="${selected}">
+            <div class="${thumbClass}" style="background:${prev.background || '#141923'}">
+              ${thumbSrc ? `<img src="${thumbSrc}" alt="${escapeHtml(title)}" loading="lazy"/>` : ''}
+            </div>
+            <div class="rail-meta">
+              <div class="rail-name">
+                <span>${escapeHtml(title)}</span>
+                ${th.has_composer_pet ? `<span class="pet-pill">${escapeHtml(t.petBadge)}</span>` : ''}
+              </div>
+              <div class="rail-sub">
+                <span>v${escapeHtml(th.version)}</span>
+                <span class="dots">
+                  <i class="dot" style="background:${prev.background || '#000'}"></i>
+                  <i class="dot" style="background:${prev.primary || '#09f'}"></i>
+                  <i class="dot" style="background:${prev.foreground || '#fff'}"></i>
+                </span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.rail-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedSlug = btn.dataset.slug;
+          syncHash();
+          renderRail();
+          renderStage();
+        });
+      });
+    }
+
+    let renderSeq = 0;
+    async function renderStage() {
+      const seq = ++renderSeq;
+      const theme = state.themes.find((t) => t.slug === state.selectedSlug) || state.themes[0];
+      if (!theme) return;
+      state.selectedSlug = theme.slug;
+
+      document.documentElement.dataset.mode = state.mode;
+      $('btnLight').setAttribute('aria-pressed', String(state.mode === 'light'));
+      $('btnDark').setAttribute('aria-pressed', String(state.mode === 'dark'));
+      $('tabHome').setAttribute('aria-pressed', String(state.scene === 'home'));
+      $('tabChat').setAttribute('aria-pressed', String(state.scene === 'chat'));
+      $('viewHome').hidden = state.scene !== 'home';
+      $('viewChat').hidden = state.scene !== 'chat';
+
+      const pack = await loadPackDetails(theme);
+      if (seq !== renderSeq) return;
+      const doc = pack[state.mode] || pack.dark || pack.light;
+      const seeds = doc?.seeds || {};
+      const syn = doc?.syntax || {};
+      const wp = doc?.wallpapers || {};
+
+      const frame = $('appFrame');
+      frame.style.setProperty('--ag-bg', seeds.background || (state.mode === 'dark' ? '#0f172a' : '#ffffff'));
+      frame.style.setProperty('--ag-fg', seeds.foreground || (state.mode === 'dark' ? '#f8fafc' : '#0f172a'));
+      frame.style.setProperty('--ag-primary', seeds.primary || '#2563eb');
+      frame.style.setProperty('--ag-primary-fg', seeds.primaryForeground || '#ffffff');
+      frame.style.setProperty('--ag-code-fg', seeds.codeForeground || seeds.primary || '#38bdf8');
+      frame.style.setProperty('--ag-sidebar', seeds.sidebar || seeds.background || '#111827');
+      frame.style.setProperty('--ag-card', seeds.card || seeds.background || '#1e293b');
+      frame.style.setProperty('--ag-home-glow', seeds.homeGlow || 'transparent');
+      frame.style.setProperty('--ag-border', seeds.border || 'rgba(127,127,127,0.22)');
+      frame.style.setProperty('--ag-card-border', seeds.cardBorder || seeds.border || 'rgba(127,127,127,0.22)');
+      frame.style.setProperty('--ag-link', seeds.link || seeds.primary || '#38bdf8');
+
+      $('dotSuccess').style.background = seeds.success || '#22c55e';
+      $('dotWarn').style.background = seeds.warning || '#f59e0b';
+      $('dotError').style.background = seeds.error || '#ef4444';
+
+      const title = state.lang === 'zh' && theme.display_name_zh ? theme.display_name_zh : theme.display_name;
+      const desc = state.lang === 'zh' && theme.description_zh ? theme.description_zh : theme.description;
+      $('windowTitle').textContent = `Antigravity — ${title} (${state.mode === 'light' ? I18N[state.lang].light : I18N[state.lang].dark})`;
+
+      // Wallpaper rendering matching official Antigravity slot rules
+      const wpLayer = $('wpLayer');
+      const base = `./${theme.source_path}/`;
+      const norm = (p) => String(p || '').replace(/^\.?\//, '');
+      if (state.scene === 'home') {
+        if (wp.home?.src) {
+          const px = wp.home.rendering === 'pixelated' ? ' wp-pixelated' : '';
+          const op = Number(wp.home.opacity ?? 1);
+          wpLayer.innerHTML = `<img class="wp-home${px}" src="${base}${norm(wp.home.src)}" alt="" style="opacity:${op}"/>`;
+        } else {
+          wpLayer.innerHTML = '';
+        }
+      } else {
+        let html = '';
+        if (wp.chat?.src) {
+          const px = wp.chat.rendering === 'pixelated' ? ' wp-pixelated' : '';
+          html += `<img class="wp-chat${px}" src="${base}${norm(wp.chat.src)}" alt="" style="opacity:${Number(wp.chat.opacity ?? 0.65)}"/>`;
+        }
+        if (wp.chatColumn?.src) {
+          html += `<img class="wp-column" src="${base}${norm(wp.chatColumn.src)}" alt="" style="opacity:${Number(wp.chatColumn.opacity ?? 0.92)}"/>`;
+        }
+        wpLayer.innerHTML = html;
+      }
+
+      $('sampleCode').innerHTML = renderSyntaxSample(syn, seeds.foreground);
+      if (state.scene === 'home') {
+        renderPet($('petStageHome'), theme, pack.manifest, state.mode);
+        $('petStageChat').hidden = true;
+        $('petStageChat').innerHTML = '';
+      } else {
+        $('petStageHome').hidden = true;
+        $('petStageHome').innerHTML = '';
+        renderPet($('petStageChat'), theme, pack.manifest, state.mode);
+      }
+
+      // Detail panel
+      const t = I18N[state.lang];
+      $('detailTitle').textContent = title;
+      $('detailVersion').textContent = `v${theme.version} · ${theme.id}`;
+      $('detailDesc').textContent = desc;
+      $('btnDownload').href = `./${theme.archive_path}`;
+      $('btnDownload').setAttribute('download', `${theme.id}.agtheme`);
+      $('btnSource').href = theme.homepage || `https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/${theme.source_path}`;
+      $('shaValue').textContent = theme.sha256;
+
+      $('detailTags').innerHTML = (theme.tags || []).map((tg) => `<span class="tag">${escapeHtml(tg)}</span>`).join('');
+      const gh = theme.author?.github ? `@${theme.author.github}` : (theme.author?.name || 'Community');
+      const authorUrl = theme.author?.url || 'https://github.com/yuzhiqiang1993/antigravity-themes';
+      $('detailAuthor').innerHTML = `${t.authorPrefix} <a href="${authorUrl}" target="_blank" rel="noopener">${escapeHtml(gh)}</a> · ${t.installs(theme.downloads || 0)}`;
+    }
+
+    function syncHash() {
+      const next = `#${state.selectedSlug}/${state.mode}/${state.scene}`;
+      if (location.hash !== next) history.replaceState(null, '', next);
+    }
+
+    function readHash() {
+      const raw = location.hash.replace(/^#/, '');
+      if (!raw) return;
+      const [slug, mode, scene] = raw.split('/');
+      if (slug) state.selectedSlug = slug;
+      if (mode === 'light' || mode === 'dark') state.mode = mode;
+      if (scene === 'home' || scene === 'chat') state.scene = scene;
+    }
+
+    async function copyText(str, okMsg) {
+      try {
+        await navigator.clipboard.writeText(str);
+        showToast(okMsg);
+      } catch {
+        showToast(str);
+      }
+    }
+
+    $('btnLight').addEventListener('click', () => { state.mode = 'light'; syncHash(); renderRail(); renderStage(); });
+    $('btnDark').addEventListener('click', () => { state.mode = 'dark'; syncHash(); renderRail(); renderStage(); });
+    $('tabHome').addEventListener('click', () => { state.scene = 'home'; syncHash(); renderStage(); });
+    $('tabChat').addEventListener('click', () => { state.scene = 'chat'; syncHash(); renderStage(); });
+    $('btnEn').addEventListener('click', () => { state.lang = 'en'; applyLocaleStatic(); renderRail(); renderStage(); });
+    $('btnZh').addEventListener('click', () => { state.lang = 'zh'; applyLocaleStatic(); renderRail(); renderStage(); });
+    $('searchInput').addEventListener('input', (e) => { state.query = e.target.value; renderRail(); });
+
+    window.addEventListener('hashchange', () => {
+      readHash();
+      if (!state.themes.some((t) => t.slug === state.selectedSlug)) {
+        state.selectedSlug = state.themes[0]?.slug || '';
+      }
+      renderRail();
+      renderStage();
+    });
+
+    $('btnCopyPrompt').addEventListener('click', () => {
+      const theme = state.themes.find((t) => t.slug === state.selectedSlug);
+      if (!theme) return;
+      const prompt = state.lang === 'zh'
+        ? `请阅读 https://github.com/yuzhiqiang1993/antigravity-themes 的 AGENTS.md，下载并核对 ${theme.id}.agtheme（SHA-256: ${theme.sha256}），安全解压到 ~/.gemini/config/plugins/${theme.id}/，完成后告诉我如何在 Antigravity 里启用「${theme.display_name_zh || theme.display_name}」。`
+        : `Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes, download ${theme.id}.agtheme, verify SHA-256 (${theme.sha256}), safely extract it into ~/.gemini/config/plugins/${theme.id}/, and tell me how to activate "${theme.display_name}" in Antigravity.`;
+      copyText(prompt, I18N[state.lang].copiedPrompt);
+    });
+
+    $('btnCopyVerify').addEventListener('click', () => {
+      const theme = state.themes.find((t) => t.slug === state.selectedSlug);
+      if (!theme) return;
+      copyText(`shasum -a 256 ${theme.id}.agtheme`, I18N[state.lang].copiedVerify);
+    });
+
+    async function init() {
+      readHash();
+      applyLocaleStatic();
+      const reg = await fetchJsonc('./registry.json');
+      state.themes = reg.themes || [];
+      $('themeCount').textContent = I18N[state.lang].count(state.themes.length);
+      if (!state.selectedSlug || !state.themes.some((t) => t.slug === state.selectedSlug)) {
+        state.selectedSlug = state.themes[0]?.slug || '';
+      }
+      renderRail();
+      await renderStage();
+    }
+
+    init().catch((err) => {
+      $('detailTitle').textContent = 'Failed to load registry.json';
+      $('detailDesc').textContent = String(err?.message || err);
+    });
+  </script>
+</body>
+</html>

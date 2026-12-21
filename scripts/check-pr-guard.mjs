@@ -67,8 +67,8 @@ function parseJsonSafe(raw) {
 }
 
 const AUTO_GENERATED_PREFIXES = ['dist/', 'i18n/'];
-const AUTO_GENERATED_FILES = new Set(['registry.json', 'README.md', 'README.en.md']);
-const INFRA_PREFIXES = ['scripts/', '.github/'];
+const AUTO_GENERATED_FILES = new Set(['registry.json', 'README.md', 'README.zh-CN.md']);
+const INFRA_PREFIXES = ['scripts/', '.github/', 'site/'];
 
 export function evaluatePrGuard({ actor, changedFiles, repoRoot, baseRef }) {
   const actorClean = String(actor || '').trim();

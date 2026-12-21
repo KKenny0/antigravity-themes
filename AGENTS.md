@@ -162,5 +162,5 @@ Themes can optionally ship an interactive pixel-art or illustrated companion tha
    node scripts/build-registry.mjs --check
    ```
 2. Visually inspect your wallpapers (e.g., render SVGs to PNG with `rsvg-convert` or headless Chrome) and verify contrast ratios with a script.
-3. **DO NOT edit or commit `dist/*.agtheme`, `i18n/*.json`, `registry.json`, `README.md`, or `README.en.md` in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json` and `i18n/`, refresh both `README.md` and `README.en.md`, and purge CDN cache after merge.
+3. **DO NOT edit or commit `dist/*.agtheme`, `i18n/*.json`, `registry.json`, `README.md`, or `README.zh-CN.md` in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json` and `i18n/`, refresh both `README.md` and `README.zh-CN.md`, and purge CDN cache after merge.
 4. Reference existing dual-mode themes such as `themes/iron-pink/` or `themes/nordic-snow/` when in doubt.

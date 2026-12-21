@@ -1,0 +1,47 @@
+name: Deploy Live Theme Preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'registry.json'
+      - 'themes/**'
+      - 'dist/**'
+  workflow_run:
+    workflows: ['Build Theme Registry']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble static site bundle
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp site/index.html _site/index.html
+          cp registry.json _site/registry.json
+          cp -R themes dist i18n _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
