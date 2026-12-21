@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T12:43:52.222Z",
+  "generated_at": "2026-12-21T12:49:25.215Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -42,8 +42,8 @@
       "url": "https://github.com/msynannan",
       "avatar_url": "https://avatars.githubusercontent.com/msynannan?s=64",
       "theme_count": 1,
-      "downloads": 0,
-      "score": 125,
+      "downloads": 1,
+      "score": 126,
       "themes": [
         "forest-calico-c9be0801"
       ]
@@ -1072,7 +1072,7 @@
       "archive_path": "dist/forest-calico-c9be0801.agtheme",
       "sha256": "ad96a507d8f7894a3ef6d6cd0dec0ccc65d1b79c77a03ea885d832cfd29665b2",
       "size_bytes": 288261,
-      "downloads": 0,
+      "downloads": 1,
       "variants": [
         {
           "id": "forest-calico-dark-c9be0801",
