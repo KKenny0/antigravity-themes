@@ -33,6 +33,7 @@ const ALLOWED_LOCALES = new Set(['en', 'zh-CN']);
 const INLINE_REGISTRY_LOCALES = ALLOWED_LOCALES;
 const REPO_SLUG = 'yuzhiqiang1993/antigravity-themes';
 const REPO_URL = `https://github.com/${REPO_SLUG}`;
+const SITE_URL = 'https://yuzhiqiang1993.github.io/antigravity-themes/';
 const SUBMIT_URL = `${REPO_URL}/issues/new?template=submit-theme.yml`;
 const JSDELIVR_STATS_URL = `https://data.jsdelivr.com/v1/stats/packages/gh/${REPO_SLUG}@main/files?period=year`;
 const STUDIO_STATS_URL = process.env.ANTIGRAVITY_STUDIO_STATS_URL || 'https://studio.agycockpit.com/api/v1/themes/stats';
@@ -1065,6 +1066,10 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
   let coverRel = '';
   let coverRendering = 'auto';
   let coverBg = '';
+  let coverLightRel = '';
+  let coverLightBg = '';
+  let coverDarkRel = '';
+  let coverDarkBg = '';
   let hasLight = false;
   let hasDark = false;
   let hasWallpaper = false;
@@ -1156,6 +1161,14 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
       foreground: seeds.foreground || (mode === 'light' ? '#0f172a' : '#f8fafc'),
     };
 
+    if (mode === 'light' && variantHomeSrc && !coverLightRel) {
+      coverLightRel = `${sourcePath}/${variantHomeSrc}`;
+      coverLightBg = preview.background;
+    } else if (mode === 'dark' && variantHomeSrc && !coverDarkRel) {
+      coverDarkRel = `${sourcePath}/${variantHomeSrc}`;
+      coverDarkBg = preview.background;
+    }
+
     if ((!coverRel && variantHomeSrc) || (mode === 'light' && variantHomeSrc)) {
       coverRel = `${sourcePath}/${variantHomeSrc}`;
       coverRendering = variantRendering;
@@ -1217,6 +1230,10 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
       coverRel,
       coverRendering,
       coverBg,
+      coverLightRel,
+      coverLightBg,
+      coverDarkRel,
+      coverDarkBg,
       repoUrl,
       downloads,
     },
@@ -1302,6 +1319,10 @@ function finalizeThemePack(parsed) {
     coverRel,
     coverRendering,
     coverBg,
+    coverLightRel,
+    coverLightBg,
+    coverDarkRel,
+    coverDarkBg,
     repoUrl,
     downloads,
   } = parsed;
@@ -1375,6 +1396,8 @@ function finalizeThemePack(parsed) {
     cover_path: coverRel,
     cover_rendering: coverRendering,
     cover_background: coverBg,
+    ...(coverLightRel ? { cover_light_path: coverLightRel, cover_light_background: coverLightBg } : {}),
+    ...(coverDarkRel ? { cover_dark_path: coverDarkRel, cover_dark_background: coverDarkBg } : {}),
     archive_path: `dist/${identity.installId}.agtheme`,
     sha256,
     size_bytes: zipBuf.length,
@@ -1566,7 +1589,7 @@ async function main() {
     if (!SKIP_README) {
       const updatedFiles = [];
       for (const targetPath of [README_PATH, README_ZH_PATH]) {
-        if (updateReadmeSections(targetPath, { themes, contributors, submitUrl: SUBMIT_URL })) {
+        if (updateReadmeSections(targetPath, { themes, contributors, submitUrl: SUBMIT_URL, siteUrl: SITE_URL })) {
           updatedFiles.push(path.basename(targetPath));
         }
       }

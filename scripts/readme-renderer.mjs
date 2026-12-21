@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const OFFICIAL_AUTHOR_KEYS = new Set(['yuzhiqiang1993']);
+const README_GALLERY_LIMIT = 6;
+const README_CREATOR_LIMIT = 10;
+const DEFAULT_SITE_URL = 'https://yuzhiqiang1993.github.io/antigravity-themes/';
 
 function escapeMd(text) {
   return String(text || '')
@@ -77,18 +80,19 @@ function renderAvatarCell(c, badgeText, urlFallback) {
   return `<td align="center" width="150">${inner}</td>`;
 }
 
-function renderCreatorWall(contributors, lang, submitUrl) {
+function renderCreatorWall(contributors, lang, submitUrl, siteUrl = DEFAULT_SITE_URL) {
   const community = contributors.filter((c) => !isOfficialContributor(c));
   const officials = contributors.filter((c) => isOfficialContributor(c));
   const lines = [];
 
   if (community.length > 0) {
-    // 社区创作者头像网格（每行 5 人）
+    const visibleCommunity = community.slice(0, README_CREATOR_LIMIT);
+    // 社区创作者头像网格（每行 5 人，最多展示 Top 10）
     lines.push('<table>');
     const cols = 5;
-    for (let i = 0; i < community.length; i += cols) {
+    for (let i = 0; i < visibleCommunity.length; i += cols) {
       lines.push('  <tr>');
-      for (const c of community.slice(i, i + cols)) {
+      for (const c of visibleCommunity.slice(i, i + cols)) {
         const sub = lang === 'zh'
           ? `${rankMedal(c.community_rank)} · ${formatCount(c.score)} 分`
           : `${rankMedal(c.community_rank)} · ${formatCount(c.score)} pts`;
@@ -98,7 +102,7 @@ function renderCreatorWall(contributors, lang, submitUrl) {
     }
     lines.push('</table>');
     lines.push('');
-    // 社区创作者排行榜明细表（Top 20）
+    // 社区创作者排行榜明细表（Top 10）
     if (lang === 'zh') {
       lines.push('| 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |');
       lines.push('| :--- | :--- | :---: | :---: | :---: | :--- |');
@@ -106,10 +110,19 @@ function renderCreatorWall(contributors, lang, submitUrl) {
       lines.push('| Rank | Creator | Themes | Installs | Score | Highlights |');
       lines.push('| :--- | :--- | :---: | :---: | :---: | :--- |');
     }
-    for (const c of community.slice(0, 20)) {
+    for (const c of visibleCommunity) {
       const topIds = (c.themes || []).slice(0, 3).map((id) => `\`${id.replace(/-[0-9a-f]{8}$/i, '')}\``).join(', ');
       lines.push(
         `| ${c.community_rank} | ${authorLabel(c)} | ${c.theme_count} | ${formatCount(c.downloads)} | ${formatCount(c.score)} | ${topIds} |`,
+      );
+    }
+    if (community.length > README_CREATOR_LIMIT) {
+      const creatorsUrl = `${siteUrl}#creators`;
+      lines.push('');
+      lines.push(
+        lang === 'zh'
+          ? `共 ${community.length} 位社区创作者，前往 [在线主题广场](${creatorsUrl}) 查看完整榜单。`
+          : `${community.length} community creators in total — see the full leaderboard on the [Theme Showcase](${creatorsUrl}).`,
       );
     }
   }
@@ -151,38 +164,105 @@ function renderHotRanking(themes, lang) {
   return lines.join('\n');
 }
 
-function renderThemeGallery(themes, lang) {
+function isOfficialTheme(theme) {
+  const key = String(theme?.author_key || '').toLowerCase();
+  const gh = String(theme?.author?.github || '').toLowerCase();
+  return OFFICIAL_AUTHOR_KEYS.has(key) || (gh && OFFICIAL_AUTHOR_KEYS.has(gh));
+}
+
+/**
+ * 为 README 挑出固定数量（默认 6 套）的精选门面主题：
+ * 1. 第 1 位保留官方招牌主题（antigravity-studio）；
+ * 2. 接着优先展示最多 4 套社区主题（按热门安装 + 名称排序），给社区创作者主舞台；
+ * 3. 剩余槽位由热门官方主题补齐，保证 README 永远定高不膨胀。
+ */
+function pickFeaturedThemes(themes, limit = README_GALLERY_LIMIT) {
+  if (themes.length <= limit) return [...themes];
+  const picked = [];
+  const pickedIds = new Set();
+  const pushOne = (t) => {
+    if (!t || pickedIds.has(t.id) || picked.length >= limit) return;
+    pickedIds.add(t.id);
+    picked.push(t);
+  };
+
+  const officialAll = themes.filter((t) => isOfficialTheme(t));
+  const communityAll = themes.filter((t) => !isOfficialTheme(t));
+  const byPopularity = (a, b) => {
+    if ((b.downloads || 0) !== (a.downloads || 0)) return (b.downloads || 0) - (a.downloads || 0);
+    if (Number(Boolean(b.has_composer_pet)) !== Number(Boolean(a.has_composer_pet))) {
+      return Number(Boolean(b.has_composer_pet)) - Number(Boolean(a.has_composer_pet));
+    }
+    return a.slug.localeCompare(b.slug);
+  };
+
+  pushOne(officialAll.find((t) => t.slug === 'antigravity-studio') || officialAll[0]);
+  const communityQuota = Math.min(4, limit - picked.length);
+  for (const t of [...communityAll].sort(byPopularity).slice(0, communityQuota)) {
+    pushOne(t);
+  }
+  for (const t of [...officialAll].sort(byPopularity)) {
+    pushOne(t);
+  }
+  for (const t of [...communityAll].sort(byPopularity)) {
+    pushOne(t);
+  }
+  return picked;
+}
+
+function renderThemeGallery(themes, lang, siteUrl = DEFAULT_SITE_URL) {
+  const featured = pickFeaturedThemes(themes, README_GALLERY_LIMIT);
+  const remaining = Math.max(0, themes.length - featured.length);
   const lines = [];
-  const heading = lang === 'zh'
-    ? `共 ${themes.length} 套主题。`
-    : `${themes.length} themes.`;
-  lines.push(heading);
+  const safeSite = escapeHtmlAttr(siteUrl);
+
+  if (lang === 'zh') {
+    lines.push(
+      `精选展示 ${featured.length} / 共 **${themes.length}** 套双模式主题 · **[打开在线主题广场，筛选并实时预览全部 ${themes.length} 套 →](${siteUrl})**`,
+    );
+  } else {
+    lines.push(
+      `Featuring ${featured.length} of **${themes.length}** dual-mode themes · **[Browse, filter & live-preview all ${themes.length} themes →](${siteUrl})**`,
+    );
+  }
   lines.push('');
 
-  // 2 列视觉卡片画廊
+  // 2 列精选视觉卡片（固定最多 3 行，防止主题增多后 README 无限拉长）
   lines.push('<table>');
-  for (let i = 0; i < themes.length; i += 2) {
+  for (let i = 0; i < featured.length; i += 2) {
     lines.push('  <tr>');
-    for (const t of themes.slice(i, i + 2)) {
+    for (const t of featured.slice(i, i + 2)) {
       const title = lang === 'zh' && t.display_name_zh ? t.display_name_zh : t.display_name;
       const desc = escapeMd(lang === 'zh' && t.description_zh ? t.description_zh : t.description);
       const cover = escapeHtmlAttr(t.cover_path);
+      const previewHref = escapeHtmlAttr(`${siteUrl}#${t.uid || t.slug}`);
       const downloadLabel = lang === 'zh' ? '下载' : 'Download';
+      const previewLabel = lang === 'zh' ? '实时预览' : 'Live preview';
+      const petTag = t.has_composer_pet ? (lang === 'zh' ? ' · 互动宠物' : ' · Pet') : '';
       lines.push(
         `    <td width="50%" valign="top">` +
-        `${cover ? `<a href="${cover}"><img src="${cover}" width="420" alt="${escapeHtmlAttr(title)}"/></a><br/>` : ''}` +
-        `<strong><a href="${escapeHtmlAttr(t.source_path)}">${escapeMd(title)}</a></strong> · ${modeText(t, lang)}<br/>` +
+        `${cover ? `<a href="${previewHref}"><img src="${cover}" width="420" alt="${escapeHtmlAttr(title)}"/></a><br/>` : ''}` +
+        `<strong><a href="${escapeHtmlAttr(t.source_path)}">${escapeMd(title)}</a></strong> · ${modeText(t, lang)}${petTag}<br/>` +
         `${desc}<br/>` +
-        `<a href="${escapeHtmlAttr(t.archive_path)}">${downloadLabel} v${escapeMd(t.version)}</a> · ${authorLabel(t.author, true)}` +
+        `<a href="${previewHref}">${previewLabel}</a> · <a href="${escapeHtmlAttr(t.archive_path)}">${downloadLabel} v${escapeMd(t.version)}</a> · ${authorLabel(t.author, true)}` +
         `</td>`,
       );
     }
-    if (i + 1 >= themes.length) {
+    if (i + 1 >= featured.length) {
       lines.push('    <td width="50%"></td>');
     }
     lines.push('  </tr>');
   }
   lines.push('</table>');
+
+  if (remaining > 0) {
+    lines.push('');
+    lines.push(
+      lang === 'zh'
+        ? `<p align="center"><a href="${safeSite}"><strong>查看其余 ${remaining} 套主题 · 前往在线主题广场搜索、筛选与实时预览 →</strong></a></p>`
+        : `<p align="center"><a href="${safeSite}"><strong>Explore ${remaining} more themes on the interactive Theme Showcase →</strong></a></p>`,
+    );
+  }
   return lines.join('\n');
 }
 
@@ -197,16 +277,16 @@ function replaceBetweenMarkers(content, markerName, replacement) {
   return `${content.slice(0, startIdx + startTag.length)}\n${replacement}\n${content.slice(endIdx)}`;
 }
 
-export function updateReadmeSections(readmePath, { themes, contributors, submitUrl }) {
+export function updateReadmeSections(readmePath, { themes, contributors, submitUrl, siteUrl = DEFAULT_SITE_URL }) {
   if (!fs.existsSync(readmePath)) return false;
   const original = fs.readFileSync(readmePath, 'utf8');
   let next = original;
-  next = replaceBetweenMarkers(next, 'CREATORS_ZH', renderCreatorWall(contributors, 'zh', submitUrl));
+  next = replaceBetweenMarkers(next, 'CREATORS_ZH', renderCreatorWall(contributors, 'zh', submitUrl, siteUrl));
   next = replaceBetweenMarkers(next, 'HOT_ZH', renderHotRanking(themes, 'zh'));
-  next = replaceBetweenMarkers(next, 'GALLERY_ZH', renderThemeGallery(themes, 'zh'));
-  next = replaceBetweenMarkers(next, 'CREATORS_EN', renderCreatorWall(contributors, 'en', submitUrl));
+  next = replaceBetweenMarkers(next, 'GALLERY_ZH', renderThemeGallery(themes, 'zh', siteUrl));
+  next = replaceBetweenMarkers(next, 'CREATORS_EN', renderCreatorWall(contributors, 'en', submitUrl, siteUrl));
   next = replaceBetweenMarkers(next, 'HOT_EN', renderHotRanking(themes, 'en'));
-  next = replaceBetweenMarkers(next, 'GALLERY_EN', renderThemeGallery(themes, 'en'));
+  next = replaceBetweenMarkers(next, 'GALLERY_EN', renderThemeGallery(themes, 'en', siteUrl));
   if (next === original) return false;
   fs.writeFileSync(readmePath, next, 'utf8');
   return true;
