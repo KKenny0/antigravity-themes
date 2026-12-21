@@ -1,5 +1,7 @@
 # Composer Pet Specification (v1)
 
+**简体中文** · [English](COMPOSER_PET_SPEC.en.md)
+
 > 声明式输入框互动伙伴协议：主题作者**无需编写任何 JavaScript**，只需提供 **1 张标准精灵图 + 几行 `plugin.json` 配置**，即可让自己的角色在 Antigravity App 输入框上沿实时感知对话节奏（慢步思考、2 倍速干活、飙速输出发光冲刺、等待确认招手、切号重试、细分异常、1:1 迷你子代理小队、翻看历史自动隐藏与减少动态效果）。
 
 ---

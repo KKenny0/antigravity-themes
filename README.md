@@ -1,16 +1,14 @@
-<h1 align="center">Antigravity Themes</h1>
+<div align="center">
 
-<p align="center">
-  Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能用，也支持通过 AI 助手或 <a href="https://github.com/yuzhiqiang1993/antigravity-studio">Antigravity Studio</a> 安装。
-</p>
+# Antigravity Themes
 
-<p align="center">
-  <a href="#主题画廊">画廊</a> ·
-  <a href="#安装">安装</a> ·
-  <a href="#投稿">投稿</a> ·
-  <a href="#创作者">创作者</a> ·
-  <a href="#english">English</a>
-</p>
+Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能用，也支持通过 AI 助手或 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio) 安装。
+
+**简体中文** · [English](README.en.md)
+
+[画廊](#主题画廊) · [安装](#安装) · [投稿](#投稿) · [创作者](#创作者)
+
+</div>
 
 <p align="center">
   <img src="themes/antigravity-studio/assets/home-light.svg" width="49%" alt="Antigravity Studio 浅色主题"/>
@@ -18,8 +16,6 @@
   <br/>
   <sub><a href="themes/antigravity-studio">Antigravity Studio</a> 预览（左浅色 / 右暗色）</sub>
 </p>
-
-<a name="中文"></a>
 
 ## 主题画廊
 
@@ -86,7 +82,7 @@
 ## 投稿
 
 - **提 Issue（不用 Git）**：[提交 Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 附上 `.agtheme` 压缩包或仓库链接。
-- **提 PR**：把主题放到 `themes/<github-handle>/<theme-slug>/`，跑通校验后只提交该目录（细则见 [CONTRIBUTING.md](CONTRIBUTING.md)）：
+- **提 PR**：把主题放到自己用户名下的 `themes/<github-handle>/<theme-slug>/`（必须同时提供浅色和暗色双模式，且仅改动该目录），跑通校验后提交（细则见 [CONTRIBUTING.md](CONTRIBUTING.md)）：
 
   ```sh
   node scripts/build-registry.mjs --check
@@ -118,109 +114,8 @@
 </tr></table>
 <!-- AUTO:CREATORS_ZH:END -->
 
----
-
-## English
-
-[Gallery](#theme-gallery) · [Install](#install) · [Contribute](#contribute) · [Creators](#creators) · [中文](#中文)
-
-Community themes for Antigravity App. Pure theme packs—install directly into Antigravity via an AI agent or manual unzip, or use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio).
-
-### Theme gallery
-
-<!-- AUTO:GALLERY_EN:START -->
-11 themes.
-
-<table>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · Light & Dark<br/>The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light & Dark<br/>Rosé Pine inspired Light &amp; Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.<br/><a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/latte-cloud/assets/home.webp"><img src="themes/latte-cloud/assets/home.webp" width="420" alt="Latte Cloud"/></a><br/><strong><a href="themes/latte-cloud">Latte Cloud</a></strong> · Light & Dark<br/>Catppuccin-inspired Light &amp; Dark cloud pair: misty sky and cumulus clouds by day, moonlit indigo clouds by night.<br/><a href="dist/latte-cloud-4fc6a70a.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/matcha-mist/assets/home.webp"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">Matcha Mist</a></strong> · Light & Dark<br/>Everforest-inspired Light &amp; Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.<br/><a href="dist/matcha-mist-0c0fa1f6.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/nordic-snow/assets/home-light.webp"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="Nordic Snow"/></a><br/><strong><a href="themes/nordic-snow">Nordic Snow</a></strong> · Light & Dark<br/>Light &amp; Dark pair: pale Nordic snow ridges by day, animated aurora and snowfall by night.<br/><a href="dist/nordic-snow-1ad724f4.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/floating-greenhouse/assets/greenhouse-daylight.svg"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="Floating Greenhouse"/></a><br/><strong><a href="themes/floating-greenhouse">Floating Greenhouse</a></strong> · Light & Dark<br/>16-bit pixel floating greenhouse in Light and Dark: drifting clouds by day, fireflies by night.<br/><a href="dist/floating-greenhouse-a5df1555.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/porcelain-ink/assets/porcelain-day.svg"><img src="themes/porcelain-ink/assets/porcelain-day.svg" width="420" alt="Porcelain Ink"/></a><br/><strong><a href="themes/porcelain-ink">Porcelain Ink</a></strong> · Light & Dark<br/>Porcelain-blue ink wash in Light and Dark: glazed paper daylight and moonlit ink peaks.<br/><a href="dist/porcelain-ink-ee73972c.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/iron-pink/assets/home-light.svg"><img src="themes/iron-pink/assets/home-light.svg" width="420" alt="Iron Pink"/></a><br/><strong><a href="themes/iron-pink">Iron Pink</a></strong> · Light & Dark<br/>High-contrast tactical pink in Light and Dark: obsidian &amp; cool porcelain shells paired with electric hot pink, icy cyan accents, and an animated mecha prism wallpaper.<br/><a href="dist/iron-pink-90adab86.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg" width="420" alt="Kyoto Midnight Rain"/></a><br/><strong><a href="themes/kyoto-midnight-rain">Kyoto Midnight Rain</a></strong> · Light & Dark<br/>Kyoto shrine rain in Light and Dark: misty crimson torii and sakura by day, glowing amber lanterns by night.<br/><a href="dist/kyoto-midnight-rain-0f63387e.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="themes/abyssal-biolume/assets/abyssal-biolume-light.svg"><img src="themes/abyssal-biolume/assets/abyssal-biolume-light.svg" width="420" alt="Abyssal Biolume"/></a><br/><strong><a href="themes/abyssal-biolume">Abyssal Biolume</a></strong> · Light & Dark<br/>Ocean jellyfish in Light and Dark: sunlit shallow caustics by day, glowing deep-sea bioluminescence by night.<br/><a href="dist/abyssal-biolume-dc40e06a.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><a href="themes/sunken-dragon/assets/sunken-dragon-light.svg"><img src="themes/sunken-dragon/assets/sunken-dragon-light.svg" width="420" alt="Sunken Dragon"/></a><br/><strong><a href="themes/sunken-dragon">Sunken Dragon</a></strong> · Light & Dark<br/>Monokai-inspired citadel and dragon in Light and Dark: warm parchment sunset by day, charcoal lava fire by night.<br/><a href="dist/sunken-dragon-e141d72c.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%"></td>
-  </tr>
-</table>
-<!-- AUTO:GALLERY_EN:END -->
-
-<a name="install-a-theme"></a>
-
-### Install
-
-Every theme uses Antigravity's native plugin format—no extra software required. Pick any option:
-
-#### 1. Let an AI agent install it
-
-Send this to Antigravity (or any coding agent with local file access); it follows [AGENTS.md](AGENTS.md) to pick, verify, and install:
-
-```text
-Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes, recommend a dark theme, and install it after I pick one.
-```
-
-#### 2. Manual install (`.agtheme`)
-
-1. Download a `.agtheme` from the [gallery](#theme-gallery) and verify its `sha256` against [registry.json](registry.json) (e.g. `shasum -a 256 antigravity-studio-4a215d63.agtheme`). Stop on mismatch.
-2. Extract the ZIP to `~/.gemini/config/plugins/<id>/` (`<id>` is the filename without `.agtheme`, with `plugin.json` directly inside).
-3. Select it in Antigravity App under **Settings → Appearance → Preset**.
-
-#### 3. With Antigravity Studio (optional)
-
-If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio), you can preview, tweak colors, and install with one click:
-
-1. Open **Customize → Themes → Discover** and click **Install to App** (or **Preview & Tune** to customize).
-2. Click **Apply Now** under **Installed**, or switch inside Antigravity App.
-
-<a name="share-a-theme"></a>
-
-### Contribute
-
-- **Issue (no Git)**: [Open an issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) with a `.agtheme` archive or repo link.
-- **Pull request**: Add your theme under `themes/<github-handle>/<theme-slug>/`, run the check, and commit only your theme folder (see [CONTRIBUTING.md](CONTRIBUTING.md)):
-
-  ```sh
-  node scripts/build-registry.mjs --check
-  ```
-
-- **With AI**: Clone the repo, point your agent to [AGENTS.md](AGENTS.md), and describe the style you want.
-
-### Popular themes
-
-<!-- AUTO:HOT_EN:START -->
-| # | Theme | Installs |
-| :---: | :--- | ---: |
-| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 10 |
-| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 2 |
-| 3 | [Iron Pink](dist/iron-pink-90adab86.agtheme) | 1 |
-| 4 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
-| 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
-<!-- AUTO:HOT_EN:END -->
-
-### Creators
-
-<!-- AUTO:CREATORS_EN:START -->
-<table><tr>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 themes</sub></td>
-</tr></table>
-<!-- AUTO:CREATORS_EN:END -->
-
 ## License
 
 [![MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square)](LICENSE)
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — excludes Anthropic, PBC and its affiliates (see Section 2).
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — 排除 Anthropic, PBC 及其关联方（见第 2 条）。

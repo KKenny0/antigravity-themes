@@ -1,5 +1,7 @@
 # Contributing to Antigravity Themes
 
+**简体中文** · [English](CONTRIBUTING.en.md)
+
 欢迎把你设计的 Antigravity `/theme` 主题分享到社区广场。无论你是手写配色、用 **AI 助手协作生成**，还是通过 **Antigravity Studio 主题工坊** 可视化导出，只要通过自动校验即可合并上线。
 
 ---
@@ -37,7 +39,7 @@ Fork 并克隆仓库后，直接对你的 AI 助手说：
 
 ### 方式二：用 Antigravity Studio 主题工坊可视化调校
 
-打开 **Antigravity Studio → 宿主增强 → 宿主主题 → 主题工坊**，1:1 实时预览配色与壁纸，调校完成后导出 `.agtheme`（标准 ZIP），解压放到 `themes/<your-github-handle>/<theme-slug>/` 提 PR，或直接走 [Submit a Theme Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 上传附件。
+打开 **Antigravity Studio → 应用定制 → 外观主题**，1:1 实时预览配色与壁纸，调校完成后导出 `.agtheme`（标准 ZIP），解压放到 `themes/<your-github-handle>/<theme-slug>/` 提 PR，或直接走 [Submit a Theme Issue](https://github.com/yuzhiqiang1993/antigravity-themes/issues/new?template=submit-theme.yml) 上传附件。
 
 ### 方式三：手工编写标准目录
 
@@ -48,7 +50,7 @@ themes/<your-github-handle>/<theme-slug>/
 ├── plugin.json           # 必填：主题包元信息与 SemVer 版本号
 ├── meta.json             # 推荐：补充中文名、中文简介与标签
 ├── themes/
-│   ├── light.json        # 至少提供 1 个暗色或浅色主题 JSON/JSONC（推荐双模式）
+│   ├── light.json        # 必填：必须同时提供 light 和 dark 双模式
 │   └── dark.json
 └── assets/               # 可选：SVG / WebP / PNG / JPEG 壁纸
     ├── home-dark.svg
@@ -100,15 +102,17 @@ themes/<your-github-handle>/<theme-slug>/
 
 PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行校验并生成主题预览报告，检查以下红线：
 
-1. **纯主题包**：只允许 `plugin.json`、`meta.json`、`themes/*.json(c)` 和 `assets/*`，不接受脚本、MCP、hooks 或可执行文件。
-2. **避免占用内置保留名**：`themes/*.json` 中的 `label` 不能与 Antigravity 官方内置预设同名（例如 `Default`、`Catppuccin`、`Everforest`、`Gruvbox Material`、`One Dark Pro`、`Tokyo Night`、`Solarized Dark` 等）。
-3. **壁纸与体积限制**：
+1. **目录边界与所有权保护**：社区 PR 仅允许修改你本人 GitHub 用户名对应的 `themes/<your-github-handle>/<theme-slug>/`，且 `plugin.json` 的 `author.url` 必须指向你的 GitHub 主页。严禁修改他人主题、官方主题、`scripts/`、`.github/` 或 `dist/`/`registry.json`/`README.md`/`README.en.md` 等自动生成文件，CI 会直接拦截。
+2. **强制日夜双模式**：每套投稿主题都必须同时提供 `light` 和 `dark` 两个变体。
+3. **纯主题包**：只允许 `plugin.json`、`meta.json`、`themes/*.json(c)` 和 `assets/*`，不接受脚本、MCP、hooks 或可执行文件。
+4. **避免占用内置保留名**：`themes/*.json` 中的 `label` 不能与 Antigravity 官方内置预设同名（例如 `Default`、`Catppuccin`、`Everforest`、`Gruvbox Material`、`One Dark Pro`、`Tokyo Night`、`Solarized Dark` 等）。
+5. **壁纸与体积限制**：
    - 允许 `svg`、`png`、`webp`、`jpg`、`jpeg`；图片魔数需与扩展名匹配。
    - 单张 SVG 不超过 512 KB，光栅图不超过 4 MB，单个主题包归档不超过 20 MB。
    - SVG 内严禁包含 `<script>`、`javascript:`、`foreignObject`、`on*=` 事件、`<!DOCTYPE` 或外部资源 `href`/`url(...)`（仅允许静态图形与纯 CSS `@keyframes` 动画，推荐配合 `@media (prefers-reduced-motion: reduce)`）。
-4. **必须有合法色板**：`seeds` 需提供有效的不透明十六进制 `background`、`foreground`、`primary`（建议完整补齐 `primaryForeground`、`codeForeground` 与 18 项 `syntax` token，且正文/按钮均满足 WCAG AA 对比度）。
-5. **语义化版本号**：`plugin.json` 中的 `version` 需采用 `major.minor.patch` 格式（如 `1.0.0`）。后续优化配色或壁纸时，调高版本号即可触发 Studio 客户端一键升级提示。
-6. **可选：输入框互动伙伴（`composerPet`）**：想要像官方 Studio 主题一样在输入框上沿拥有随思考/编辑文件/飙速输出/等待确认/多子代理实时联动的专属像素伙伴，只需按 [Composer Pet 制作规范](docs/COMPOSER_PET_SPEC.md) 提供 1 张 4×8 或 8×8 透明 PNG/WebP 精灵图（`≤ 128 KiB`）并在 `plugin.json` 声明 `composerPet`，零 JS 即可获得全套细化动效。参考样板：`themes/antigravity-studio/`。
+6. **必须有合法色板与 WCAG AA 对比度（CI 硬门禁）**：`seeds` 需提供有效的不透明十六进制 `background`、`foreground`、`primary`（建议完整补齐 `primaryForeground`、`codeForeground` 与 18 项 `syntax` token）。CI 强制检查正文对比度 `>= 4.5:1`、按钮对比度 `>= 4.5:1`、注释对比度 `>= 3.0:1`。
+7. **语义化版本号递增**：`plugin.json` 中的 `version` 需采用 `major.minor.patch` 格式（如 `1.0.0`）。更新已有主题时必须调高版本号，否则 CI 会拦截。
+8. **可选：输入框互动伙伴（`composerPet`）**：想要像官方 Studio 主题一样在输入框上沿拥有随思考/编辑文件/飙速输出/等待确认/多子代理实时联动的专属像素伙伴，只需按 [Composer Pet 制作规范](docs/COMPOSER_PET_SPEC.md) 提供 1 张 4×8 或 8×8 透明 PNG/WebP 精灵图（`≤ 128 KiB`）并在 `plugin.json` 声明 `composerPet`，零 JS 即可获得全套细化动效。参考样板：`themes/antigravity-studio/`。
 
 ---
 
@@ -119,7 +123,7 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
 node scripts/build-registry.mjs --check
 ```
 
-PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要**手动修改 `dist/*.agtheme`、`i18n/*.json`、`registry.json` 或 `README.md` 自动生成区块。合并到 `main` 后，GitHub Actions 会自动重新打包、更新索引与静态语言包、刷新 README 创作者榜与画廊，并清理 CDN 缓存。
+PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要**手动修改 `dist/*.agtheme`、`i18n/*.json`、`registry.json`、`README.md` 或 `README.en.md` 自动生成区块。合并到 `main` 后，GitHub Actions 会自动重新打包、更新索引与静态语言包、刷新中英文 README 创作者榜与画廊，并清理 CDN 缓存。
 
 ---
 

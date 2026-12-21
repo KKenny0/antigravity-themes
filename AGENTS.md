@@ -50,7 +50,7 @@ themes/<github-handle>/<theme-slug>/
 ├── plugin.json           # Required: manifest with SemVer and author GitHub URL
 ├── meta.json             # Recommended: bilingual display names, descriptions, tags
 ├── themes/
-│   ├── dark.json         # At least one dark or light variant (both strongly encouraged)
+│   ├── dark.json         # REQUIRED: must provide BOTH dark and light variants
 │   └── light.json
 └── assets/               # Optional: SVG / WebP / PNG / JPEG wallpapers
     ├── home-dark.svg
@@ -61,7 +61,7 @@ themes/<github-handle>/<theme-slug>/
     └── chat-column-light.svg
 ```
 
-- `<github-handle>`: lowercase alphanumeric and hyphens (`1..39` chars), must match `author.url` (`https://github.com/<github-handle>`).
+- `<github-handle>`: lowercase alphanumeric and hyphens (`1..39` chars), must match your PR GitHub username and `author.url` (`https://github.com/<github-handle>`). Community PRs may only touch files under their own namespace `themes/<github-handle>/<theme-slug>/`.
 - `<theme-slug>`: lowercase kebab-case (`2..63` chars, e.g. `cyber-sakura`).
 - **Pure theme pack only**: do NOT include JS/TS scripts, hooks, MCP configs, or binaries.
 
@@ -120,6 +120,7 @@ themes/<github-handle>/<theme-slug>/
 
 ### 3.3 Theme Schema & Quality Gates (`themes/*.json`)
 
+- **Dual-Mode Required (CI Enforced)**: Every theme MUST provide both a `light` and a `dark` variant under `themes/`.
 - **Reserved Labels (FORBIDDEN)**: Never use `Default`, `Catppuccin`, `Everforest`, `Gruvbox Material`, `Default Light`, `Legacy Light`, `One Light`, `Solarized Light`, `Default Dark`, `Legacy Dark`, `Dracula`, `Monokai`, `Nord`, `One Dark Pro`, `Solarized Dark`, `Tokyo Night`, or `Vesper` as `label`.
 - **Core `seeds`** (MUST be opaque `#rgb` or `#rrggbb`, NO alpha):
   - `background`, `foreground`, `primary`, `primaryForeground`, `codeForeground`
@@ -127,11 +128,11 @@ themes/<github-handle>/<theme-slug>/
   - `sidebar`, `card`, `homeGlow`, `border`, `cardBorder`, `link`, `success`, `warning`, `error`, `sidebarStrong`, `cardStrong`, `borderStrong`, `cardBorderStrong`
 - **`syntax`** (optional Prism tokens, recommended to fill all 18 for polished code blocks):
   - `comment`, `punctuation`, `property`, `deleted`, `inserted`, `tag`, `constant`, `number`, `string`, `attrName`, `builtin`, `operator`, `variable`, `attrValue`, `keyword`, `function`, `className`, `regex`
-- **WCAG Contrast Floor (verify programmatically before submitting)**:
-  - `foreground` on `background` and `card`: `>= 7.0:1` (at least `>= 4.5:1`)
+- **WCAG Contrast Floor (CI Enforced)**:
+  - `foreground` on `background` and opaque `card`: `>= 4.5:1` (recommended `>= 7.0:1`)
   - `primaryForeground` on `primary`: `>= 4.5:1`
-  - `codeForeground`, `link`, `success`, `warning`, `error` on `background` and `card`: `>= 4.5:1`
-  - `syntax.comment` on `background` and `card`: `>= 3.0:1` (recommended `>= 3.5:1`)
+  - `syntax.comment` on `background`: `>= 3.0:1` (recommended `>= 3.5:1`)
+  - `codeForeground`, `link`, `success`, `warning`, `error` on `background` and `card`: recommended `>= 4.5:1`
 
 ### 3.4 Wallpaper Rules & Best Practices (`assets/*`)
 
@@ -145,7 +146,7 @@ themes/<github-handle>/<theme-slug>/
 
 ### 3.5 Optional Declarative Composer Pet (`composerPet` in `plugin.json`)
 
-Themes can optionally ship an interactive pixel-art or illustrated companion that patrols above the Antigravity App composer bar via Antigravity Studio's Composer HUD — **zero JavaScript required**. See [`docs/COMPOSER_PET_SPEC.md`](docs/COMPOSER_PET_SPEC.md) and the reference pack `themes/antigravity-studio/` for the full grid map and templates.
+Themes can optionally ship an interactive pixel-art or illustrated companion that patrols above the Antigravity App composer bar via Antigravity Studio's Composer HUD — **zero JavaScript required**. See [`docs/COMPOSER_PET_SPEC.en.md`](docs/COMPOSER_PET_SPEC.en.md) ([中文版](docs/COMPOSER_PET_SPEC.md)) and the reference pack `themes/antigravity-studio/` for the full grid map and templates.
 
 - **Minimal setup**: add `"composerPet": { "version": 1, "sprite": "assets/pet.png" }` to `plugin.json`.
 - **Sprite sheets**: `.png` or `.webp` only (`<= 128 KiB`, max `1024x1024`, square frames `>= 16px`, magic bytes verified):
@@ -161,5 +162,5 @@ Themes can optionally ship an interactive pixel-art or illustrated companion tha
    node scripts/build-registry.mjs --check
    ```
 2. Visually inspect your wallpapers (e.g., render SVGs to PNG with `rsvg-convert` or headless Chrome) and verify contrast ratios with a script.
-3. **DO NOT edit or commit `dist/*.agtheme`, `i18n/*.json`, `registry.json`, or auto-generated `README.md` sections in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json` and `i18n/`, refresh the `README.md` creator wall & gallery, and purge CDN cache after merge.
+3. **DO NOT edit or commit `dist/*.agtheme`, `i18n/*.json`, `registry.json`, `README.md`, or `README.en.md` in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json` and `i18n/`, refresh both `README.md` and `README.en.md`, and purge CDN cache after merge.
 4. Reference existing dual-mode themes such as `themes/iron-pink/` or `themes/nordic-snow/` when in doubt.
