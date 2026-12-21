@@ -24,7 +24,7 @@ Community themes for Antigravity App. Pure theme packs—install directly via an
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · Light & Dark<br/>The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.2</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · Light & Dark<br/>The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.3</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light & Dark<br/>Rosé Pine inspired Light &amp; Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.<br/><a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>

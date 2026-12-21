@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T03:55:10.503Z",
+  "generated_at": "2026-12-21T05:41:55.566Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -64,7 +64,7 @@
           }
         }
       },
-      "version": "1.2.2",
+      "version": "1.2.3",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -89,8 +89,8 @@
       "cover_rendering": "pixelated",
       "cover_background": "#f4faff",
       "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
-      "sha256": "d662d61386f3ce7366f4638e8e1614f63116cae99ebdc62bd1734d733c077807",
-      "size_bytes": 127734,
+      "sha256": "c0c899b57040d99f5cb7aa9dc33850ae8d70bab0f9011fef88fd8ace1eca2a04",
+      "size_bytes": 127778,
       "downloads": 12,
       "variants": [
         {
