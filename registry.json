@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T01:36:50.975Z",
+  "generated_at": "2026-12-21T01:53:16.849Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -19,6 +19,7 @@
       "downloads": 17,
       "score": 1242,
       "themes": [
+        "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
         "latte-cloud-4fc6a70a",
         "matcha-mist-0c0fa1f6",
@@ -28,12 +29,100 @@
         "iron-pink-90adab86",
         "kyoto-midnight-rain-0f63387e",
         "abyssal-biolume-dc40e06a",
-        "sunken-dragon-e141d72c",
-        "antigravity-studio-4a215d63"
+        "sunken-dragon-e141d72c"
       ]
     }
   ],
   "themes": [
+    {
+      "id": "antigravity-studio-4a215d63",
+      "uid": "yuzhiqiang1993/antigravity-studio",
+      "slug": "antigravity-studio",
+      "legacy_id": "antigravity-studio",
+      "author_key": "yuzhiqiang1993",
+      "source_path": "themes/antigravity-studio",
+      "name": "antigravity-studio-4a215d63",
+      "display_name": "Antigravity Studio",
+      "display_name_zh": "Antigravity Studio",
+      "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+      "description_zh": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+      "i18n": {
+        "en": {
+          "displayName": "Antigravity Studio",
+          "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+          "labels": {
+            "dark": "Antigravity Studio",
+            "light": "Antigravity Studio"
+          }
+        },
+        "zh-CN": {
+          "displayName": "Antigravity Studio",
+          "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+          "labels": {
+            "dark": "Antigravity Studio",
+            "light": "Antigravity Studio"
+          }
+        }
+      },
+      "version": "1.2.1",
+      "author": {
+        "name": "yuzhiqiang1993",
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
+      },
+      "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/antigravity-studio",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dual",
+        "light",
+        "dark",
+        "pixel-art",
+        "octopus",
+        "animated"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "has_composer_pet": true,
+      "cover_path": "themes/antigravity-studio/assets/home-light.svg",
+      "cover_rendering": "pixelated",
+      "cover_background": "#f4faff",
+      "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
+      "sha256": "3f15a6a406614b1a909a2ecac16955c53efd198f6ec001fda2ad2956b417612c",
+      "size_bytes": 127726,
+      "downloads": 9,
+      "variants": [
+        {
+          "id": "antigravity-studio-dark-4a215d63",
+          "label": "Antigravity Studio",
+          "label_zh": "Antigravity Studio",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#080f20",
+            "surface": "#101e36",
+            "sidebar": "#07132cf5",
+            "primary": "#5adfff",
+            "foreground": "#e8f4ff"
+          }
+        },
+        {
+          "id": "antigravity-studio-light-4a215d63",
+          "label": "Antigravity Studio",
+          "label_zh": "Antigravity Studio",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#f4faff",
+            "surface": "#ffffff",
+            "sidebar": "#e7f3fdf5",
+            "primary": "#115adc",
+            "foreground": "#0f2342"
+          }
+        }
+      ]
+    },
     {
       "id": "sakura-washi-ca7795f4",
       "uid": "yuzhiqiang1993/sakura-washi",
@@ -797,95 +886,6 @@
             "sidebar": "#0d0b10e0",
             "primary": "#f97316",
             "foreground": "#f4f1ea"
-          }
-        }
-      ]
-    },
-    {
-      "id": "antigravity-studio-4a215d63",
-      "uid": "yuzhiqiang1993/antigravity-studio",
-      "slug": "antigravity-studio",
-      "legacy_id": "antigravity-studio",
-      "author_key": "yuzhiqiang1993",
-      "source_path": "themes/antigravity-studio",
-      "name": "antigravity-studio-4a215d63",
-      "display_name": "Antigravity Studio",
-      "display_name_zh": "Antigravity Studio",
-      "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
-      "description_zh": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
-      "i18n": {
-        "en": {
-          "displayName": "Antigravity Studio",
-          "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
-          "labels": {
-            "dark": "Antigravity Studio",
-            "light": "Antigravity Studio"
-          }
-        },
-        "zh-CN": {
-          "displayName": "Antigravity Studio",
-          "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
-          "labels": {
-            "dark": "Antigravity Studio",
-            "light": "Antigravity Studio"
-          }
-        }
-      },
-      "version": "1.2.1",
-      "author": {
-        "name": "yuzhiqiang1993",
-        "url": "https://github.com/yuzhiqiang1993",
-        "github": "yuzhiqiang1993",
-        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
-      },
-      "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/antigravity-studio",
-      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
-      "tags": [
-        "dual",
-        "light",
-        "dark",
-        "pixel-art",
-        "octopus",
-        "animated"
-      ],
-      "has_light": true,
-      "has_dark": true,
-      "has_wallpaper": true,
-      "has_composer_pet": true,
-      "cover_path": "themes/antigravity-studio/assets/home-light.svg",
-      "cover_rendering": "pixelated",
-      "cover_background": "#f4faff",
-      "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
-      "sha256": "3f15a6a406614b1a909a2ecac16955c53efd198f6ec001fda2ad2956b417612c",
-      "size_bytes": 127726,
-      "downloads": 9,
-      "variants": [
-        {
-          "id": "antigravity-studio-dark-4a215d63",
-          "label": "Antigravity Studio",
-          "label_zh": "Antigravity Studio",
-          "mode": "dark",
-          "has_wallpaper": true,
-          "preview": {
-            "background": "#080f20",
-            "surface": "#101e36",
-            "sidebar": "#07132cf5",
-            "primary": "#5adfff",
-            "foreground": "#e8f4ff"
-          }
-        },
-        {
-          "id": "antigravity-studio-light-4a215d63",
-          "label": "Antigravity Studio",
-          "label_zh": "Antigravity Studio",
-          "mode": "light",
-          "has_wallpaper": true,
-          "preview": {
-            "background": "#f4faff",
-            "surface": "#ffffff",
-            "sidebar": "#e7f3fdf5",
-            "primary": "#115adc",
-            "foreground": "#0f2342"
           }
         }
       ]
