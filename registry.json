@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T05:41:55.566Z",
+  "generated_at": "2026-12-21T06:03:24.552Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -42,29 +42,29 @@
       "author_key": "yuzhiqiang1993",
       "source_path": "themes/antigravity-studio",
       "name": "antigravity-studio-4a215d63",
-      "display_name": "Antigravity Studio",
-      "display_name_zh": "Antigravity Studio",
-      "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
-      "description_zh": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+      "display_name": "Octo’s on Break",
+      "display_name_zh": "小章爱划水",
+      "description": "I went to check on the build and ended up watching Octo swim three laps.",
+      "description_zh": "本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。",
       "i18n": {
         "en": {
-          "displayName": "Antigravity Studio",
-          "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+          "displayName": "Octo’s on Break",
+          "description": "I went to check on the build and ended up watching Octo swim three laps.",
           "labels": {
-            "dark": "Antigravity Studio",
-            "light": "Antigravity Studio"
+            "dark": "Octo’s on Break",
+            "light": "Octo’s on Break"
           }
         },
         "zh-CN": {
-          "displayName": "Antigravity Studio",
-          "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+          "displayName": "小章爱划水",
+          "description": "本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。",
           "labels": {
-            "dark": "Antigravity Studio",
-            "light": "Antigravity Studio"
+            "dark": "小章爱划水",
+            "light": "小章爱划水"
           }
         }
       },
-      "version": "1.2.3",
+      "version": "1.2.5",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -89,14 +89,14 @@
       "cover_rendering": "pixelated",
       "cover_background": "#f4faff",
       "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
-      "sha256": "c0c899b57040d99f5cb7aa9dc33850ae8d70bab0f9011fef88fd8ace1eca2a04",
-      "size_bytes": 127778,
+      "sha256": "de218f109a9cd086403565471d2a7ef8ddeff2f4a2e99d9ca551920e20a3fe42",
+      "size_bytes": 127757,
       "downloads": 12,
       "variants": [
         {
           "id": "antigravity-studio-dark-4a215d63",
-          "label": "Antigravity Studio",
-          "label_zh": "Antigravity Studio",
+          "label": "Octo’s on Break",
+          "label_zh": "小章爱划水",
           "mode": "dark",
           "has_wallpaper": true,
           "preview": {
@@ -109,8 +109,8 @@
         },
         {
           "id": "antigravity-studio-light-4a215d63",
-          "label": "Antigravity Studio",
-          "label_zh": "Antigravity Studio",
+          "label": "Octo’s on Break",
+          "label_zh": "小章爱划水",
           "mode": "light",
           "has_wallpaper": true,
           "preview": {

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-21T05:41:55.566Z",
+  "generated_at": "2026-12-21T06:03:24.551Z",
   "themes": {
     "yuzhiqiang1993/abyssal-biolume": {
       "displayName": "深渊荧光",
@@ -12,11 +12,11 @@
       }
     },
     "yuzhiqiang1993/antigravity-studio": {
-      "displayName": "Antigravity Studio",
-      "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+      "displayName": "小章爱划水",
+      "description": "本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。",
       "labels": {
-        "dark": "Antigravity Studio",
-        "light": "Antigravity Studio"
+        "dark": "小章爱划水",
+        "light": "小章爱划水"
       }
     },
     "yuzhiqiang1993/floating-greenhouse": {
