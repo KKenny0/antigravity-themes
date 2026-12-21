@@ -24,7 +24,7 @@ Community themes for Antigravity App. Pure theme packs—install directly via an
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · Light & Dark<br/>The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · Light & Dark<br/>The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.2</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light & Dark<br/>Rosé Pine inspired Light &amp; Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.<br/><a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
@@ -95,11 +95,11 @@ If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-st
 <!-- AUTO:HOT_EN:START -->
 | # | Theme | Installs |
 | :---: | :--- | ---: |
-| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 11 |
-| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 3 |
-| 3 | [Iron Pink](dist/iron-pink-90adab86.agtheme) | 1 |
-| 4 | [Kyoto Midnight Rain](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
-| 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 12 |
+| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
+| 3 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 2 |
+| 4 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 2 |
+| 5 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 2 |
 <!-- AUTO:HOT_EN:END -->
 
 ## Creators

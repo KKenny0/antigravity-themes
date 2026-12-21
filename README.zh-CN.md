@@ -24,7 +24,7 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · 日夜双模式<br/>Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。<br/><a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Antigravity Studio"/></a><br/><strong><a href="themes/antigravity-studio">Antigravity Studio</a></strong> · 日夜双模式<br/>Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。<br/><a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.2</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸</a></strong> · 日夜双模式<br/>Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。<br/><a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
@@ -97,11 +97,11 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 <!-- AUTO:HOT_ZH:START -->
 | # | 主题 | 安装 |
 | :---: | :--- | ---: |
-| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 11 |
-| 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 3 |
-| 3 | [猛男粉](dist/iron-pink-90adab86.agtheme) | 1 |
-| 4 | [京都夜雨](dist/kyoto-midnight-rain-0f63387e.agtheme) | 1 |
-| 5 | [拿铁云窗](dist/latte-cloud-4fc6a70a.agtheme) | 1 |
+| 1 | [Antigravity Studio](dist/antigravity-studio-4a215d63.agtheme) | 12 |
+| 2 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
+| 3 | [拿铁云窗](dist/latte-cloud-4fc6a70a.agtheme) | 2 |
+| 4 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 2 |
+| 5 | [初雪极境](dist/nordic-snow-1ad724f4.agtheme) | 2 |
 <!-- AUTO:HOT_ZH:END -->
 
 <a name="创作者贡献墙与排行榜"></a>
