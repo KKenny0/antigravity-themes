@@ -1,8 +1,8 @@
 {
   "name": "antigravity-studio",
-  "displayName": "Antigravity Studio",
-  "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
-  "version": "1.2.3",
+  "displayName": "Octo’s on Break",
+  "description": "I went to check on the build and ended up watching Octo swim three laps.",
+  "version": "1.2.4",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
@@ -14,19 +14,19 @@
   "tags": ["dual", "light", "dark", "pixel-art", "octopus", "animated"],
   "i18n": {
     "en": {
-      "displayName": "Antigravity Studio",
-      "description": "The Studio logo swims through a sunlit reef by day and a bioluminescent sea by night. Its four circuit arms and star eye animate in pixel art.",
+      "displayName": "Octo’s on Break",
+      "description": "I went to check on the build and ended up watching Octo swim three laps.",
       "labels": {
-        "light": "Antigravity Studio",
-        "dark": "Antigravity Studio"
+        "light": "Octo’s on Break",
+        "dark": "Octo’s on Break"
       }
     },
     "zh-CN": {
-      "displayName": "Antigravity Studio",
-      "description": "Studio 标志化身像素章鱼，四条电路触手轮流划水，四芒星偶尔眨眼。白天游过浅海珊瑚，夜里穿行于发光的海底遗迹。",
+      "displayName": "小章爱划水",
+      "description": "本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。",
       "labels": {
-        "light": "Antigravity Studio",
-        "dark": "Antigravity Studio"
+        "light": "小章爱划水",
+        "dark": "小章爱划水"
       }
     }
   },
