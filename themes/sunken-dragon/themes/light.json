@@ -1,0 +1,62 @@
+{
+  "id": "sunken-dragon-light",
+  "label": "Sunken Dragon",
+  "mode": "light",
+  "seeds": {
+    "background": "#f8f4ee",
+    "foreground": "#2c2328",
+    "primary": "#c2410c",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#3a6e19",
+    "sidebar": "#f0eae0eb",
+    "card": "#fdfbf7",
+    "homeGlow": "#ea580c24",
+    "border": "#a8989466",
+    "cardBorder": "#d6c5bc88",
+    "link": "#0c6c8a",
+    "success": "#356e18",
+    "warning": "#9f5508",
+    "error": "#be1853",
+    "sidebarStrong": "#e8dfd2f0",
+    "cardStrong": "#f9f3ea",
+    "borderStrong": "#8c7a7599",
+    "cardBorderStrong": "#bfa597aa"
+  },
+  "syntax": {
+    "comment": "#746873",
+    "punctuation": "#655a66",
+    "property": "#9c4014",
+    "deleted": "#be1853",
+    "inserted": "#356e18",
+    "tag": "#be1853",
+    "constant": "#6d3ec2",
+    "number": "#6d3ec2",
+    "string": "#8a6209",
+    "attrName": "#356e18",
+    "builtin": "#0c6c8a",
+    "operator": "#be1853",
+    "variable": "#2c2328",
+    "attrValue": "#8a6209",
+    "keyword": "#be1853",
+    "function": "#356e18",
+    "className": "#0c6c8a",
+    "regex": "#9f5508"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/sunken-dragon-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.58
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

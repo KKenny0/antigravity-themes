@@ -2,10 +2,12 @@
   "label_zh": "抹茶晨雾",
   "display_name_zh": "抹茶晨雾",
   "display_name_en": "Matcha Mist",
-  "description_zh": "米白纸底配晨雾竹林，走 Everforest Light 路子，适合长时间看代码。",
-  "description_en": "Warm cream paper with misty bamboo groves, following Everforest Light for long reading sessions.",
+  "description_zh": "Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。",
+  "description_en": "Everforest-inspired Light & Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.",
   "tags": [
+    "dual",
     "light",
+    "dark",
     "bamboo",
     "eye-care"
   ]

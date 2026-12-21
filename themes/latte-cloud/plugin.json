@@ -1,8 +1,8 @@
 {
   "name": "latte-cloud",
   "displayName": "拿铁云窗 · Latte Cloud",
-  "description": "Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。",
-  "version": "1.0.1",
+  "description": "Catppuccin 风格的日夜云窗主题：白天是雾灰蓝天与晴日积云，夜里是深靛星月与柔云。",
+  "version": "1.1.0",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"

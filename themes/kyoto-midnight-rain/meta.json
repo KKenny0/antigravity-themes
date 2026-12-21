@@ -2,9 +2,11 @@
   "label_zh": "京都夜雨",
   "display_name_zh": "京都夜雨",
   "display_name_en": "Kyoto Midnight Rain",
-  "description_zh": "深夜雨幕配暖黄灯笼和飘落的樱花，暗色偏温润，晚上看屏幕很舒服。",
-  "description_en": "Midnight shrine rain with warm amber lanterns and drifting petals on a soft dark canvas.",
+  "description_zh": "日夜双模式京都雨景：白天是雾雨神社、朱红鸟居与樱瓣，夜里亮起暖黄灯笼与细雨涟漪。",
+  "description_en": "Kyoto shrine rain in Light and Dark: misty crimson torii and sakura by day, glowing amber lanterns by night.",
   "tags": [
+    "dual",
+    "light",
     "dark",
     "animated",
     "warm"

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ablOcean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3e9f7"/>
+      <stop offset="48%" stop-color="#ddf1fa"/>
+      <stop offset="100%" stop-color="#eef7fb"/>
+    </linearGradient>
+    <linearGradient id="ablRay" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="58%" stop-color="#9be3f5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#eef7fb" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="ablJellyCyan" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0.12"/>
+    </radialGradient>
+    <radialGradient id="ablJellyPink" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#fff1f7" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#f472b6" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.1"/>
+    </radialGradient>
+    <radialGradient id="ablAuraC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ablAuraP" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f9a8d4" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#f9a8d4" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ablBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <style>
+    .ray-a { transform-origin: 420px 0; animation: raySway 9s ease-in-out infinite; }
+    .ray-b { transform-origin: 1120px 0; animation: raySway 11s ease-in-out -4s infinite; }
+    .jelly-1 { animation: swimA 8.5s ease-in-out infinite; }
+    .jelly-2 { animation: swimB 10.5s ease-in-out -3s infinite; }
+    .jelly-3 { animation: swimA 7.4s ease-in-out -5s infinite; }
+    .bell { transform-origin: center; animation: pulseBell 4.2s ease-in-out infinite; }
+    .mote-a { animation: rise 12s linear infinite; }
+    .mote-b { animation: rise 16s linear -6s infinite; }
+    @keyframes raySway {
+      0%, 100% { transform: skewX(-7deg); opacity: 0.6; }
+      50% { transform: skewX(6deg); opacity: 0.92; }
+    }
+    @keyframes swimA {
+      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+      50% { transform: translate(18px, -32px) rotate(3deg); }
+    }
+    @keyframes swimB {
+      0%, 100% { transform: translate(0, 0) rotate(3deg); }
+      50% { transform: translate(-20px, -26px) rotate(-3deg); }
+    }
+    @keyframes pulseBell {
+      0%, 100% { transform: scale(1, 1); }
+      45% { transform: scale(1.06, 0.92); }
+    }
+    @keyframes rise {
+      0% { transform: translateY(80px); opacity: 0; }
+      18% { opacity: 0.72; }
+      82% { opacity: 0.55; }
+      100% { transform: translateY(-220px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ray-a, .ray-b, .jelly-1, .jelly-2, .jelly-3, .bell, .mote-a, .mote-b { animation: none; }
+    }
+  </style>
+
+  <rect width="1600" height="960" fill="url(#ablOcean)"/>
+
+  <!-- 浅海日光焦散光束 -->
+  <g class="ray-a">
+    <polygon points="180,0 340,0 520,740 220,740" fill="url(#ablRay)"/>
+    <polygon points="560,0 680,0 820,660 610,660" fill="url(#ablRay)" opacity="0.72"/>
+  </g>
+  <g class="ray-b">
+    <polygon points="1020,0 1200,0 1390,780 1080,780" fill="url(#ablRay)"/>
+    <polygon points="1340,0 1470,0 1600,620 1380,620" fill="url(#ablRay)" opacity="0.75"/>
+  </g>
+
+  <!-- 左侧浅海碧蓝水母 -->
+  <g class="jelly-1" transform="translate(225 275)">
+    <circle cx="0" cy="0" r="106" fill="url(#ablAuraC)" filter="url(#ablBlur)"/>
+    <g class="bell">
+      <path d="M-64 10 C-64 -58 64 -58 64 10 C42 22 -42 22 -64 10 Z" fill="url(#ablJellyCyan)" stroke="#0ea5e9" stroke-width="1.6" stroke-opacity="0.52"/>
+      <path d="M-40 5 C-36 -30 36 -30 40 5" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.78"/>
+    </g>
+    <g fill="none" stroke="#0891b2" stroke-linecap="round" opacity="0.48">
+      <path d="M-36 16 Q-48 72 -28 138 T-38 225" stroke-width="2"/>
+      <path d="M-12 20 Q-2 88 -18 164 T-8 250" stroke-width="1.6"/>
+      <path d="M14 20 Q28 84 12 158 T24 242" stroke-width="1.8"/>
+      <path d="M38 15 Q52 68 34 126 T44 206" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- 右上珊瑚粉水母 -->
+  <g class="jelly-2" transform="translate(1345 235)">
+    <circle cx="0" cy="0" r="98" fill="url(#ablAuraP)" filter="url(#ablBlur)"/>
+    <g class="bell">
+      <path d="M-54 8 C-54 -48 54 -48 54 8 C34 18 -34 18 -54 8 Z" fill="url(#ablJellyPink)" stroke="#db2777" stroke-width="1.4" stroke-opacity="0.44"/>
+      <path d="M-32 4 C-28 -24 28 -24 32 4" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.76"/>
+    </g>
+    <g fill="none" stroke="#db2777" stroke-linecap="round" opacity="0.42">
+      <path d="M-28 14 Q-40 66 -22 128 T-30 200" stroke-width="1.8"/>
+      <path d="M0 16 Q14 78 -6 146 T6 218" stroke-width="1.5"/>
+      <path d="M26 14 Q40 62 24 124 T34 192" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- 右中偏下迷你水母 -->
+  <g class="jelly-3" transform="translate(1155 460) scale(0.64)">
+    <circle cx="0" cy="0" r="82" fill="url(#ablAuraC)" filter="url(#ablBlur)"/>
+    <path d="M-46 6 C-46 -40 46 -40 46 6 C28 15 -28 15 -46 6 Z" fill="url(#ablJellyCyan)" stroke="#0284c7" stroke-width="1.4" stroke-opacity="0.48"/>
+    <path d="M-18 12 Q-26 56 -12 112" fill="none" stroke="#0891b2" stroke-width="1.6" opacity="0.46"/>
+    <path d="M16 12 Q24 58 10 116" fill="none" stroke="#9333ea" stroke-width="1.5" opacity="0.42"/>
+  </g>
+
+  <!-- 浅海礁石远影 -->
+  <path d="M0 845 Q280 780 540 840 T1120 820 T1600 835 L1600 960 L0 960 Z" fill="#cde6f2" opacity="0.75"/>
+
+  <!-- 气泡与光点 -->
+  <g class="mote-a" fill="#ffffff" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.55">
+    <circle cx="150" cy="520" r="4"/><circle cx="380" cy="440" r="3"/>
+    <circle cx="660" cy="540" r="3.5"/><circle cx="1050" cy="480" r="4"/>
+    <circle cx="1440" cy="560" r="3.2"/><circle cx="1270" cy="360" r="2.8"/>
+  </g>
+  <g class="mote-b" fill="#f9a8d4" opacity="0.65">
+    <circle cx="290" cy="610" r="2.6"/><circle cx="880" cy="520" r="2.2"/>
+    <circle cx="1390" cy="450" r="2.6"/><circle cx="1140" cy="640" r="2.4"/>
+  </g>
+</svg>

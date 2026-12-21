@@ -1,0 +1,62 @@
+{
+  "id": "abyssal-biolume-light",
+  "label": "Abyssal Biolume",
+  "mode": "light",
+  "seeds": {
+    "background": "#eef7fb",
+    "foreground": "#143242",
+    "primary": "#0b748f",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#0a6780",
+    "sidebar": "#e3f1f8eb",
+    "card": "#f7fcfe",
+    "homeGlow": "#0ea5c626",
+    "border": "#7fa8bd66",
+    "cardBorder": "#a8cedf88",
+    "link": "#b02d73",
+    "success": "#0d7468",
+    "warning": "#9f5d0a",
+    "error": "#c42b4c",
+    "sidebarStrong": "#d7eaf5f0",
+    "cardStrong": "#edf8fc",
+    "borderStrong": "#5d8ba399",
+    "cardBorderStrong": "#81b4ccaa"
+  },
+  "syntax": {
+    "comment": "#537587",
+    "punctuation": "#466778",
+    "property": "#0a6780",
+    "deleted": "#c42b4c",
+    "inserted": "#0d7468",
+    "tag": "#0b748f",
+    "constant": "#9f5d0a",
+    "number": "#b02d73",
+    "string": "#0d7468",
+    "attrName": "#6d3ec2",
+    "builtin": "#0b748f",
+    "operator": "#466778",
+    "variable": "#143242",
+    "attrValue": "#0d7468",
+    "keyword": "#7436c2",
+    "function": "#0c659c",
+    "className": "#0a6d82",
+    "regex": "#b02d73"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/abyssal-biolume-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "auto",
+      "opacity": 0.58
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

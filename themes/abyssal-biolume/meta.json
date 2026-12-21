@@ -2,9 +2,11 @@
   "label_zh": "深渊荧光",
   "display_name_zh": "深渊荧光",
   "display_name_en": "Abyssal Biolume",
-  "description_zh": "深海青蓝暗底，背景有游动的荧光水母和光束，整体偏冷色调。",
-  "description_en": "Deep-sea blue-teal dark theme with glowing jellyfish and drifting caustic light beams.",
+  "description_zh": "日夜双模式海洋主题：白天是浅海日光光束与清透水母，夜里潜入深海青蓝荧光世界。",
+  "description_en": "Ocean jellyfish in Light and Dark: sunlit shallow caustics by day, glowing deep-sea bioluminescence by night.",
   "tags": [
+    "dual",
+    "light",
     "dark",
     "animated",
     "ocean"

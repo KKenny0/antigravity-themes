@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="lcdSkyL" cx="12%" cy="14%" r="48%">
+      <stop offset="0%" stop-color="#8da2fb" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#181b2a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lcdSkyR" cx="90%" cy="82%" r="42%">
+      <stop offset="0%" stop-color="#c7a4fa" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#181b2a" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .cloud { animation: glide 26s ease-in-out infinite alternate; }
+      .c2 { animation-delay: -10s; animation-duration: 32s; }
+      @keyframes glide {
+        0% { transform: translateX(-18px); }
+        100% { transform: translateX(22px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cloud { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="#181b2a"/>
+  <rect width="1600" height="900" fill="url(#lcdSkyL)"/>
+  <rect width="1600" height="900" fill="url(#lcdSkyR)"/>
+  <g fill="#7c8fd4" fill-opacity="0.09">
+    <ellipse class="cloud" cx="170" cy="240" rx="150" ry="44"/>
+    <ellipse class="cloud c2" cx="1430" cy="310" rx="170" ry="48"/>
+    <ellipse class="cloud" cx="1410" cy="700" rx="140" ry="38"/>
+  </g>
+</svg>

@@ -2,10 +2,12 @@
   "label_zh": "拿铁云窗",
   "display_name_zh": "拿铁云窗",
   "display_name_en": "Latte Cloud",
-  "description_zh": "Catppuccin Latte 风格的雾灰底色，配晴天积云插画，白天看着不刺眼。",
-  "description_en": "Soft misty grey palette inspired by Catppuccin Latte with sunny clouds, easy on the eyes.",
+  "description_zh": "Catppuccin 风格的日夜云窗主题：白天是雾灰蓝天与晴日积云，夜里是深靛星月与柔云。",
+  "description_en": "Catppuccin-inspired Light & Dark cloud pair: misty sky and cumulus clouds by day, moonlit indigo clouds by night.",
   "tags": [
+    "dual",
     "light",
+    "dark",
     "sky",
     "pastel"
   ]

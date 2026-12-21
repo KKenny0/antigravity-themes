@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sdlChatL" cx="10%" cy="16%" r="44%">
+      <stop offset="0%" stop-color="#f7c8a4" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#f8f4ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sdlChatR" cx="92%" cy="80%" r="42%">
+      <stop offset="0%" stop-color="#f2b8c6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#f8f4ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#f8f4ee"/>
+  <rect width="1600" height="900" fill="url(#sdlChatL)"/>
+  <rect width="1600" height="900" fill="url(#sdlChatR)"/>
+</svg>

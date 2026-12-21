@@ -2,9 +2,11 @@
   "label_zh": "沉渊火龙",
   "display_name_zh": "沉渊火龙",
   "display_name_en": "Sunken Dragon",
-  "description_zh": "偏 Monokai 风格的深炭黑配色，熔岩橙红做高亮，背景画着古堡和喷火巨龙。",
-  "description_en": "Monokai-inspired charcoal dark palette with lava-orange accents, citadel silhouettes, and dragon fire.",
+  "description_zh": "Monokai 风格的日夜古堡火龙主题：白天是暖羊皮纸与暮霞龙堡，夜里是深炭黑与熔岩龙息。",
+  "description_en": "Monokai-inspired citadel and dragon in Light and Dark: warm parchment sunset by day, charcoal lava fire by night.",
   "tags": [
+    "dual",
+    "light",
     "dark",
     "animated",
     "monokai"

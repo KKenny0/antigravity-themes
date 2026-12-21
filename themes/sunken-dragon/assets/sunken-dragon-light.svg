@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sdlSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5dfd0"/>
+      <stop offset="46%" stop-color="#f7ebe1"/>
+      <stop offset="100%" stop-color="#f8f4ee"/>
+    </linearGradient>
+    <radialGradient id="sdlSunGlow" cx="76%" cy="32%" r="44%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>
+      <stop offset="42%" stop-color="#fb923c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f8f4ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sdlFlame" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.82"/>
+      <stop offset="48%" stop-color="#ea580c" stop-opacity="0.62"/>
+      <stop offset="86%" stop-color="#e11d48" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sdlFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8f4ee" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f8f4ee" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="sdlBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <style>
+    .flame-breath { transform-origin: 1265px 318px; animation: breathe 4.8s ease-in-out infinite; }
+    .lava-glow { animation: lavaPulse 5.6s ease-in-out infinite; }
+    .wing { transform-origin: 1320px 340px; animation: wingBeat 6.4s ease-in-out infinite; }
+    .ember-1 { animation: emberRise 7s linear infinite; }
+    .ember-2 { animation: emberRise 9.5s linear -3.5s infinite; }
+    .ember-3 { animation: emberRise 8.2s linear -5.5s infinite; }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.84, 0.9); opacity: 0.55; }
+      45% { transform: scale(1.12, 1.05); opacity: 0.96; }
+    }
+    @keyframes lavaPulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes wingBeat {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+    @keyframes emberRise {
+      0% { transform: translate(0, 60px) scale(1); opacity: 0; }
+      18% { opacity: 0.85; }
+      85% { opacity: 0.45; }
+      100% { transform: translate(-45px, -320px) scale(0.4); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flame-breath, .lava-glow, .wing, .ember-1, .ember-2, .ember-3 { animation: none; }
+    }
+  </style>
+
+  <rect width="1600" height="960" fill="url(#sdlSky)"/>
+  <rect width="1600" height="960" fill="url(#sdlSunGlow)" class="lava-glow"/>
+
+  <!-- 远山霞影 -->
+  <path d="M0 570 Q280 450 600 530 T1220 490 T1600 540 L1600 960 L0 960 Z" fill="#e5d4cb" opacity="0.62"/>
+
+  <!-- 左侧哥特尖塔剪影 -->
+  <g fill="#5b4d58" opacity="0.86">
+    <polygon points="85,960 85,440 120,315 155,440 155,960"/>
+    <polygon points="180,960 180,520 206,420 232,520 232,960"/>
+    <rect x="40" y="540" width="230" height="420"/>
+    <rect x="114" y="445" width="12" height="34" rx="6" fill="#f97316" opacity="0.82"/>
+    <rect x="201" y="532" width="10" height="28" rx="5" fill="#e11d48" opacity="0.72"/>
+  </g>
+
+  <!-- 右侧主塔剪影 -->
+  <g fill="#4d3f4b" opacity="0.9">
+    <polygon points="1220,960 1220,410 1290,270 1360,410 1360,960"/>
+    <polygon points="1385,960 1385,465 1435,355 1485,465 1485,960"/>
+    <rect x="1165" y="500" width="380" height="460"/>
+    <rect x="1283" y="435" width="14" height="44" rx="7" fill="#fb923c" opacity="0.88"/>
+  </g>
+
+  <!-- 盘踞火龙剪影与龙翼 -->
+  <g class="wing" fill="#5b4654">
+    <path d="M1325 345 C1395 240 1495 200 1575 245 C1510 285 1465 330 1445 385 C1408 365 1372 358 1325 345 Z"/>
+    <path d="M1332 355 C1420 298 1500 302 1558 346 C1490 368 1442 396 1412 428 Z" opacity="0.82"/>
+  </g>
+  <g fill="#453642">
+    <path d="M1265 315 Q1295 285 1330 312 Q1352 340 1338 392 Q1322 425 1296 418 Q1286 368 1265 315 Z"/>
+    <path d="M1248 310 L1275 298 L1284 316 L1254 324 Z"/>
+    <circle cx="1272" cy="309" r="3.4" fill="#fbbf24"/>
+  </g>
+
+  <!-- 龙息火焰弧流 -->
+  <g class="flame-breath">
+    <path d="M1255 316 Q1135 326 1010 292 Q1125 362 1255 326 Z" fill="url(#sdlFlame)" filter="url(#sdlBlur)"/>
+    <path d="M1256 318 Q1155 326 1072 306 Q1150 344 1256 323 Z" fill="#fef08a" opacity="0.88"/>
+  </g>
+
+  <!-- 底部柔雾自然淡入羊皮纸底色 -->
+  <rect x="0" y="640" width="1600" height="320" fill="url(#sdlFade)"/>
+
+  <!-- 升腾火星 -->
+  <g class="ember-1" fill="#d97706">
+    <circle cx="1180" cy="590" r="2.8"/><circle cx="1360" cy="630" r="2.2"/><circle cx="240" cy="610" r="2.4"/>
+    <circle cx="1460" cy="520" r="2"/>
+  </g>
+  <g class="ember-2" fill="#ea580c">
+    <circle cx="1090" cy="660" r="3"/><circle cx="1290" cy="560" r="2.5"/><circle cx="160" cy="570" r="2.6"/>
+  </g>
+  <g class="ember-3" fill="#e11d48">
+    <circle cx="1240" cy="680" r="2.4"/><circle cx="1410" cy="650" r="2.2"/><circle cx="330" cy="660" r="2"/>
+  </g>
+</svg>

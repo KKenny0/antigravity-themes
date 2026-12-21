@@ -1,0 +1,62 @@
+{
+  "id": "sakura-washi-dark",
+  "label": "Sakura Washi",
+  "mode": "dark",
+  "seeds": {
+    "background": "#18131c",
+    "foreground": "#f2e8ee",
+    "primary": "#ea8ca3",
+    "primaryForeground": "#260f16",
+    "codeForeground": "#f4a7bb",
+    "sidebar": "#130f17eb",
+    "card": "#221b28",
+    "homeGlow": "#ea8ca32b",
+    "border": "#54415780",
+    "cardBorder": "#43344799",
+    "link": "#f29fb8",
+    "success": "#7fd4ae",
+    "warning": "#f2be72",
+    "error": "#fb7d95",
+    "sidebarStrong": "#100c14f4",
+    "cardStrong": "#282030",
+    "borderStrong": "#6d5571aa",
+    "cardBorderStrong": "#59455ebb"
+  },
+  "syntax": {
+    "comment": "#9a8697",
+    "punctuation": "#b7a3b4",
+    "property": "#ea9cb1",
+    "deleted": "#fb7d95",
+    "inserted": "#7fd4ae",
+    "tag": "#f291aa",
+    "constant": "#f0bc7d",
+    "number": "#f0bc7d",
+    "string": "#8bd8b6",
+    "attrName": "#d4a6f2",
+    "builtin": "#82cce0",
+    "operator": "#c4b0c1",
+    "variable": "#f2e8ee",
+    "attrValue": "#8bd8b6",
+    "keyword": "#d4a6f2",
+    "function": "#89cde0",
+    "className": "#f2c683",
+    "regex": "#f291aa"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chat": {
+      "src": "assets/chat-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.65
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

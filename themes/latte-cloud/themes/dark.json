@@ -1,0 +1,62 @@
+{
+  "id": "latte-cloud-dark",
+  "label": "Latte Cloud",
+  "mode": "dark",
+  "seeds": {
+    "background": "#181b2a",
+    "foreground": "#e6ebfa",
+    "primary": "#8da2fb",
+    "primaryForeground": "#0e1326",
+    "codeForeground": "#9bb4ff",
+    "sidebar": "#131623eb",
+    "card": "#21253a",
+    "homeGlow": "#8da2fb2c",
+    "border": "#48517580",
+    "cardBorder": "#3a426399",
+    "link": "#86c5ff",
+    "success": "#7ee0a8",
+    "warning": "#f5c270",
+    "error": "#f7839a",
+    "sidebarStrong": "#10121ef4",
+    "cardStrong": "#272c44",
+    "borderStrong": "#606c99aa",
+    "cardBorderStrong": "#4e5882bb"
+  },
+  "syntax": {
+    "comment": "#8a94b5",
+    "punctuation": "#a5afc9",
+    "property": "#9bb4ff",
+    "deleted": "#f7839a",
+    "inserted": "#7ee0a8",
+    "tag": "#86c5ff",
+    "constant": "#f5b882",
+    "number": "#f5b882",
+    "string": "#8ce0a8",
+    "attrName": "#f2cf83",
+    "builtin": "#76d4e0",
+    "operator": "#7fd4e6",
+    "variable": "#e6ebfa",
+    "attrValue": "#8ce0a8",
+    "keyword": "#c7a4fa",
+    "function": "#8ab8ff",
+    "className": "#f5cf86",
+    "regex": "#f29ec8"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    },
+    "chat": {
+      "src": "assets/chat-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.62
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.92
+    }
+  }
+}

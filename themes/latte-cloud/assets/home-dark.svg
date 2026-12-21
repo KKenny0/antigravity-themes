@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="lcdSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111529"/>
+      <stop offset="48%" stop-color="#1b213b"/>
+      <stop offset="100%" stop-color="#181b2a"/>
+    </linearGradient>
+    <radialGradient id="lcdMoonGlow" cx="76%" cy="20%" r="34%">
+      <stop offset="0%" stop-color="#dce7ff" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#8da2fb" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#181b2a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lcdCloudTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d70ad" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#2f3859" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#1d2236" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="lcdCloudMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3e4b75" stop-opacity="0.66"/>
+      <stop offset="100%" stop-color="#181b2a" stop-opacity="0.98"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .cloud-a { animation: driftA 24s ease-in-out infinite alternate; }
+    .cloud-b { animation: driftB 30s ease-in-out -8s infinite alternate; }
+    .star-a { animation: twinkle 4.2s ease-in-out infinite; }
+    .star-b { animation: twinkle 5.6s ease-in-out -2.2s infinite; }
+    @keyframes driftA {
+      0% { transform: translateX(-22px); }
+      100% { transform: translateX(26px); }
+    }
+    @keyframes driftB {
+      0% { transform: translateX(24px); }
+      100% { transform: translateX(-20px); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.92; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cloud-a, .cloud-b, .star-a, .star-b { animation: none; }
+    }
+  </style>
+
+  <rect width="1600" height="900" fill="url(#lcdSky)"/>
+  <rect width="1600" height="900" fill="url(#lcdMoonGlow)"/>
+
+  <!-- 弯月 -->
+  <g transform="translate(1220 156)">
+    <circle r="44" fill="#c7d8ff" opacity="0.14"/>
+    <path d="M12 -24 A26 26 0 1 0 12 24 A20 20 0 1 1 12 -24 Z" fill="#eef4ff" opacity="0.88"/>
+  </g>
+
+  <!-- 稀疏星点 -->
+  <g fill="#dce7ff">
+    <circle class="star-a" cx="170" cy="110" r="2"/>
+    <circle class="star-b" cx="310" cy="76" r="1.6"/>
+    <circle class="star-a" cx="540" cy="128" r="2.2"/>
+    <circle class="star-b" cx="760" cy="86" r="1.7"/>
+    <circle class="star-a" cx="980" cy="142" r="2"/>
+    <circle class="star-b" cx="1410" cy="96" r="2.2"/>
+    <circle class="star-a" cx="1495" cy="186" r="1.5"/>
+    <circle class="star-b" cx="250" cy="196" r="1.5"/>
+  </g>
+
+  <!-- 远景积云层 -->
+  <g class="cloud-a" fill="url(#lcdCloudTop)">
+    <path d="M-60 440 Q40 370 140 390 Q210 295 330 320 Q415 245 535 285 Q625 270 695 340 Q795 320 885 385 Q990 305 1120 340 Q1220 265 1350 310 Q1475 290 1660 395 L1660 560 L-60 560 Z"/>
+  </g>
+
+  <!-- 近景柔云层 -->
+  <g class="cloud-b" fill="url(#lcdCloudMid)">
+    <path d="M-80 515 Q90 445 250 475 Q390 405 560 455 Q720 420 870 475 Q1040 415 1210 465 Q1380 415 1680 495 L1680 900 L-80 900 Z"/>
+  </g>
+</svg>
