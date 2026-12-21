@@ -2,7 +2,7 @@
   "name": "antigravity-studio",
   "displayName": "Octo’s on Break",
   "description": "I went to check on the build and ended up watching Octo swim three laps.",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
@@ -61,6 +61,7 @@
     },
     "captions": {
       "zh-CN": {
+        "sleep": "摸鱼中…",
         "typing": "准备干点什么大事？",
         "thinking": "思考中…",
         "deepThinking": "深度思考 · {sec}s",
@@ -70,6 +71,7 @@
         "waitConfirm": "等你确认！"
       },
       "en": {
+        "sleep": "On a break…",
         "typing": "Got big plans?",
         "thinking": "Thinking…",
         "deepThinking": "Deep thinking · {sec}s",

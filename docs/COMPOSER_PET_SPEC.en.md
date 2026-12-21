@@ -84,8 +84,8 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
     },
     "effects": { "ripple": true, "bubbles": true, "subagentSquad": true },
     "captions": {
-      "en": { "typing": "Got big plans?", "thinking": "Thinking…", "idea": "Got it, on it!" },
-      "zh-CN": { "typing": "准备干点什么大事？", "thinking": "思考中…", "idea": "想到了，开干" }
+      "en": { "sleep": "On a break…", "typing": "Got big plans?", "thinking": "Thinking…", "idea": "Got it, on it!" },
+      "zh-CN": { "sleep": "摸鱼中…", "typing": "准备干点什么大事？", "thinking": "思考中…", "idea": "想到了，开干" }
     }
   }
 }
@@ -112,13 +112,13 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 
 ---
 
-## 4. Caption Keys (21 States)
+## 4. Caption Keys (22 States)
 
-Use `typing` for the idle pet’s greeting when the user types. The pet stays in place and hides the greeting after 1.35 seconds of inactivity or when the input is cleared. Thinking and deep thinking run at `0.4x`, while tool calls run at `1.1x`.
+Set `sleep` to show a caption while the pet rests. Omit it to keep the bubble hidden at rest. Error messages take priority. The `typing` greeting appears while the user types and the pet returns to rest after 1.35 seconds of inactivity or when the input is cleared. Thinking and deep thinking run at `0.4x`, while tool calls run at `1.1x`.
 
 All keys under `captions.en` and `captions["zh-CN"]` are optional. Braces mark placeholders.
 
-- **Input and execution** · `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `working`, `toolFallback`, `compacting`
+- **Rest, input and execution** · `sleep`, `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `working`, `toolFallback`, `compacting`
 - Streaming & retries: `replying`, `replySpeed` (`{tps}`), `replyTurbo` (`{tps}`), `waitConfirm`, `switching`, `switched`, `retrying`
 - Errors: `errQuota`, `errRate`, `errCtx`, `errAuth`, `errBusy`, `errNet`, `errGeneric`
 
