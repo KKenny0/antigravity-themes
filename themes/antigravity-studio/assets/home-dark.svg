@@ -68,8 +68,8 @@
       <g class="bubble"><use xlink:href="#air" x="282" y="94"/><path d="M286 88h2v2h-2z"/></g>
     </g>
   </svg>
-  <svg width="100%" height="48%" y="5%" style="height:48%" viewBox="0 0 220 80" overflow="visible" shape-rendering="crispEdges">
-    <g transform="translate(110 40)">
+  <svg width="100%" height="31%" y="8%" style="height:31%" viewBox="0 0 240 86" overflow="visible" shape-rendering="crispEdges">
+    <g transform="translate(120 43)">
     <g class="swim"><g class="face"><g class="breath">
       <ellipse cx="-4" cy="0" rx="48" ry="37" fill="url(#aura)"/>
       <g fill="#b5fffe" opacity=".75">
