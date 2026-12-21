@@ -2,11 +2,11 @@
 
 # Antigravity Themes
 
-Community themes for Antigravity App. Pure theme packs—install directly via an AI agent or manual unzip, or use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md).
+Community themes for Antigravity App. Pure theme packs—install via an AI agent or manual unzip, or pair with [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md) for one-click install, live tuning, and interactive pixel pets.
 
 **English** · [简体中文](README.zh-CN.md)
 
-[Live Preview](https://yuzhiqiang1993.github.io/antigravity-themes/) · [Gallery](#theme-gallery) · [Install](#install) · [Contribute](#contribute) · [Creators](#creators)
+[Theme Showcase](https://yuzhiqiang1993.github.io/antigravity-themes/) · [Gallery](#theme-gallery) · [Install](#install) · [Contribute](#contribute) · [Creators](#creators) · [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md)
 
 </div>
 
@@ -60,12 +60,12 @@ Read AGENTS.md in https://github.com/yuzhiqiang1993/antigravity-themes, recommen
 2. Extract the ZIP to `~/.gemini/config/plugins/<id>/` (`<id>` is the filename without `.agtheme`, with `plugin.json` directly inside).
 3. Select it in Antigravity App under **Settings → Appearance → Preset**.
 
-### 3. With Antigravity Studio (optional)
+### 3. With Antigravity Studio (recommended, unlocks pixel pets)
 
-If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md), you can preview, tweak colors, and install with one click:
+[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md) handles checksum verification, one-click updates, visual theme editing, and activates bundled `composerPet` companions:
 
-1. Open **Customize → Themes → Discover** and click **Install to App** (or **Preview & Tune** to customize).
-2. Click **Apply Now** under **Installed**, or switch inside Antigravity App.
+1. Open **Customize → Themes → Discover** and click **Install** (or **Preview & Tune** to tweak colors/wallpapers and export `.agtheme`).
+2. Click **Apply Now** under **Installed**. Turn on **Composer HUD** to bring pixel pets like *Octo's on Break* and *Forest Calico* to life above your Antigravity input bar.
 
 <a name="share-a-theme"></a>
 
@@ -124,6 +124,16 @@ Issue submissions bypass automated CI validation and preview cards, require manu
   <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 themes</sub></td>
 </tr></table>
 <!-- AUTO:CREATORS_EN:END -->
+
+## Companion App: Antigravity Studio
+
+Want one-click installs, live wallpaper/palette tuning, and animated pixel pets—plus desktop multi-account scheduling for Antigravity? Check out **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio/blob/main/README.en.md)** (purely local, zero telemetry, macOS / Windows / Linux):
+
+- **Theme workshop & Composer HUD**: Browse, install, update, and remix themes from this registry, and run theme-bundled pixel pets alongside a live quota/speed bar above the chat input.
+- **Multi-account pool & BYOK proxy**: Connects Antigravity App, IDE, CLI, and VS Code automatically, rotates Google accounts on rate limits, and routes 30+ custom/local model presets (OpenAI, Anthropic, DeepSeek, Vertex AI, Ollama, and more).
+- **Subagent routing & local analytics**: Route research/review subagents to cheaper models, browse cross-client sessions, track local token spend, and sync configs across devices.
+
+[Download latest release](https://github.com/yuzhiqiang1993/antigravity-studio/releases/latest) · [User Guide](https://yuzhiqiang1993.github.io/antigravity-studio/)
 
 ## License
 

@@ -2,11 +2,11 @@
 
 # Antigravity Themes
 
-Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能用，也支持通过 AI 助手或 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio) 安装。
+Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能用；搭配 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio) 可一键预览安装、实时调色，并解锁主题自带的输入框像素宠物。
 
 [English](README.md) · **简体中文**
 
-[在线预览站](https://yuzhiqiang1993.github.io/antigravity-themes/) · [画廊](#主题画廊) · [安装](#安装) · [投稿](#投稿) · [创作者](#创作者)
+[在线主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/) · [画廊](#主题画廊) · [安装](#安装) · [投稿](#投稿) · [创作者](#创作者) · [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)
 
 </div>
 
@@ -60,12 +60,12 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 2. 当作 ZIP 解压到 `~/.gemini/config/plugins/<id>/`（`<id>` 为去掉 `.agtheme` 的文件名，使 `plugin.json` 位于该目录下）。
 3. 到 Antigravity App 的 **设置 → 外观 → 预设** 选中。
 
-### 方式三：用 Antigravity Studio（可选）
+### 方式三：用 Antigravity Studio 一键装（推荐，支持像素宠物）
 
-如果装了 [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)，可以可视化预览、在线改配色并一键安装：
+[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio) 是配套的桌面端工具，装上后不用手动解压和核对哈希，还能启用主题自带的 `composerPet` 像素宠物：
 
-1. 打开 **应用定制 → 外观主题 → 主题广场**，选好主题点 **安装**（或点 **预览编辑** 改配色/壁纸）。
-2. 到 **已安装** 点 **立即应用**，或在 Antigravity App 里切换。
+1. 打开 **应用定制 → 外观主题 → 主题广场**，选好主题点 **安装**（或点 **预览编辑** 直接改配色、壁纸并导出 `.agtheme`），有新版时自动提醒更新。
+2. 到 **已安装** 点 **立即应用**；开启 **Composer HUD** 后，「小章爱划水」「幽林三花」等主题里的像素宠物就会出现在 Antigravity 输入框上沿，跟着思考、调用工具和输出速率实时互动。
 
 <a name="分享你的主题"></a>
 
@@ -128,6 +128,16 @@ node scripts/build-registry.mjs --check
   <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 套主题</sub></td>
 </tr></table>
 <!-- AUTO:CREATORS_ZH:END -->
+
+## 配套工具：Antigravity Studio
+
+想要一键管理这里的社区主题、实时编辑壁纸配色并跑起输入框像素宠物，或者顺手解决 Antigravity 日常多号与模型调度，可以看看同作者维护的桌面端配套工具 **[Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-studio)**（纯本地运行、无遥测，支持 macOS / Windows / Linux）：
+
+- **主题工坊与 Composer HUD**：内置本仓库主题广场一键安装/更新、可视化调色导出，以及挂在输入框上方的状态栏与像素互动宠物。
+- **多账号池与 BYOK 代理**：自动接入 App / IDE / CLI / VS Code 四个客户端，多 Google 账号撞限流自动切号，支持自带 Key 接 OpenAI / Anthropic / DeepSeek / Vertex AI / Ollama 等 30+ 模型预设。
+- **子代理分流与本地统计**：按子代理角色分流模型省主力额度，跨端汇总会话记录、本地核算 Token 用量与多机加密同步。
+
+[下载最新版本](https://github.com/yuzhiqiang1993/antigravity-studio/releases/latest) · [在线使用指南](https://yuzhiqiang1993.github.io/antigravity-studio/)
 
 ## License
 
