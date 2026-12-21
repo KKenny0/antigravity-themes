@@ -9,7 +9,7 @@
     "primaryForeground": "#ffffff",
     "codeForeground": "#1352b5",
     "sidebar": "#e7f3fdf5",
-    "card": "#edf7ffee",
+    "card": "#f2f9ffee",
     "homeGlow": "#17b6dc09",
     "border": "#548ab069",
     "cardBorder": "#80b5d799",
@@ -18,7 +18,7 @@
     "warning": "#924b03",
     "error": "#b3324c",
     "sidebarStrong": "#daedfcfa",
-    "cardStrong": "#e5f3ff",
+    "cardStrong": "#f0f8ff",
     "borderStrong": "#5b87aacc",
     "cardBorderStrong": "#547da4e6"
   },
