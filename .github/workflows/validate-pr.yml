@@ -2,14 +2,9 @@ name: Validate Theme PR
 
 on:
   pull_request:
-    paths:
-      - 'themes/**'
-      - 'scripts/**'
-      - 'external.json'
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   validate:
@@ -21,49 +16,76 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Collect changed files
-        id: changed
+      - name: Collect changed files & resolve trusted validator scripts
+        id: prep
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_ACTOR: ${{ github.event.pull_request.user.login }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          BASE_SHA="${{ github.event.pull_request.base.sha }}"
-          FILES=$(git diff --name-only "$BASE_SHA"...HEAD | tr '\n' ',' | sed 's/,$//')
-          echo "files=$FILES" >> "$GITHUB_OUTPUT"
-      - name: Validate themes, security & generate PR preview report
+          mkdir -p /tmp/pr-review
+          printf '%s\n' "$PR_NUMBER" > /tmp/pr-review/pr-number.txt
+          git diff --name-only "$BASE_SHA"...HEAD > /tmp/pr-changed-files.txt
+
+          # 非维护者 PR 始终使用基线分支上的校验脚本，防止通过修改 scripts/ 绕过安检
+          ACTOR_LOWER=$(printf '%s' "$PR_ACTOR" | tr '[:upper:]' '[:lower:]')
+          if [ "$ACTOR_LOWER" = "yuzhiqiang1993" ]; then
+            SCRIPTS_DIR="$GITHUB_WORKSPACE/scripts"
+          else
+            mkdir -p /tmp/base-scripts
+            git archive "$BASE_SHA" scripts | tar -x -C /tmp/base-scripts
+            SCRIPTS_DIR="/tmp/base-scripts/scripts"
+          fi
+          echo "scripts_dir=$SCRIPTS_DIR" >> "$GITHUB_OUTPUT"
+
+      - name: Run PR ownership guard & theme validator
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_ACTOR: ${{ github.event.pull_request.user.login }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SCRIPTS_DIR: ${{ steps.prep.outputs.scripts_dir }}
         run: |
-          node scripts/build-registry.mjs --check \
-            --pr-report /tmp/theme-pr-report.md \
-            --changed-files "${{ steps.changed.outputs.files }}"
+          set +e
+          node "$SCRIPTS_DIR/check-pr-guard.mjs" \
+            --actor "$PR_ACTOR" \
+            --base-ref "$BASE_SHA" \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --changed-files-file /tmp/pr-changed-files.txt \
+            --report /tmp/pr-guard.md
+          GUARD_EXIT=$?
+
+          GUARD_FLAG=""
+          if [ "$GUARD_EXIT" -ne 0 ]; then
+            GUARD_FLAG="--guard-failed"
+          fi
+
+          node "$SCRIPTS_DIR/build-registry.mjs" --check \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --pr-report /tmp/pr-review/report.md \
+            --changed-files-file /tmp/pr-changed-files.txt \
+            --guard-report /tmp/pr-guard.md \
+            --head-repo "$HEAD_REPO" \
+            --head-sha "$HEAD_SHA" \
+            $GUARD_FLAG
+          CHECK_EXIT=$?
+
+          if [ ! -s /tmp/pr-review/report.md ] && [ -s /tmp/pr-guard.md ]; then
+            cp /tmp/pr-guard.md /tmp/pr-review/report.md
+          fi
+
+          if [ "$GUARD_EXIT" -ne 0 ] || [ "$CHECK_EXIT" -ne 0 ]; then
+            exit 1
+          fi
+
       - name: Publish PR preview summary to Job Summary
-        if: always() && hashFiles('/tmp/theme-pr-report.md') != ''
-        run: cat /tmp/theme-pr-report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Post or update PR preview comment
-        if: github.event.pull_request.head.repo.full_name == github.repository
-        continue-on-error: true
-        uses: actions/github-script@v7
+        if: always() && hashFiles('/tmp/pr-review/report.md') != ''
+        run: cat /tmp/pr-review/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload PR review report artifact
+        if: always() && hashFiles('/tmp/pr-review/report.md') != ''
+        uses: actions/upload-artifact@v4
         with:
-          script: |
-            const fs = require('node:fs');
-            const marker = '<!-- antigravity-theme-pr-preview -->';
-            const body = fs.readFileSync('/tmp/theme-pr-report.md', 'utf8');
-            const { owner, repo } = context.repo;
-            const issue_number = context.issue.number;
-            const comments = await github.paginate(github.rest.issues.listComments, {
-              owner,
-              repo,
-              issue_number,
-            });
-            const existing = comments.find((c) => c.body && c.body.includes(marker));
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner,
-                repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner,
-                repo,
-                issue_number,
-                body,
-              });
-            }
+          name: pr-review-report
+          path: /tmp/pr-review
+          retention-days: 7

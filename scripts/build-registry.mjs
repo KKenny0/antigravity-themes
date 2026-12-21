@@ -6,16 +6,28 @@ import zlib from 'node:zlib';
 import {
   OFFICIAL_AUTHOR_KEYS,
   buildPrPreviewMarkdown,
+  computeContrastRatio,
   updateReadmeSections,
   writePrReportFile,
 } from './readme-renderer.mjs';
 
-const REPO_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+function readArgValue(flag) {
+  const idx = process.argv.indexOf(flag);
+  if (idx >= 0 && idx + 1 < process.argv.length) return process.argv[idx + 1];
+  const prefix = `${flag}=`;
+  const hit = process.argv.find((a) => a.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : '';
+}
+
+const REPO_ROOT = path.resolve(
+  readArgValue('--repo-root') || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..'),
+);
 const THEMES_ROOT = path.join(REPO_ROOT, 'themes');
 const DIST_ROOT = path.join(REPO_ROOT, 'dist');
 const I18N_ROOT = path.join(REPO_ROOT, 'i18n');
 const REGISTRY_PATH = path.join(REPO_ROOT, 'registry.json');
 const README_PATH = path.join(REPO_ROOT, 'README.md');
+const README_EN_PATH = path.join(REPO_ROOT, 'README.en.md');
 // 严格白名单：仅允许中文（zh-CN）与英文（en），杜绝其他未支持语种混入主题包与社区索引
 const ALLOWED_LOCALES = new Set(['en', 'zh-CN']);
 const INLINE_REGISTRY_LOCALES = ALLOWED_LOCALES;
@@ -29,16 +41,13 @@ const CHECK_ONLY = process.argv.includes('--check');
 const SKIP_STATS = process.argv.includes('--no-stats') || CHECK_ONLY;
 const SKIP_README = process.argv.includes('--no-readme');
 
-function readArgValue(flag) {
-  const idx = process.argv.indexOf(flag);
-  if (idx >= 0 && idx + 1 < process.argv.length) return process.argv[idx + 1];
-  const prefix = `${flag}=`;
-  const hit = process.argv.find((a) => a.startsWith(prefix));
-  return hit ? hit.slice(prefix.length) : '';
-}
-
 const PR_REPORT_PATH = readArgValue('--pr-report');
 const CHANGED_FILES_ARG = readArgValue('--changed-files');
+const CHANGED_FILES_FILE = readArgValue('--changed-files-file');
+const HEAD_REPO_ARG = readArgValue('--head-repo');
+const HEAD_SHA_ARG = readArgValue('--head-sha');
+const GUARD_REPORT_PATH = readArgValue('--guard-report');
+const GUARD_FAILED = process.argv.includes('--guard-failed');
 
 const MAX_MANIFEST_BYTES = 32 * 1024;
 const MAX_THEME_JSON_BYTES = 64 * 1024;
@@ -1017,10 +1026,16 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
   }
 
   const authorObj = resolveAuthor(manifest, meta, dirAuthor);
-  if (dirAuthor && authorObj.github && authorObj.github.toLowerCase() !== dirAuthor.toLowerCase()) {
-    errors.push(
-      `Author directory "${dirAuthor}" does not match author GitHub handle "${authorObj.github}"`,
-    );
+  if (dirAuthor) {
+    if (!authorObj.github) {
+      errors.push(
+        `Community theme under "themes/${dirAuthor}/${slug}" must set plugin.json author.url to "https://github.com/${dirAuthor}"`,
+      );
+    } else if (authorObj.github.toLowerCase() !== dirAuthor.toLowerCase()) {
+      errors.push(
+        `Author directory "${dirAuthor}" does not match author GitHub handle "${authorObj.github}"`,
+      );
+    }
   }
   const authorKey = resolveAuthorKey(authorObj, dirAuthor);
   const identity = buildCanonicalIdentity(authorKey, slug, isLegacyFlat);
@@ -1078,9 +1093,35 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
     }
 
     const seeds = doc.seeds || {};
+    let hasCoreSeeds = true;
     for (const reqKey of ['background', 'foreground', 'primary']) {
       if (!isOpaqueHex(seeds[reqKey])) {
         errors.push(`${fileName}: seeds.${reqKey} must be opaque #rgb or #rrggbb`);
+        hasCoreSeeds = false;
+      }
+    }
+    if (hasCoreSeeds) {
+      const fgBg = computeContrastRatio(seeds.foreground, seeds.background);
+      if (fgBg !== null && fgBg < 4.5) {
+        errors.push(`${fileName}: WCAG AA contrast failed for foreground/background (${fgBg.toFixed(2)}:1 < 4.5:1)`);
+      }
+      if (isOpaqueHex(seeds.card)) {
+        const fgCard = computeContrastRatio(seeds.foreground, seeds.card);
+        if (fgCard !== null && fgCard < 4.5) {
+          errors.push(`${fileName}: WCAG AA contrast failed for foreground/card (${fgCard.toFixed(2)}:1 < 4.5:1)`);
+        }
+      }
+      if (isOpaqueHex(seeds.primaryForeground)) {
+        const btnRatio = computeContrastRatio(seeds.primaryForeground, seeds.primary);
+        if (btnRatio !== null && btnRatio < 4.5) {
+          errors.push(`${fileName}: WCAG AA contrast failed for primaryForeground/primary (${btnRatio.toFixed(2)}:1 < 4.5:1)`);
+        }
+      }
+      if (isOpaqueHex(doc.syntax?.comment)) {
+        const cmtRatio = computeContrastRatio(doc.syntax.comment, seeds.background);
+        if (cmtRatio !== null && cmtRatio < 3.0) {
+          errors.push(`${fileName}: syntax.comment contrast too low (${cmtRatio.toFixed(2)}:1 < 3.0:1)`);
+        }
       }
     }
 
@@ -1131,6 +1172,11 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
       has_wallpaper: variantHasWP,
       preview,
     });
+  }
+
+  if (!hasLight || !hasDark) {
+    const missing = !hasLight && !hasDark ? 'light and dark' : (!hasLight ? 'light' : 'dark');
+    errors.push(`Theme must provide both light and dark modes (missing ${missing} variant)`);
   }
 
   const hasComposerPet = validateComposerPet(packDir, manifest.composerPet, errors);
@@ -1394,12 +1440,42 @@ async function main() {
   const parsedPacks = [];
   const seenUids = new Map();
   const seenIds = new Map();
+  const failureEntries = [];
   let hasFailure = false;
+
+  const readChangedFiles = () => {
+    if (CHANGED_FILES_FILE && fs.existsSync(CHANGED_FILES_FILE)) {
+      return fs.readFileSync(CHANGED_FILES_FILE, 'utf8').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    }
+    return CHANGED_FILES_ARG
+      ? CHANGED_FILES_ARG.split(/[\n,]/).map((s) => s.trim()).filter(Boolean)
+      : [];
+  };
+  const guardMarkdown =
+    GUARD_REPORT_PATH && fs.existsSync(GUARD_REPORT_PATH)
+      ? fs.readFileSync(GUARD_REPORT_PATH, 'utf8').trim()
+      : '';
+
+  const emitFailureReportAndExit = () => {
+    if (PR_REPORT_PATH) {
+      const md = buildPrPreviewMarkdown([], readChangedFiles(), {
+        headRepo: HEAD_REPO_ARG,
+        headSha: HEAD_SHA_ARG,
+        guardMarkdown,
+        guardFailed: GUARD_FAILED,
+        failureEntries,
+      });
+      writePrReportFile(path.resolve(PR_REPORT_PATH), md);
+      console.log(`Wrote PR failure report to ${PR_REPORT_PATH}.`);
+    }
+    process.exit(1);
+  };
 
   for (const candidate of candidates) {
     const res = parseThemeCandidate(candidate, downloadStats, studioStats);
     if (res.errors.length > 0) {
       hasFailure = true;
+      failureEntries.push({ sourcePath: candidate.sourcePath, errors: res.errors });
       console.error(`✗ ${candidate.sourcePath}:`);
       for (const err of res.errors) console.error(`  - ${err}`);
       continue;
@@ -1407,12 +1483,16 @@ async function main() {
     const { uid, installId } = res.parsed.identity;
     if (seenUids.has(uid)) {
       hasFailure = true;
-      console.error(`✗ ${candidate.sourcePath}: duplicate theme uid "${uid}" (already defined by ${seenUids.get(uid)})`);
+      const msg = `duplicate theme uid "${uid}" (already defined by ${seenUids.get(uid)})`;
+      failureEntries.push({ sourcePath: candidate.sourcePath, errors: [msg] });
+      console.error(`✗ ${candidate.sourcePath}: ${msg}`);
       continue;
     }
     if (seenIds.has(installId)) {
       hasFailure = true;
-      console.error(`✗ ${candidate.sourcePath}: duplicate install id "${installId}" (already defined by ${seenIds.get(installId)})`);
+      const msg = `duplicate install id "${installId}" (already defined by ${seenIds.get(installId)})`;
+      failureEntries.push({ sourcePath: candidate.sourcePath, errors: [msg] });
+      console.error(`✗ ${candidate.sourcePath}: ${msg}`);
       continue;
     }
     seenUids.set(uid, candidate.sourcePath);
@@ -1421,7 +1501,7 @@ async function main() {
   }
 
   if (hasFailure) {
-    process.exit(1);
+    emitFailureReportAndExit();
   }
 
   disambiguateCollidingLabels(parsedPacks);
@@ -1432,6 +1512,7 @@ async function main() {
     const res = finalizeThemePack(parsed);
     if (res.errors.length > 0) {
       hasFailure = true;
+      failureEntries.push({ sourcePath: parsed.candidate.sourcePath, errors: res.errors });
       console.error(`✗ ${parsed.candidate.sourcePath}:`);
       for (const err of res.errors) console.error(`  - ${err}`);
       continue;
@@ -1444,17 +1525,19 @@ async function main() {
   }
 
   if (hasFailure) {
-    process.exit(1);
+    emitFailureReportAndExit();
   }
 
   const availableLocales = buildLocalePatchFiles(finalizedPacks);
   const contributors = buildContributorsLeaderboard(themes);
 
   if (PR_REPORT_PATH) {
-    const changedFiles = CHANGED_FILES_ARG
-      ? CHANGED_FILES_ARG.split(/[\n,]/).map((s) => s.trim()).filter(Boolean)
-      : [];
-    const md = buildPrPreviewMarkdown(finalizedPacks, changedFiles);
+    const md = buildPrPreviewMarkdown(finalizedPacks, readChangedFiles(), {
+      headRepo: HEAD_REPO_ARG,
+      headSha: HEAD_SHA_ARG,
+      guardMarkdown,
+      guardFailed: GUARD_FAILED,
+    });
     writePrReportFile(path.resolve(PR_REPORT_PATH), md);
     console.log(`Wrote PR preview report to ${PR_REPORT_PATH}.`);
   }
@@ -1479,13 +1562,14 @@ async function main() {
     console.log(`\nWrote registry.json (schema v2) with ${themes.length} themes, ${contributors.length} contributors, and ${availableLocales.length} locale pack(s): ${availableLocales.join(', ') || 'none'}.`);
 
     if (!SKIP_README) {
-      const readmeUpdated = updateReadmeSections(README_PATH, {
-        themes,
-        contributors,
-        submitUrl: SUBMIT_URL,
-      });
-      if (readmeUpdated) {
-        console.log('Updated README.md creator wall, hot rankings, and gallery.');
+      const updatedFiles = [];
+      for (const targetPath of [README_PATH, README_EN_PATH]) {
+        if (updateReadmeSections(targetPath, { themes, contributors, submitUrl: SUBMIT_URL })) {
+          updatedFiles.push(path.basename(targetPath));
+        }
+      }
+      if (updatedFiles.length > 0) {
+        console.log(`Updated ${updatedFiles.join(', ')} creator wall, hot rankings, and gallery.`);
       }
     }
   } else {

@@ -117,7 +117,7 @@ function renderCreatorWall(contributors, lang, submitUrl) {
   if (officials.length > 0) {
     if (community.length > 0) {
       lines.push('');
-      lines.push(lang === 'zh' ? '### 维护者' : '#### Maintainers');
+      lines.push(lang === 'zh' ? '### 维护者' : '### Maintainers');
       lines.push('');
     }
     lines.push('<table><tr>');
@@ -236,9 +236,47 @@ export function computeContrastRatio(hexA, hexB) {
 }
 
 /**
- * 生成 PR 自动评审摘要 Markdown（对比度自检、色卡预览、合并后唯一 ID 与积分预览）。
+ * 生成 PR 自动评审摘要 Markdown（权限守卫结果、壁纸并排预览、对比度自检、唯一 ID 与积分预览）。
  */
-export function buildPrPreviewMarkdown(parsedPacks, changedFiles) {
+export function buildPrPreviewMarkdown(parsedPacks, changedFiles, options = {}) {
+  const {
+    headRepo = '',
+    headSha = '',
+    guardMarkdown = '',
+    guardFailed = false,
+    failureEntries = [],
+  } = options;
+
+  const safeHeadRepo = /^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(String(headRepo)) ? headRepo : '';
+  const safeHeadSha = /^[0-9a-f]{40}$/i.test(String(headSha)) ? headSha : '';
+  const rawBase = safeHeadRepo && safeHeadSha
+    ? `https://raw.githubusercontent.com/${safeHeadRepo}/${safeHeadSha}`
+    : '';
+
+  if (failureEntries.length > 0 || guardFailed) {
+    const lines = [
+      '<!-- antigravity-theme-pr-preview -->',
+      '### ❌ Antigravity Theme PR Check Failed',
+      '',
+    ];
+    if (guardMarkdown) {
+      lines.push(guardMarkdown.trim(), '');
+    }
+    if (failureEntries.length > 0) {
+      lines.push('Please fix the theme errors below and push again (run `node scripts/build-registry.mjs --check` locally) / 以下主题校验未通过，请修复后重新推送：', '');
+      for (const item of failureEntries) {
+        lines.push(`#### \`${escapeMd(item.sourcePath)}\``);
+        for (const err of item.errors || []) {
+          lines.push(`- ${escapeMd(err)}`);
+        }
+        lines.push('');
+      }
+    } else {
+      lines.push('Theme validation passed, but the PR failed the ownership or version bump guard above. Please revert out-of-scope edits / 主题格式通过，但存在上述权限或版本号违规，请清理越权改动后重推。');
+    }
+    return lines.join('\n').trim();
+  }
+
   const changedDirs = new Set();
   for (const f of changedFiles) {
     const clean = String(f || '').replace(/\\/g, '/').trim();
@@ -249,48 +287,102 @@ export function buildPrPreviewMarkdown(parsedPacks, changedFiles) {
   }
   const matched = parsedPacks.filter((p) => changedDirs.has(p.candidate.sourcePath));
   if (matched.length === 0) {
-    return [
+    const lines = [
       '<!-- antigravity-theme-pr-preview -->',
       '### ✅ Antigravity Theme Validation Passed',
       '',
-      `全部 ${parsedPacks.length} 套主题包已通过 \`node scripts/build-registry.mjs --check\` 安全与 Schema 校验。`,
-    ].join('\n');
+    ];
+    if (guardMarkdown) {
+      lines.push(guardMarkdown.trim(), '');
+    }
+    lines.push(`All ${parsedPacks.length} theme packs passed \`node scripts/build-registry.mjs --check\` (security, dual-mode & WCAG AA contrast).`);
+    return lines.join('\n');
   }
 
   const lines = [
     '<!-- antigravity-theme-pr-preview -->',
-    '### 🎨 Antigravity Theme PR Preview & Check Report',
-    '',
-    '校验已全部通过！合并后 GitHub Actions 将自动打包 `.agtheme`、更新 `registry.json` 并把创作者头像同步到 `README.md` 贡献墙与 Antigravity Studio 广场。',
+    '### 🎨 Antigravity Theme PR Review Card',
     '',
   ];
+  if (guardMarkdown) {
+    lines.push(guardMarkdown.trim(), '');
+  }
+  lines.push('All automated checks passed (pure theme pack, Light & Dark modes, WCAG AA contrast). Merging will build `.agtheme` and publish to the gallery & Studio. / 自动校验通过，合并后将自动打包上线。', '');
 
   for (const p of matched) {
-    const { entry, variantDocs, authorObj, identity } = p;
+    const { entry, variantDocs, authorObj, identity, manifest } = p;
     const isDual = entry.has_light && entry.has_dark;
     const gainScore = 100 + (isDual ? 25 : 0);
     lines.push(`#### ${escapeMd(entry.display_name_zh ? `${entry.display_name_zh} · ${entry.display_name}` : entry.display_name)} (\`v${escapeMd(entry.version)}\`)`);
     lines.push('');
-    lines.push(`- **唯一标识 (UID)**: \`${entry.uid}\` → 安装 ID \`${identity.installId}\``);
-    lines.push(`- **创作者**: ${authorLabel(authorObj)} · 合并预计新增积分 **+${gainScore}**${isDual ? '（含双模式奖励 +25）' : ''}`);
-    lines.push(`- **归档体积**: ${(entry.size_bytes / 1024).toFixed(1)} KB · **模式**: ${modeText(entry, 'zh')}`);
+    lines.push(`- **UID**: \`${entry.uid}\` → Install ID \`${identity.installId}\``);
+    lines.push(`- **Author**: ${authorLabel(authorObj)} · Score **+${gainScore}**${isDual ? ' (dual-mode +25)' : ''}`);
+    lines.push(`- **Archive**: ${(entry.size_bytes / 1024).toFixed(1)} KB · **Mode**: ${modeText(entry, 'en')}${entry.has_composer_pet ? ' · **Composer Pet**' : ''}`);
     lines.push('');
-    lines.push('| 变体 | 模式 | 主色板预览 | 正文对比度 (fg/bg) | 按钮对比度 (onPrimary/primary) | 壁纸 |');
-    lines.push('| :--- | :---: | :--- | :---: | :---: | :---: |');
+
+    // 直接在 PR 评论内嵌 Light / Dark 主页壁纸预览（维护者无需切到 Files Changed 即可看图审核）
+    if (rawBase) {
+      const lightDoc = variantDocs.find((vd) => vd.mode === 'light' && vd.doc.wallpapers?.home?.src);
+      const darkDoc = variantDocs.find((vd) => vd.mode === 'dark' && vd.doc.wallpapers?.home?.src);
+      const previewItems = [];
+      if (lightDoc) {
+        const rel = `${entry.source_path}/${String(lightDoc.doc.wallpapers.home.src).replace(/^\.?\//, '')}`;
+        previewItems.push({ label: 'Light Home Wallpaper', url: `${rawBase}/${rel}` });
+      }
+      if (darkDoc) {
+        const rel = `${entry.source_path}/${String(darkDoc.doc.wallpapers.home.src).replace(/^\.?\//, '')}`;
+        previewItems.push({ label: 'Dark Home Wallpaper', url: `${rawBase}/${rel}` });
+      }
+      if (previewItems.length > 0) {
+        lines.push('<table><tr>');
+        for (const item of previewItems) {
+          const safeUrl = escapeHtmlAttr(item.url);
+          lines.push(
+            `  <td align="center" width="50%"><a href="${safeUrl}"><img src="${safeUrl}" width="380" alt="${escapeHtmlAttr(item.label)}"/></a><br/><sub>${escapeMd(item.label)}</sub></td>`,
+          );
+        }
+        lines.push('</tr></table>');
+        lines.push('');
+      }
+      const pet = manifest?.composerPet;
+      if (pet && typeof pet === 'object') {
+        const sprites = [
+          pet.sprite ? { label: 'Pet Sprite', src: pet.sprite } : null,
+          pet.spriteLight ? { label: 'Pet Sprite (Light)', src: pet.spriteLight } : null,
+          pet.spriteDark ? { label: 'Pet Sprite (Dark)', src: pet.spriteDark } : null,
+        ].filter(Boolean);
+        if (sprites.length > 0) {
+          lines.push('<details><summary>Composer Pet Sprite Preview</summary><br/>');
+          for (const sp of sprites) {
+            const spUrl = escapeHtmlAttr(`${rawBase}/${entry.source_path}/${String(sp.src).replace(/^\.?\//, '')}`);
+            lines.push(`<p><strong>${escapeMd(sp.label)}</strong><br/><img src="${spUrl}" width="320" alt="${escapeHtmlAttr(sp.label)}"/></p>`);
+          }
+          lines.push('</details>', '');
+        }
+      }
+    }
+
+    lines.push('| Variant | Mode | Palette | Text (fg/bg) | Button (onPrimary/primary) | Comment (comment/bg) | Wallpapers |');
+    lines.push('| :--- | :---: | :--- | :---: | :---: | :---: | :---: |');
     for (const vd of variantDocs) {
       const s = vd.doc.seeds || {};
+      const syn = vd.doc.syntax || {};
       const fgBg = computeContrastRatio(s.foreground, s.background);
       const btn = computeContrastRatio(s.primaryForeground, s.primary);
-      const fgText = fgBg ? `${fgBg >= 4.5 ? '✅' : '⚠️'} ${fgBg.toFixed(2)}:1` : '—';
-      const btnText = btn ? `${btn >= 4.5 ? '✅' : '⚠️'} ${btn.toFixed(2)}:1` : '—';
+      const cmt = computeContrastRatio(syn.comment, s.background);
+      const fgText = fgBg ? `${fgBg >= 4.5 ? '✅' : '❌'} ${fgBg.toFixed(2)}:1` : '—';
+      const btnText = btn ? `${btn >= 4.5 ? '✅' : '❌'} ${btn.toFixed(2)}:1` : '—';
+      const cmtText = cmt ? `${cmt >= 3.0 ? '✅' : '❌'} ${cmt.toFixed(2)}:1` : '—';
       const sw = [s.background, s.card, s.primary, s.foreground].filter(Boolean).map(swatchImg).join(' ');
       const wpSlots = Object.keys(vd.doc.wallpapers || {}).filter((k) => vd.doc.wallpapers?.[k]?.src);
       lines.push(
-        `| \`${escapeMd(vd.rawVariantId)}\` | ${vd.mode} | ${sw} | ${fgText} | ${btnText} | ${wpSlots.length > 0 ? wpSlots.join(', ') : 'none'} |`,
+        `| \`${escapeMd(vd.rawVariantId)}\` | ${vd.mode} | ${sw} | ${fgText} | ${btnText} | ${cmtText} | ${wpSlots.length > 0 ? wpSlots.join(', ') : 'none'} |`,
       );
     }
     lines.push('');
   }
+
+  lines.push('---', '**Maintainer quick check / 维护者速审**: Visual quality & copyright look good → Approve & Merge.');
   return lines.join('\n');
 }
 
