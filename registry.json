@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T06:03:24.552Z",
+  "generated_at": "2026-12-21T08:49:47.894Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,8 +16,8 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 11,
-      "downloads": 29,
-      "score": 1404,
+      "downloads": 33,
+      "score": 1408,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -64,7 +64,7 @@
           }
         }
       },
-      "version": "1.2.5",
+      "version": "1.2.6",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -89,7 +89,7 @@
       "cover_rendering": "pixelated",
       "cover_background": "#f4faff",
       "archive_path": "dist/antigravity-studio-4a215d63.agtheme",
-      "sha256": "de218f109a9cd086403565471d2a7ef8ddeff2f4a2e99d9ca551920e20a3fe42",
+      "sha256": "ba387933f544d06c09e62460c7f83d54c6863b191f014f2393cc3a303811560a",
       "size_bytes": 127757,
       "downloads": 12,
       "variants": [
@@ -115,7 +115,7 @@
           "has_wallpaper": true,
           "preview": {
             "background": "#f4faff",
-            "surface": "#edf7ffee",
+            "surface": "#f2f9ffee",
             "sidebar": "#e7f3fdf5",
             "primary": "#115adc",
             "foreground": "#0f2342"
@@ -179,7 +179,7 @@
       "archive_path": "dist/sakura-washi-ca7795f4.agtheme",
       "sha256": "3233439de5e8c064ba002e6fc86617ee319b517a58944478e3a1e43b28fe05ed",
       "size_bytes": 58434,
-      "downloads": 2,
+      "downloads": 4,
       "variants": [
         {
           "id": "sakura-washi-dark-ca7795f4",
@@ -355,7 +355,7 @@
       "archive_path": "dist/matcha-mist-0c0fa1f6.agtheme",
       "sha256": "0dd4cc7d2b3be88db9683bd29ac2ba83fd3bc8ebd2fe678df4d6335e20b8f5d5",
       "size_bytes": 64415,
-      "downloads": 2,
+      "downloads": 3,
       "variants": [
         {
           "id": "matcha-mist-dark-0c0fa1f6",
@@ -442,7 +442,7 @@
       "archive_path": "dist/nordic-snow-1ad724f4.agtheme",
       "sha256": "80efe79d47d2620075116d7286053b298c90021bcaa63dfa2835e71ce3cca4c0",
       "size_bytes": 25200,
-      "downloads": 2,
+      "downloads": 3,
       "variants": [
         {
           "id": "nordic-snow-dark-1ad724f4",

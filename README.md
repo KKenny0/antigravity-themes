@@ -24,7 +24,7 @@ Community themes for Antigravity App. Pure theme packs—install directly via an
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Octo’s on Break"/></a><br/><strong><a href="themes/antigravity-studio">Octo’s on Break</a></strong> · Light & Dark<br/>I went to check on the build and ended up watching Octo swim three laps.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.5</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="themes/antigravity-studio/assets/home-light.svg"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="Octo’s on Break"/></a><br/><strong><a href="themes/antigravity-studio">Octo’s on Break</a></strong> · Light & Dark<br/>I went to check on the build and ended up watching Octo swim three laps.<br/><a href="dist/antigravity-studio-4a215d63.agtheme">Download v1.2.6</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="themes/sakura-washi/assets/home.webp"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light & Dark<br/>Rosé Pine inspired Light &amp; Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.<br/><a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
@@ -97,9 +97,9 @@ If you use [Antigravity Studio](https://github.com/yuzhiqiang1993/antigravity-st
 | :---: | :--- | ---: |
 | 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 12 |
 | 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
-| 3 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 2 |
-| 4 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 2 |
-| 5 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 2 |
+| 3 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 4 |
+| 4 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 3 |
+| 5 | [Nordic Snow](dist/nordic-snow-1ad724f4.agtheme) | 3 |
 <!-- AUTO:HOT_EN:END -->
 
 ## Creators
