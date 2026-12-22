@@ -109,6 +109,7 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 | `effects.bubbles` | `boolean` | No | `true` | Trailing bubbles while moving (set `false` for land pets) |
 | `effects.subagentSquad` | `boolean` | No | `true` | Spawn 1:1 mini-clones behind the pet when subagents run |
 | `captions` | `object` | No | Studio defaults | Keys restricted to `"en"` and `"zh-CN"`; plain text, `<= 28` chars each |
+| `stages` | `array` | No | `[]` | Optional evolution stages (up to 4): auto-switch sprite & captions by conversation turns (`minTurns`) or context usage (`minContextPct`), plus optional `stageUp` toast; resets on new chat |
 
 ---
 
@@ -118,7 +119,7 @@ Set `sleep` to show a caption while the pet rests. Omit it to keep the bubble hi
 
 All keys under `captions.en` and `captions["zh-CN"]` are optional. Braces mark placeholders.
 
-- **Rest, input and execution** · `sleep`, `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `working`, `toolFallback`, `compacting`
+- **Rest, input and execution** · `sleep`, `typing`, `thinking`, `deepThinking` (`{sec}`), `idea`, `stageUp`, `working`, `toolFallback`, `compacting`
 - Streaming & retries: `replying`, `replySpeed` (`{tps}`), `replyTurbo` (`{tps}`), `waitConfirm`, `switching`, `switched`, `retrying`
 - Errors: `errQuota`, `errRate`, `errCtx`, `errAuth`, `errBusy`, `errNet`, `errGeneric`
 

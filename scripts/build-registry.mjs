@@ -61,6 +61,9 @@ const PET_SPRITE_COLS = 8;
 const PET_MIN_FRAME_SIZE = 16;
 const MAX_PET_NAME_CHARS = 48;
 const MAX_PET_CAPTION_CHARS = 28;
+const MAX_PET_STAGES = 4;
+const MAX_PET_STAGE_ID_CHARS = 24;
+const MAX_PET_STAGE_TURNS = 999;
 const MAX_ARCHIVE_BYTES = 20 * 1024 * 1024;
 const MAX_THEMES_PER_PACK = 32;
 
@@ -70,6 +73,7 @@ const ALLOWED_PET_CAPTION_KEYS = new Set([
   'thinking',
   'deepThinking',
   'idea',
+  'stageUp',
   'replying',
   'replySpeed',
   'replyTurbo',
@@ -510,6 +514,38 @@ function validatePetSpriteFile(packDir, relSrc, expectedLayout, fieldLabel, erro
   return true;
 }
 
+function validatePetCaptionsObject(rawCaptions, fieldLabel, errors) {
+  if (rawCaptions === undefined) return;
+  if (!rawCaptions || typeof rawCaptions !== 'object' || Array.isArray(rawCaptions)) {
+    errors.push(`${fieldLabel} must be an object keyed by "zh-CN" and/or "en"`);
+    return;
+  }
+  for (const [loc, dict] of Object.entries(rawCaptions)) {
+    const norm = normalizeLocaleTag(loc);
+    if (!norm || !ALLOWED_LOCALES.has(norm)) {
+      errors.push(`${fieldLabel}: unsupported locale "${loc}" (only "zh-CN" and "en" are allowed)`);
+      continue;
+    }
+    if (!dict || typeof dict !== 'object' || Array.isArray(dict)) {
+      errors.push(`${fieldLabel}.${loc} must be an object`);
+      continue;
+    }
+    for (const [k, v] of Object.entries(dict)) {
+      if (!ALLOWED_PET_CAPTION_KEYS.has(k)) {
+        errors.push(`${fieldLabel}.${loc}.${k} is not a recognized caption key`);
+        continue;
+      }
+      if (typeof v !== 'string' || hasControlChars(v)) {
+        errors.push(`${fieldLabel}.${loc}.${k} must be a plain string without control characters`);
+        continue;
+      }
+      if (Array.from(v.trim()).length > MAX_PET_CAPTION_CHARS) {
+        errors.push(`${fieldLabel}.${loc}.${k} exceeds ${MAX_PET_CAPTION_CHARS} characters`);
+      }
+    }
+  }
+}
+
 function validateComposerPet(packDir, rawPet, errors) {
   if (rawPet === undefined || rawPet === null) return false;
   if (typeof rawPet !== 'object' || Array.isArray(rawPet)) {
@@ -593,34 +629,67 @@ function validateComposerPet(packDir, rawPet, errors) {
     }
   }
 
-  if (rawPet.captions !== undefined) {
-    if (!rawPet.captions || typeof rawPet.captions !== 'object' || Array.isArray(rawPet.captions)) {
-      errors.push('composerPet.captions must be an object keyed by "zh-CN" and/or "en"');
+  validatePetCaptionsObject(rawPet.captions, 'composerPet.captions', errors);
+
+  if (rawPet.stages !== undefined) {
+    if (!Array.isArray(rawPet.stages)) {
+      errors.push('composerPet.stages must be an array');
+    } else if (rawPet.stages.length > MAX_PET_STAGES) {
+      errors.push(`composerPet.stages supports at most ${MAX_PET_STAGES} stages (got ${rawPet.stages.length})`);
     } else {
-      for (const [loc, dict] of Object.entries(rawPet.captions)) {
-        const norm = normalizeLocaleTag(loc);
-        if (!norm || !ALLOWED_LOCALES.has(norm)) {
-          errors.push(`composerPet.captions: unsupported locale "${loc}" (only "zh-CN" and "en" are allowed)`);
-          continue;
+      const seenStageIds = new Set();
+      rawPet.stages.forEach((st, idx) => {
+        const prefix = `composerPet.stages[${idx}]`;
+        if (!st || typeof st !== 'object' || Array.isArray(st)) {
+          errors.push(`${prefix} must be an object`);
+          return;
         }
-        if (!dict || typeof dict !== 'object' || Array.isArray(dict)) {
-          errors.push(`composerPet.captions.${loc} must be an object`);
-          continue;
+        const id = typeof st.id === 'string' ? st.id.trim() : '';
+        if (!/^[a-z0-9_-]{1,24}$/.test(id) || id.length > MAX_PET_STAGE_ID_CHARS) {
+          errors.push(`${prefix}.id must match /^[a-z0-9_-]{1,24}$/ (got ${JSON.stringify(st.id)})`);
+        } else if (seenStageIds.has(id)) {
+          errors.push(`${prefix}.id "${id}" is duplicated`);
+        } else {
+          seenStageIds.add(id);
         }
-        for (const [k, v] of Object.entries(dict)) {
-          if (!ALLOWED_PET_CAPTION_KEYS.has(k)) {
-            errors.push(`composerPet.captions.${loc}.${k} is not a recognized caption key`);
-            continue;
-          }
-          if (typeof v !== 'string' || hasControlChars(v)) {
-            errors.push(`composerPet.captions.${loc}.${k} must be a plain string without control characters`);
-            continue;
-          }
-          if (Array.from(v.trim()).length > MAX_PET_CAPTION_CHARS) {
-            errors.push(`composerPet.captions.${loc}.${k} exceeds ${MAX_PET_CAPTION_CHARS} characters`);
+        const minTurns = st.minTurns === undefined ? 0 : st.minTurns;
+        const minContextPct = st.minContextPct === undefined ? 0 : st.minContextPct;
+        if (!Number.isInteger(minTurns) || minTurns < 0 || minTurns > MAX_PET_STAGE_TURNS) {
+          errors.push(`${prefix}.minTurns must be an integer in 0..${MAX_PET_STAGE_TURNS} (got ${JSON.stringify(st.minTurns)})`);
+        }
+        if (!Number.isInteger(minContextPct) || minContextPct < 0 || minContextPct > 100) {
+          errors.push(`${prefix}.minContextPct must be an integer in 0..100 (got ${JSON.stringify(st.minContextPct)})`);
+        }
+        if (minTurns <= 0 && minContextPct <= 0) {
+          errors.push(`${prefix} must set a positive minTurns or minContextPct`);
+        }
+        const stLayout = st.sheetLayout === undefined ? '' : String(st.sheetLayout).trim().toLowerCase();
+        if (stLayout && !['single-4x8', 'single-5x8', 'dual-8x8', 'dual-10x8'].includes(stLayout)) {
+          errors.push(`${prefix}.sheetLayout must be "single-4x8", "single-5x8", "dual-8x8", or "dual-10x8" (got "${st.sheetLayout}")`);
+        }
+        const stHasSprite = typeof st.sprite === 'string' && st.sprite.trim() !== '';
+        const stHasLight = typeof st.spriteLight === 'string' && st.spriteLight.trim() !== '';
+        const stHasDark = typeof st.spriteDark === 'string' && st.spriteDark.trim() !== '';
+        if (!stHasSprite && !stHasLight && !stHasDark) {
+          errors.push(`${prefix} must specify at least one of sprite, spriteLight, or spriteDark`);
+        }
+        const stSingleExpect = stLayout === 'single-4x8' || stLayout === 'single-5x8' ? stLayout : 'single';
+        if (stHasSprite) validatePetSpriteFile(packDir, st.sprite, stLayout, `${prefix}.sprite`, errors);
+        if (stHasLight) validatePetSpriteFile(packDir, st.spriteLight, stSingleExpect, `${prefix}.spriteLight`, errors);
+        if (stHasDark) validatePetSpriteFile(packDir, st.spriteDark, stSingleExpect, `${prefix}.spriteDark`, errors);
+        if (st.rendering !== undefined && !['pixelated', 'auto'].includes(String(st.rendering).toLowerCase())) {
+          errors.push(`${prefix}.rendering must be "pixelated" or "auto" (got "${st.rendering}")`);
+        }
+        if (st.facing !== undefined && !['left', 'right'].includes(String(st.facing).toLowerCase())) {
+          errors.push(`${prefix}.facing must be "left" or "right" (got "${st.facing}")`);
+        }
+        for (const [f, lo, hi] of [['displaySize', 28, 64], ['narrowSize', 24, 52], ['groundOffsetY', -10, 20]]) {
+          if (st[f] !== undefined && (!Number.isInteger(st[f]) || st[f] < lo || st[f] > hi)) {
+            errors.push(`${prefix}.${f} must be an integer in ${lo}..${hi} (got ${JSON.stringify(st[f])})`);
           }
         }
-      }
+        validatePetCaptionsObject(st.captions, `${prefix}.captions`, errors);
+      });
     }
   }
   return true;

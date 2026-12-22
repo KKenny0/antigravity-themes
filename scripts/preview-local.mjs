@@ -141,16 +141,26 @@ function loadThemeBundle(relPath) {
     }
   }
 
-  // Inspect sprite file sizes for quick budget visibility
+  // Inspect sprite file sizes for quick budget visibility (including optional growth stages)
   const spriteMeta = {};
   const pet = manifest.composerPet;
+  const collectSpriteSize = (metaKey, rel) => {
+    if (typeof rel !== 'string' || !rel.trim()) return;
+    const sp = path.resolve(absDir, rel.trim());
+    if (sp.startsWith(absDir + path.sep) && fs.existsSync(sp)) {
+      const st = fs.statSync(sp);
+      spriteMeta[metaKey] = { path: rel.trim(), bytes: st.size };
+    }
+  };
   if (pet && typeof pet === 'object') {
     for (const key of ['sprite', 'spriteLight', 'spriteDark']) {
-      if (typeof pet[key] === 'string' && pet[key].trim()) {
-        const sp = path.resolve(absDir, pet[key].trim());
-        if (sp.startsWith(absDir + path.sep) && fs.existsSync(sp)) {
-          const st = fs.statSync(sp);
-          spriteMeta[key] = { path: pet[key].trim(), bytes: st.size };
+      collectSpriteSize(key, pet[key]);
+    }
+    if (Array.isArray(pet.stages)) {
+      for (const st of pet.stages) {
+        if (!st || typeof st !== 'object' || !st.id) continue;
+        for (const key of ['sprite', 'spriteLight', 'spriteDark']) {
+          collectSpriteSize(`stage:${st.id}:${key}`, st[key]);
         }
       }
     }
@@ -932,6 +942,12 @@ function renderHtml(initialPack) {
           <h3 class="card-title">宠物状态机模拟</h3>
           <span class="badge" id="petStatusBadge">无宠物配置</span>
         </div>
+        <div id="stageSwitchWrap" hidden style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border)">
+          <div class="ctrl-label" style="margin-bottom:6px"><span>成长阶段演进（stages）</span><strong id="stageRuleTag">基础形态</strong></div>
+          <div class="seg" id="stageSeg" style="width:100%;display:flex;margin-bottom:8px"></div>
+          <div class="ctrl-label"><span>模拟上下文占用（拖低测试压缩回春）</span><strong id="valSimCtx">0 %</strong></div>
+          <input type="range" id="rngSimCtx" min="0" max="100" step="1" value="0"/>
+        </div>
         <div class="state-grid" id="stateGrid"></div>
       </div>
 
@@ -1028,6 +1044,9 @@ function renderHtml(initialPack) {
       scene: 'home',
       lang: 'zh-CN',
       stateId: 'replying',
+      stageIdx: 0,
+      stageUpText: '',
+      stageUpTimer: null,
       lockedCell: null,
       paused: false,
       sheetLightBg: true,
@@ -1095,6 +1114,10 @@ function renderHtml(initialPack) {
       app.bundle = await res.json();
       const pet = app.bundle.manifest?.composerPet;
       if (resetTune) {
+        app.stageIdx = 0;
+        app.stageUpText = '';
+        clearTimeout(app.stageUpTimer);
+        if ($('rngSimCtx')) { $('rngSimCtx').value = 0; $('valSimCtx').textContent = '0 %'; }
         app.tune.displaySize = Number(pet?.displaySize) || 44;
         app.tune.narrowSize = Number(pet?.narrowSize) || 36;
         app.tune.groundOffsetY = Number.isFinite(pet?.groundOffsetY) ? pet.groundOffsetY : 9;
@@ -1135,22 +1158,126 @@ function renderHtml(initialPack) {
       ].join('\\n');
     }
 
-    function resolveSpriteUrl() {
+    function getActiveStageObj() {
+      const stages = Array.isArray(app.bundle?.manifest?.composerPet?.stages) ? app.bundle.manifest.composerPet.stages : [];
+      if (app.stageIdx > 0 && app.stageIdx <= stages.length) return stages[app.stageIdx - 1];
+      return null;
+    }
+
+    function resolveSpriteUrlFor(srcObj) {
       const pet = app.bundle?.manifest?.composerPet;
       if (!pet) return '';
+      const target = srcObj || pet;
       const rel = app.mode === 'light'
-        ? (pet.spriteLight || pet.sprite || '')
-        : (pet.spriteDark || pet.sprite || '');
+        ? (target.spriteLight || target.sprite || pet.spriteLight || pet.sprite || '')
+        : (target.spriteDark || target.sprite || pet.spriteDark || pet.sprite || '');
       if (!rel) return '';
       return '/pack/' + app.bundle.relPath + '/' + rel.replace(/^[.]\\//, '') + '?v=' + app.bundle.mtime;
     }
 
-    function getCaption(stateObj) {
+    function resolveSpriteUrl() {
+      return resolveSpriteUrlFor(getActiveStageObj());
+    }
+
+    function resolveSubagentSpriteUrls() {
       const pet = app.bundle?.manifest?.composerPet;
-      const dict = pet?.captions?.[app.lang] || {};
-      let raw = dict[stateObj.captionKey];
+      if (!pet) return [];
+      const stages = Array.isArray(pet.stages) ? pet.stages : [];
+      if (app.stageIdx <= 0 || !stages.length) return [];
+      const urls = [];
+      for (let i = Math.min(app.stageIdx - 1, stages.length) - 1; i >= 0; i--) {
+        const u = resolveSpriteUrlFor(stages[i]);
+        if (u) urls.push(u);
+      }
+      const baseU = resolveSpriteUrlFor(pet);
+      if (baseU) urls.push(baseU);
+      return urls;
+    }
+
+    function getCaption(stateObj) {
+      if (app.stageUpText && stateObj.id !== 'error' && stateObj.id !== 'waitConfirm') {
+        return app.stageUpText;
+      }
+      const pet = app.bundle?.manifest?.composerPet;
+      const st = getActiveStageObj();
+      const stageDict = st?.captions?.[app.lang] || st?.captions?.en || {};
+      const baseDict = pet?.captions?.[app.lang] || pet?.captions?.en || {};
+      let raw = stageDict[stateObj.captionKey];
+      if (raw === undefined) raw = baseDict[stateObj.captionKey];
       if (raw === undefined) raw = DEFAULT_CAPS[app.lang]?.[stateObj.captionKey] || '';
       return String(raw).replace('{tps}', stateObj.id === 'turbo' ? '142 t/s' : '68 t/s').replace('{sec}', '18');
+    }
+
+    function renderStageSwitcher() {
+      const wrap = $('stageSwitchWrap');
+      const seg = $('stageSeg');
+      const tag = $('stageRuleTag');
+      const pet = app.bundle?.manifest?.composerPet;
+      const stages = Array.isArray(pet?.stages) ? pet.stages : [];
+      if (!stages.length) {
+        wrap.hidden = true;
+        app.stageIdx = 0;
+        return;
+      }
+      if (app.stageIdx > stages.length) app.stageIdx = 0;
+      wrap.hidden = false;
+      const items = [{ idx: 0, label: 'Stage 1 · 初始', rule: '新会话默认' }].concat(
+        stages.map((st, i) => {
+          const rules = [];
+          if (st.minTurns > 0) rules.push('≥' + st.minTurns + '轮');
+          if (st.minContextPct > 0) rules.push('≥' + st.minContextPct + '%上下文');
+          return { idx: i + 1, label: 'Stage ' + (i + 2) + ' · ' + st.id, rule: rules.join(' 或 ') || st.id };
+        }),
+      );
+      tag.textContent = items[app.stageIdx]?.rule || '基础形态';
+      seg.innerHTML = items.map((it) =>
+        '<button style="flex:1" class="' + (it.idx === app.stageIdx ? 'active' : '') + '" data-stage-idx="' + it.idx + '">' + escapeHtml(it.label) + '</button>'
+      ).join('');
+      function applyStageSelection(nextIdx) {
+        if (nextIdx === app.stageIdx) return;
+        const promoted = nextIdx > app.stageIdx;
+        app.stageIdx = nextIdx;
+        app.lockedCell = null;
+        $('btnResumeState').hidden = true;
+        clearTimeout(app.stageUpTimer);
+        app.stageUpText = '';
+        const nextSt = getActiveStageObj();
+        if (promoted && nextSt) {
+          const up = nextSt.captions?.[app.lang]?.stageUp || nextSt.captions?.en?.stageUp || '';
+          if (up) {
+            app.stageUpText = up;
+            app.stageUpTimer = setTimeout(() => { app.stageUpText = ''; applyPetFrameVisuals(); }, 2800);
+          }
+        }
+        renderPetSetup();
+        triggerTransition(promoted ? 'wake' : 'shift');
+      }
+      seg.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextIdx = Number(btn.dataset.stageIdx);
+          const targetSt = nextIdx > 0 ? stages[nextIdx - 1] : null;
+          const pct = targetSt?.minContextPct ? targetSt.minContextPct : 0;
+          if ($('rngSimCtx')) { $('rngSimCtx').value = pct; $('valSimCtx').textContent = pct + ' %'; }
+          applyStageSelection(nextIdx);
+        });
+      });
+      const rngCtx = $('rngSimCtx');
+      if (rngCtx && !rngCtx.__bound) {
+        rngCtx.__bound = true;
+        rngCtx.addEventListener('input', (e) => {
+          const pct = Number(e.target.value) || 0;
+          $('valSimCtx').textContent = pct + ' %';
+          const curStages = Array.isArray(app.bundle?.manifest?.composerPet?.stages) ? app.bundle.manifest.composerPet.stages : [];
+          let targetIdx = 0;
+          for (let i = curStages.length - 1; i >= 0; i--) {
+            if (curStages[i]?.minContextPct > 0 && pct >= curStages[i].minContextPct) {
+              targetIdx = i + 1;
+              break;
+            }
+          }
+          applyStageSelection(targetIdx);
+        });
+      }
     }
 
     function renderAll() {
@@ -1205,7 +1332,7 @@ function renderHtml(initialPack) {
         wpEl.innerHTML = html;
         $('sceneContent').innerHTML =
           '<div class="chat-sample">' +
-          '<div class="chat-user">帮我检查一下小狗跑步、挠痒痒和睡觉动作是不是够丝滑？</div>' +
+          '<div class="chat-user">帮我检查一下当前主题的配色对比度与输入框伙伴的动作是不是够丝滑？</div>' +
           '<div>已切换到当前主题的真实对话底色与语法高亮预览：</div>' +
           '<div class="chat-code">' + renderSyntaxSample(doc.syntax, seeds.foreground) + '</div>' +
           '</div>';
@@ -1231,9 +1358,12 @@ function renderHtml(initialPack) {
       }
 
       sheetCard.hidden = false;
+      renderStageSwitcher();
+      const activeStage = getActiveStageObj();
       const spriteUrl = resolveSpriteUrl();
-      const layout = String(pet.sheetLayout || '').toLowerCase();
-      const isDualExplicit = !pet.spriteLight && !pet.spriteDark && (layout === 'dual-8x8' || layout === 'dual-10x8');
+      const layout = String(activeStage?.sheetLayout || pet.sheetLayout || '').toLowerCase();
+      const hasSplit = Boolean((activeStage?.spriteLight || activeStage?.spriteDark) || (!activeStage && (pet.spriteLight || pet.spriteDark)));
+      const isDualExplicit = !hasSplit && (layout === 'dual-8x8' || layout === 'dual-10x8');
       const rpmExplicit = (layout === 'single-5x8' || layout === 'dual-10x8') ? 5 : 4;
       app.spriteInfo.url = spriteUrl;
       app.spriteInfo.isDual = isDualExplicit;
@@ -1260,17 +1390,19 @@ function renderHtml(initialPack) {
           '</div>' +
         '</div>';
 
-      // Build clones if squad enabled
+      // Build clones if squad enabled (higher stages automatically lead lower-stage subagents!)
       const clonesEl = $('petClones');
       if (app.tune.squad) {
-        clonesEl.innerHTML = [0, 1].map((idx) =>
-          '<div class="pet-clone" id="petClone' + idx + '">' +
+        const subUrls = resolveSubagentSpriteUrls();
+        clonesEl.innerHTML = [0, 1].map((idx) => {
+          const cloneUrl = subUrls.length ? subUrls[idx % subUrls.length] : spriteUrl;
+          return '<div class="pet-clone" id="petClone' + idx + '">' +
             '<div class="pet-sprite-wrap" id="petCloneWrap' + idx + '">' +
-              '<img id="petCloneImg' + idx + '" src="' + escapeHtml(spriteUrl) + '" alt="subagent"/>' +
+              '<img id="petCloneImg' + idx + '" src="' + escapeHtml(cloneUrl) + '" alt="subagent"/>' +
             '</div>' +
             '<span class="pet-clone-dot"></span>' +
-          '</div>'
-        ).join('');
+          '</div>';
+        }).join('');
       }
 
       const mainImg = $('petSpriteImg');
@@ -1280,7 +1412,7 @@ function renderHtml(initialPack) {
         const fw = Math.round(mainImg.naturalWidth / 8);
         const totalRows = fw > 0 ? Math.round(mainImg.naturalHeight / fw) : 4;
         if ([4, 5, 8, 10].includes(totalRows)) {
-          const detectedDual = !pet.spriteLight && !pet.spriteDark && totalRows >= 8;
+          const detectedDual = !hasSplit && totalRows >= 8;
           app.spriteInfo.isDual = detectedDual;
           app.spriteInfo.rows = totalRows;
           app.spriteInfo.rowsPerMode = detectedDual ? totalRows / 2 : totalRows;
@@ -1360,7 +1492,11 @@ function renderHtml(initialPack) {
       const b = app.bundle;
       if (!b) return;
       const pet = b.manifest?.composerPet;
-      const spKey = app.mode === 'light' ? (pet?.spriteLight ? 'spriteLight' : 'sprite') : (pet?.spriteDark ? 'spriteDark' : 'sprite');
+      const st = getActiveStageObj();
+      const baseKey = app.mode === 'light'
+        ? ((st?.spriteLight || (!st && pet?.spriteLight)) ? 'spriteLight' : 'sprite')
+        : ((st?.spriteDark || (!st && pet?.spriteDark)) ? 'spriteDark' : 'sprite');
+      const spKey = st ? ('stage:' + st.id + ':' + baseKey) : baseKey;
       const bytes = b.spriteMeta?.[spKey]?.bytes || 0;
       const kib = bytes ? (bytes / 1024).toFixed(1) + ' KiB / 160 KiB' : '—';
       const fw = app.spriteInfo.natW ? (app.spriteInfo.natW / 8) + '×' + (app.spriteInfo.natW / 8) + ' px' : '—';
@@ -1732,6 +1868,15 @@ function startServer() {
 
     res.writeHead(404);
     res.end('Not found');
+  });
+
+  server.on('error', (err) => {
+    if (err && err.code === 'EADDRINUSE') {
+      console.error(`\n  ✖ 端口 ${port} 已被占用（通常是之前启动的旧预览进程尚未关闭）。`);
+      console.error(`  ➜ 请先在旧终端按 Ctrl+C 停止旧进程，或指定新端口：node scripts/preview-local.mjs ${target || ''} --port ${port + 1}\n`);
+      process.exit(1);
+    }
+    throw err;
   });
 
   server.listen(port, '127.0.0.1', () => {

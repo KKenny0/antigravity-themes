@@ -142,6 +142,9 @@ Row 4 确认* │  f0   │  f1   │  f2   │  f3   │  f4   │  f5   │  f
 | `effects.bubbles` | `boolean` | 否 | `true` | 巡游/输出时身后是否冒小气泡（非水生角色建议设为 `false`） |
 | `effects.subagentSquad` | `boolean` | 否 | `true` | 后台有活跃子代理时是否在身后 1:1 排开迷你分身小队 |
 | `captions` | `object` | 否 | Studio 默认词典 | 仅允许 `"zh-CN"` 与 `"en"` 两个语言键；内部各文案键均为可选纯文本（单条 ≤ 28 字符） |
+| `stages` | `array` | 否 | `[]` | 可选成长/演进阶段（最多 4 阶）：随会话轮次（`minTurns`）或上下文占比（`minContextPct`）自动切换精灵图、独立 `captions` 与晋级提示 `stageUp`，切回新会话自动复位 |
+
+> **成长阶段协议（`stages`）说明**：每个阶段对象包含 `id`（1..24 位小写字母/数字/`-`/`_`）、触发阈值 `minTurns`（`1..999`）和/或 `minContextPct`（`1..100`，满足其一即晋级，高阶优先）、阶段精灵图（`sprite` / `spriteLight` / `spriteDark`）及可选的 `sheetLayout`、`rendering`、`displaySize`、`narrowSize`、`facing`、`groundOffsetY` 和 `captions`（含专属晋级气泡 `stageUp`；未覆写的文案自动继承基础 `captions`）。旧版 Studio 会自动忽略 `stages` 并平滑降级显示基础形态。
 
 ---
 
