@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T04:48:13.697Z",
+  "generated_at": "2026-12-22T04:53:14.647Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -47,6 +47,22 @@
       "score": 131,
       "themes": [
         "forest-calico-c9be0801"
+      ]
+    },
+    {
+      "rank": 3,
+      "community_rank": 2,
+      "is_official": false,
+      "id": "dellanio",
+      "name": "Dellanio",
+      "github": "dellanio",
+      "url": "https://github.com/dellanio",
+      "avatar_url": "https://avatars.githubusercontent.com/dellanio?s=64",
+      "theme_count": 1,
+      "downloads": 0,
+      "score": 125,
+      "themes": [
+        "spacetime-d98e96ec"
       ]
     }
   ],
@@ -1055,6 +1071,97 @@
             "sidebar": "#f0eae0eb",
             "primary": "#c2410c",
             "foreground": "#2c2328"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spacetime-d98e96ec",
+      "uid": "dellanio/spacetime",
+      "slug": "spacetime",
+      "author_key": "dellanio",
+      "source_path": "themes/dellanio/spacetime",
+      "name": "spacetime-d98e96ec",
+      "display_name": "Spacetime",
+      "display_name_zh": "时空 Spacetime",
+      "description": "Dark animated cosmic theme: curved cyan-to-violet spacetime funnel, vortices, glowing particles and drifting asteroids as animated SVG wallpapers, with reduced-motion support.",
+      "description_zh": "深色动态宇宙主题：青色到紫色的时空漏斗、引力漩涡、发光粒子与漂移的小行星，动画 SVG 壁纸，支持减少动态效果。",
+      "i18n": {
+        "en": {
+          "displayName": "Spacetime",
+          "description": "Dark animated cosmic theme: curved cyan-to-violet spacetime funnel, vortices, glowing particles and drifting asteroids as animated SVG wallpapers, with reduced-motion support.",
+          "labels": {
+            "dark": "Spacetime",
+            "light": "Spacetime"
+          }
+        },
+        "zh-CN": {
+          "displayName": "时空 Spacetime",
+          "description": "深色动态宇宙主题：青色到紫色的时空漏斗、引力漩涡、发光粒子与漂移的小行星，动画 SVG 壁纸，支持减少动态效果。",
+          "labels": {
+            "dark": "时空 Spacetime",
+            "light": "时空 Spacetime"
+          }
+        }
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "Dellanio",
+        "url": "https://github.com/dellanio",
+        "github": "dellanio",
+        "avatar": "https://avatars.githubusercontent.com/dellanio?s=64"
+      },
+      "homepage": "https://github.com/dellanio/antigravity-spacetime",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dark",
+        "cosmic",
+        "space",
+        "animated",
+        "wallpaper"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "has_composer_pet": false,
+      "cover_path": "themes/dellanio/spacetime/assets/home-spacetime.svg",
+      "cover_rendering": "auto",
+      "cover_background": "#eef2ff",
+      "cover_light_path": "themes/dellanio/spacetime/assets/home-spacetime.svg",
+      "cover_light_background": "#eef2ff",
+      "cover_dark_path": "themes/dellanio/spacetime/assets/home-spacetime.svg",
+      "cover_dark_background": "#04070f",
+      "archive_path": "dist/spacetime-d98e96ec.agtheme",
+      "sha256": "2fa390c95c3399ae7f0b7bcfd1b50aa5a4bc75badf84febf04d04a6fd6862f82",
+      "size_bytes": 419711,
+      "downloads": 0,
+      "variants": [
+        {
+          "id": "spacetime-dark-d98e96ec",
+          "label": "Spacetime",
+          "label_zh": "时空 Spacetime",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#04070f",
+            "surface": "#101525",
+            "sidebar": "#060914",
+            "primary": "#38e8ff",
+            "foreground": "#eef4ff"
+          }
+        },
+        {
+          "id": "spacetime-light-d98e96ec",
+          "label": "Spacetime",
+          "label_zh": "时空 Spacetime",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#eef2ff",
+            "surface": "#ffffff",
+            "sidebar": "#e4eaff",
+            "primary": "#0369a1",
+            "foreground": "#131a2e"
           }
         }
       ]
