@@ -962,8 +962,8 @@ function renderHtml(initialPack) {
       { id: 'thinking',    row: 3, cols: [2,3,4,5,6,7],   fps: 5.0, move: 0.4,  captionKey: 'thinking',     zh: '思考慢走',   en: 'Thinking 0.4x', sub: 'Row 3 · C2..7' },
       { id: 'replying',    row: 1, cols: [0,1,2,3,4,5,6,7], fps: 10, move: 1.45, captionKey: 'replySpeed',   zh: '常规巡游',   en: 'Cruise 1.45x', sub: 'Row 1 · 8帧' },
       { id: 'turbo',       row: 1, cols: [0,1,2,3,4,5,6,7], fps: 15, move: 2.15, captionKey: 'replyTurbo',   zh: '飙速冲刺',   en: 'Turbo 2.15x',  sub: 'Row 1 · 发光' },
-      { id: 'working',     row: 2, cols: [0,1,2,3,4,5,6,7], fps: 8.5, move: 1.1, captionKey: 'toolFallback', zh: '工具干活',   en: 'Tool Work',    sub: 'Row 2 · 1.1x' },
-      { id: 'waitConfirm', row: 2, cols: [0,1,2,3,4,5,6,7], fps: 8.5, move: 0,  captionKey: 'waitConfirm',  zh: '等待确认',   en: 'Wait Confirm', sub: 'Row 2 · 原地' },
+      { id: 'working',     row: 2, cols: [0,1,2,3,4,5,6,7], fps: 6.5, move: 1.1, captionKey: 'toolFallback', zh: '工具干活',   en: 'Tool Work',    sub: 'Row 2 · 1.1x' },
+      { id: 'waitConfirm', row: 2, cols: [0,1,2,3,4,5,6,7], fps: 6.5, move: 0,  captionKey: 'waitConfirm',  zh: '等待确认',   en: 'Wait Confirm', sub: 'Row 2 · 原地' },
       { id: 'error',       row: 3, cols: [1],             fps: 1,   move: 0,    captionKey: 'errQuota',     zh: '报错异常',   en: 'Error',        sub: 'Row 3 · Col 1' },
     ];
     const DEFAULT_CAPS = {
