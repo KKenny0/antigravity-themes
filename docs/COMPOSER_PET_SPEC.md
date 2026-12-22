@@ -31,7 +31,7 @@
 | :--- | :--- | :--- | :--- |
 | **A. 单图通用（最省事）** | `"sprite": "assets/pet.png"` | `512 × 256`（4 行 × 8 列） | 浅色和深色主题共用同一只宠物 |
 | **B. 浅深分图（最易维护）** | `"spriteLight": "assets/pet-light.png"` + `"spriteDark": "assets/pet-dark.png"` | 各 `512 × 256`（4 行 × 8 列） | 浅色/深色分别调光或换装；只填其一则仅对应模式显示 |
-| **C. 合并双模式单图** | `"sprite": "assets/pet.png"`（可显式设 `"sheetLayout": "dual-8x8"`） | `512 × 512`（8 行 × 8 列） | 单文件交付：上 4 行为浅色，下 4 行为深色（见 `themes/antigravity-studio/`） |
+| **C. 合并双模式单图** | `"sprite": "assets/pet.png"`（可显式设 `"sheetLayout": "dual-8x8"`） | `512 × 512`（8 行 × 8 列） | 单文件交付：上 4 行为浅色，下 4 行为深色（见 `themes/yuzhiqiang1993/antigravity-studio/`） |
 
 > **自动布局推断**：省略 `sheetLayout` 时，Studio 和校验器会根据图片宽高比自动判断：
 > - `width : height == 2 : 1`（例如 `512 × 256`、`256 × 128`）→ 自动识别为 `single-4x8`（4 行 × 8 列）
@@ -222,7 +222,7 @@ Studio HUD 会自动根据实时会话状态驱动速度、动作与气泡；作
 
 ### 模板 C：官方样板（Antigravity Studio 像素章鱼，8×8 合并图）
 
-参见仓库内置完整样板 [`themes/antigravity-studio/plugin.json`](../themes/antigravity-studio/plugin.json) 与 [`themes/antigravity-studio/assets/octopus.png`](../themes/antigravity-studio/assets/octopus.png)。
+参见仓库内置完整样板 [`themes/yuzhiqiang1993/antigravity-studio/plugin.json`](../themes/yuzhiqiang1993/antigravity-studio/plugin.json) 与 [`themes/yuzhiqiang1993/antigravity-studio/assets/octopus.png`](../themes/yuzhiqiang1993/antigravity-studio/assets/octopus.png)（高清插画版参考 [`themes/yuzhiqiang1993/shiba-on-duty/`](../themes/yuzhiqiang1993/shiba-on-duty/)）。
 
 ---
 
@@ -279,7 +279,7 @@ studioctl theme install --host --activate --mode light ./themes/<你的GitHub用
 
 ## 8. 直接复制给 AI 助手的创作提示词
 
-> 请先阅读本仓库的 `AGENTS.md`、`docs/COMPOSER_PET_SPEC.md` 和 `themes/antigravity-studio/` 样板，在 `themes/<我的GitHub用户名>/<主题名>/` 下为我制作一套日夜双模式主题，并配套一只「xxx（例如：像素小黑猫 / 机械柴犬）」的 `composerPet`：
+> 请先阅读本仓库的 `AGENTS.md`、`docs/COMPOSER_PET_SPEC.md` 和 `themes/yuzhiqiang1993/antigravity-studio/` 样板，在 `themes/<我的GitHub用户名>/<主题名>/` 下为我制作一套日夜双模式主题，并配套一只「xxx（例如：像素小黑猫 / 机械柴犬）」的 `composerPet`：
 > 1. 用脚本生成一张 `512×256`（4×8）透明 PNG 精灵图放到 `assets/`，按 `COMPOSER_PET_SPEC.md` 画齐待机 8 帧、巡游 8 帧、干活招手 8 帧、休眠/异常与 6 帧思考（含触角/尾巴轻摆和头顶 1→2→3 颗思考点），体积控制在 64 KiB 以内；
 > 2. 在 `plugin.json` 里配置 `composerPet`（含专属配色、特效开关和中英文个性台词）；
 > 3. 运行 `node scripts/build-registry.mjs --check` 确认全部校验通过，不要改动 `dist/`、`registry.json` 和 `README.md`。

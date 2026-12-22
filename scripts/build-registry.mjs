@@ -117,6 +117,8 @@ const FEATURED_ORDER = [
   'abyssal-biolume',
   'sunken-dragon',
 ];
+// 早期单层平铺时期的官方主题（保留 legacy_id 供旧版 Studio 统计与升级无缝过渡）
+const LEGACY_FLAT_SLUGS = new Set(FEATURED_ORDER);
 
 function stripJsonc(text) {
   let out = '';
@@ -787,13 +789,13 @@ function resolveAuthorKey(author, dirAuthor) {
  * 联合 (authorKey, slug) 生成文件系统、URL、.agtheme 与 Antigravity 插件目录均安全且数学上防撞的唯一 ID。
  * 格式：<slug>-<8位sha256指纹>（总长 <= 63，全小写 [a-z0-9-]）。
  */
-function buildCanonicalIdentity(authorKey, slug, isLegacyFlat) {
+function buildCanonicalIdentity(authorKey, slug) {
   const uid = `${authorKey}/${slug}`;
   const fingerprint = sha256Hex(`${authorKey}\0${slug}`).slice(0, 8);
   const maxSlugLen = 63 - 1 - fingerprint.length; // 54
   const trimmedSlug = slug.slice(0, maxSlugLen).replace(/-+$/g, '') || 'theme';
   const installId = `${trimmedSlug}-${fingerprint}`;
-  const legacyId = isLegacyFlat ? slug : '';
+  const legacyId = OFFICIAL_AUTHOR_KEYS.has(authorKey) && LEGACY_FLAT_SLUGS.has(slug) ? slug : '';
   return { uid, fingerprint, installId, legacyId };
 }
 
@@ -807,9 +809,9 @@ function makeScopedVariantId(rawId, fingerprint) {
 }
 
 /**
- * 扫描 themes/，同时支持：
- * 1. 推荐两层作者命名空间布局：themes/<author-handle>/<theme-slug>/
- * 2. 向下兼容单层平铺布局：themes/<theme-slug>/
+ * 扫描 themes/，统一采用两层作者命名空间布局：
+ *   themes/<author-handle>/<theme-slug>/
+ * 若检测到单层平铺主题（themes/<theme-slug>/plugin.json），仍作为候选返回并在校验阶段报错拒绝。
  */
 function discoverThemeCandidates() {
   const candidates = [];
@@ -852,8 +854,8 @@ function discoverThemeCandidates() {
   }
 
   candidates.sort((a, b) => {
-    const ia = a.isLegacyFlat ? FEATURED_ORDER.indexOf(a.slug) : -1;
-    const ib = b.isLegacyFlat ? FEATURED_ORDER.indexOf(b.slug) : -1;
+    const ia = OFFICIAL_AUTHOR_KEYS.has(a.dirAuthor.toLowerCase()) ? FEATURED_ORDER.indexOf(a.slug) : -1;
+    const ib = OFFICIAL_AUTHOR_KEYS.has(b.dirAuthor.toLowerCase()) ? FEATURED_ORDER.indexOf(b.slug) : -1;
     if (ia >= 0 && ib >= 0) return ia - ib;
     if (ia >= 0) return -1;
     if (ib >= 0) return 1;
@@ -1074,6 +1076,11 @@ function buildContributorsLeaderboard(themes) {
 function parseThemeCandidate(candidate, downloadStats, studioStats, existingTimestamps, fallbackNowIso) {
   const { packDir, sourcePath, slug, dirAuthor, isLegacyFlat } = candidate;
   const errors = [];
+  if (isLegacyFlat || !dirAuthor) {
+    errors.push(
+      `Flat theme directory "${sourcePath}" is not allowed; move it under "themes/<github-handle>/${slug}/"`,
+    );
+  }
   if (!/^[a-z0-9][a-z0-9-]{1,62}$/.test(slug)) {
     errors.push(`Theme directory slug "${slug}" must be kebab-case lowercase (2..63 chars)`);
   }
@@ -1125,7 +1132,7 @@ function parseThemeCandidate(candidate, downloadStats, studioStats, existingTime
     }
   }
   const authorKey = resolveAuthorKey(authorObj, dirAuthor);
-  const identity = buildCanonicalIdentity(authorKey, slug, isLegacyFlat);
+  const identity = buildCanonicalIdentity(authorKey, slug);
 
   const themesDir = path.join(packDir, 'themes');
   if (!fs.existsSync(themesDir) || !fs.statSync(themesDir).isDirectory()) {

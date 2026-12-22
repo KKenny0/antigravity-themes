@@ -32,7 +32,7 @@ My customization:
 - Composer Pet character: [e.g. Pixel Shiba Inu wearing a red scarf, loves napping and drops playful quips while I code]
 
 Workflow & quality requirements:
-1. Clone or fork the repo, read `AGENTS.md` and `docs/COMPOSER_PET_SPEC.en.md`, and reference `themes/antigravity-studio/` and `themes/msynannan/forest-calico/`.
+1. Clone or fork the repo, read `AGENTS.md` and `docs/COMPOSER_PET_SPEC.en.md`, and reference `themes/yuzhiqiang1993/antigravity-studio/`, `themes/yuzhiqiang1993/shiba-on-duty/`, and `themes/msynannan/forest-calico/`.
 2. Place all files strictly under `themes/<my-github-handle>/<kebab-case-slug>/`. Do NOT edit `dist/`, `i18n/`, `registry.json`, `README.md`, `README.zh-CN.md`, or other authors' directories.
 3. Dual-mode palette (`themes/light.json` + `themes/dark.json`): craft genuine day/night lighting contrast rather than a simple inversion; fill `seeds` and all 18 `syntax` tokens, verify WCAG AA contrast via script (target >= 7:1 body, >= 3.5:1 comments), and avoid reserved preset labels.
 4. Animated SVGs (`assets/home-{light,dark}.svg`, `assets/chat-{light,dark}.svg`): keep hero artwork in the upper half (`y: 40..420`) fading smoothly into background, keep home SVGs ideally <= 64 KiB with subtle CSS `@keyframes` and `prefers-reduced-motion`; keep chat wallpaper details along left/right edges so the reading center stays clean; forbid scripts, foreignObject, and external URLs.
@@ -118,7 +118,7 @@ Every PR runs `check-pr-guard.mjs` and `node scripts/build-registry.mjs --check`
    - `primaryForeground` on `primary`: `>= 4.5:1`
    - `syntax.comment` on `background`: `>= 3.0:1`
 7. **SemVer bump on updates**: `version` must follow `major.minor.patch` (e.g. `1.0.0`). Updating an existing theme requires incrementing `version`.
-8. **Optional declarative Composer Pet**: See [Composer Pet Specification](docs/COMPOSER_PET_SPEC.en.md) and `themes/antigravity-studio/` to add an interactive pixel/illustrated companion with zero JavaScript.
+8. **Optional declarative Composer Pet**: See [Composer Pet Specification](docs/COMPOSER_PET_SPEC.en.md), `themes/yuzhiqiang1993/antigravity-studio/`, and `themes/yuzhiqiang1993/shiba-on-duty/` to add an interactive pixel/illustrated companion with zero JavaScript.
 
 ---
 

@@ -44,7 +44,7 @@
 - 输入框互动精灵：[填角色和性格，例如：戴红围巾的像素小柴犬，平时爱摸鱼，写代码卡壳时会吐槽]
 
 【制作规范与执行步骤】
-1. 先克隆或 Fork 仓库，通读 `AGENTS.md`、`docs/COMPOSER_PET_SPEC.md`，并参考标杆主题 `themes/antigravity-studio/` 与 `themes/msynannan/forest-calico/`。
+1. 先克隆或 Fork 仓库，通读 `AGENTS.md`、`docs/COMPOSER_PET_SPEC.md`，并参考标杆主题 `themes/yuzhiqiang1993/antigravity-studio/`、`themes/yuzhiqiang1993/shiba-on-duty/` 与 `themes/msynannan/forest-calico/`。
 2. 全部文件仅放在 `themes/<我的GitHub用户名>/<英文kebab-case主题名>/` 下，严禁修改 `dist/`、`i18n/`、`registry.json`、`README.md`、`README.zh-CN.md` 或其他作者目录。
 3. **日夜双模式配色（`themes/light.json` + `themes/dark.json`）**：同一场景呈现鲜明的昼夜光影反差而非简单反色；补齐 `seeds` 与全部 18 项 `syntax` 高亮色，脚本验算全部通过 WCAG AA（正文建议 ≥ 7:1，注释 ≥ 3.5:1），`label` 不占用官方保留名。
 4. **4 张动态 SVG 壁纸（`assets/home-{light,dark}.svg`、`assets/chat-{light,dark}.svg`）**：主页主视觉放在上半区（`y: 40..420`）并平滑渐隐到底色，配克制 CSS `@keyframes` 动效与 `prefers-reduced-motion`，单张尽量 ≤ 64 KiB；对话壁纸把场景收束在左右边缘、中间留纯净阅读底色；严禁脚本、外链等违禁标签。
@@ -129,7 +129,7 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
    - SVG 内严禁包含 `<script>`、`javascript:`、`foreignObject`、`on*=` 事件、`<!DOCTYPE` 或外部资源 `href`/`url(...)`（仅允许静态图形与纯 CSS `@keyframes` 动画，推荐配合 `@media (prefers-reduced-motion: reduce)`）。
 6. **必须有合法色板与 WCAG AA 对比度（CI 硬门禁）**：`seeds` 需提供有效的不透明十六进制 `background`、`foreground`、`primary`（建议完整补齐 `primaryForeground`、`codeForeground` 与 18 项 `syntax` token）。CI 强制检查正文对比度 `>= 4.5:1`、按钮对比度 `>= 4.5:1`、注释对比度 `>= 3.0:1`。
 7. **语义化版本号递增**：`plugin.json` 中的 `version` 需采用 `major.minor.patch` 格式（如 `1.0.0`）。更新已有主题时必须调高版本号，否则 CI 会拦截。
-8. **可选：输入框互动伙伴（`composerPet`）**：想要像官方 Studio 主题一样在输入框上沿拥有随思考/编辑文件/飙速输出/等待确认/多子代理实时联动的专属像素伙伴，只需按 [Composer Pet 制作规范](docs/COMPOSER_PET_SPEC.md) 提供 1 张 4×8 或 8×8 透明 PNG/WebP 精灵图（`≤ 128 KiB`）并在 `plugin.json` 声明 `composerPet`，零 JS 即可获得全套细化动效。参考样板：`themes/antigravity-studio/`。
+8. **可选：输入框互动伙伴（`composerPet`）**：想要像官方 Studio 主题一样在输入框上沿拥有随思考/编辑文件/飙速输出/等待确认/多子代理实时联动的专属像素伙伴，只需按 [Composer Pet 制作规范](docs/COMPOSER_PET_SPEC.md) 提供 1 张 4×8 或 8×8 透明 PNG/WebP 精灵图（`≤ 128 KiB`）并在 `plugin.json` 声明 `composerPet`，零 JS 即可获得全套细化动效。参考样板：`themes/yuzhiqiang1993/antigravity-studio/`、`themes/yuzhiqiang1993/shiba-on-duty/`。
 
 ---
 

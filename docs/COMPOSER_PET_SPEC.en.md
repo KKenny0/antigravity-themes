@@ -31,7 +31,7 @@ As long as `assets/pet.png` follows the 4×8 (or combined 8×8) transparent spri
 | :--- | :--- | :--- | :--- |
 | **A. Single sheet** | `"sprite": "assets/pet.png"` | `512 × 256` (4 rows × 8 cols) | One sprite shared by both Light & Dark |
 | **B. Split sheets** | `"spriteLight": "assets/pet-light.png"` + `"spriteDark": "assets/pet-dark.png"` | `512 × 256` each (4 rows × 8 cols) | Separate lighting/outfits per mode |
-| **C. Combined dual sheet** | `"sprite": "assets/pet.png"` (optional `"sheetLayout": "dual-8x8"`) | `512 × 512` (8 rows × 8 cols) | Single file: rows 0..3 Light, rows 4..7 Dark (see `themes/antigravity-studio/`) |
+| **C. Combined dual sheet** | `"sprite": "assets/pet.png"` (optional `"sheetLayout": "dual-8x8"`) | `512 × 512` (8 rows × 8 cols) | Single file: rows 0..3 Light, rows 4..7 Dark (see `themes/yuzhiqiang1993/antigravity-studio/`) |
 
 > **Auto layout detection**: When `sheetLayout` is omitted, both Studio and CI infer it from aspect ratio:
 > - `width : height == 2 : 1` (e.g. `512 × 256`) → `single-4x8`
@@ -129,7 +129,7 @@ All keys under `captions.en` and `captions["zh-CN"]` are optional. Braces mark p
 1. **Zero script / plain text only**: `captions` render via `textContent`; control characters are rejected and each caption must be `<= 28` chars.
 2. **Format & magic bytes**: `.png` or `.webp` only (`<= 128 KiB`, width & height `<= 1024 px`), magic bytes must match extension, and dimensions must divide cleanly into square frames (`>= 16px`).
 3. **Path confinement**: Relative paths under `assets/` only (no `..`, absolute paths, URLs, or symlinks).
-4. **Validate locally**: Run `node scripts/build-registry.mjs --check`. Reference sample: [`themes/antigravity-studio/`](../themes/antigravity-studio/).
+4. **Validate locally**: Run `node scripts/build-registry.mjs --check`. Reference samples: [`themes/yuzhiqiang1993/antigravity-studio/`](../themes/yuzhiqiang1993/antigravity-studio/) and [`themes/yuzhiqiang1993/shiba-on-duty/`](../themes/yuzhiqiang1993/shiba-on-duty/).
 
 ---
 

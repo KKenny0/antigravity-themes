@@ -91,12 +91,8 @@ export function evaluatePrGuard({ actor, changedFiles, repoRoot, baseRef }) {
   const touchedThemes = new Set();
   for (const f of files) {
     const parts = f.split('/');
-    if (parts[0] === 'themes' && parts.length >= 3) {
-      if (parts.length >= 4 && !['assets', 'themes'].includes(parts[2])) {
-        touchedThemes.add(`themes/${parts[1]}/${parts[2]}`);
-      } else {
-        touchedThemes.add(`themes/${parts[1]}`);
-      }
+    if (parts[0] === 'themes' && parts.length >= 4) {
+      touchedThemes.add(`themes/${parts[1]}/${parts[2]}`);
     }
   }
 

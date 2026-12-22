@@ -153,7 +153,7 @@ themes/<github-handle>/<theme-slug>/
 
 ### 3.5 Optional Declarative Composer Pet (`composerPet` in `plugin.json`)
 
-Themes can optionally ship an interactive pixel-art or illustrated companion that patrols above the Antigravity App composer bar via Antigravity Studio's Composer HUD — **zero JavaScript required**. See [`docs/COMPOSER_PET_SPEC.en.md`](docs/COMPOSER_PET_SPEC.en.md) ([中文版](docs/COMPOSER_PET_SPEC.md)) and the reference pack `themes/antigravity-studio/` for the full grid map and templates.
+Themes can optionally ship an interactive pixel-art or illustrated companion that patrols above the Antigravity App composer bar via Antigravity Studio's Composer HUD — **zero JavaScript required**. See [`docs/COMPOSER_PET_SPEC.en.md`](docs/COMPOSER_PET_SPEC.en.md) ([中文版](docs/COMPOSER_PET_SPEC.md)) and the reference pack `themes/yuzhiqiang1993/antigravity-studio/` for the full grid map and templates.
 
 - **Minimal setup**: add `"composerPet": { "version": 1, "sprite": "assets/pet.png" }` to `plugin.json`.
 - **Sprite sheets**: `.png` or `.webp` only (`<= 128 KiB`, max `1024x1024`, square frames `>= 16px`, magic bytes verified):
@@ -177,4 +177,4 @@ Themes can optionally ship an interactive pixel-art or illustrated companion tha
    studioctl theme install --host --activate --mode light ./themes/<github-handle>/<theme-slug> --json
    ```
 3. **DO NOT edit or commit `dist/*.agtheme`, `i18n/*.json`, `registry.json`, `README.md`, or `README.zh-CN.md` in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json` and `i18n/`, refresh both `README.md` and `README.zh-CN.md`, and purge CDN cache after merge.
-4. Reference existing dual-mode themes such as `themes/iron-pink/` or `themes/nordic-snow/` when in doubt.
+4. Reference existing dual-mode themes such as `themes/yuzhiqiang1993/iron-pink/` or `themes/yuzhiqiang1993/nordic-snow/` when in doubt.
