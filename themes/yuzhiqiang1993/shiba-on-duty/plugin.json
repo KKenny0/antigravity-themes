@@ -1,0 +1,109 @@
+{
+  "name": "shiba-on-duty",
+  "displayName": "Shiba on Duty",
+  "description": "Warm sunlit porch by day, lantern-lit night yard after dark—with a pixel Shiba Inu trotting along your composer bar.",
+  "version": "1.0.0",
+  "author": {
+    "name": "yuzhiqiang1993",
+    "url": "https://github.com/yuzhiqiang1993"
+  },
+  "tags": ["dual", "light", "dark", "pixel-art", "cozy", "shiba", "dog", "animated"],
+  "i18n": {
+    "en": {
+      "displayName": "Shiba on Duty",
+      "description": "Warm sunlit porch by day, lantern-lit night yard after dark—with a pixel Shiba Inu trotting along your composer bar.",
+      "labels": {
+        "light": "Shiba on Duty",
+        "dark": "Shiba on Duty"
+      }
+    },
+    "zh-CN": {
+      "displayName": "柴犬值班",
+      "description": "白天暖阳木廊，夜里星空暖灯，一只戴红领巾的像素柴犬守在输入框上陪你写代码。",
+      "labels": {
+        "light": "柴犬值班",
+        "dark": "柴犬值班"
+      }
+    }
+  },
+  "composerPet": {
+    "version": 1,
+    "name": "Shiba on Duty",
+    "sprite": "assets/shiba.png",
+    "sheetLayout": "single-4x8",
+    "rendering": "pixelated",
+    "displaySize": 46,
+    "narrowSize": 36,
+    "facing": "left",
+    "groundOffsetY": 9,
+    "palette": {
+      "light": {
+        "water": "#d9772a",
+        "glint": "#a84c14",
+        "paper": "#fff9ed",
+        "ink": "#2e2016"
+      },
+      "dark": {
+        "water": "#f5a552",
+        "glint": "#ffd46b",
+        "paper": "#251f2c",
+        "ink": "#f8efe2"
+      }
+    },
+    "effects": {
+      "ripple": true,
+      "bubbles": false,
+      "subagentSquad": true
+    },
+    "captions": {
+      "zh-CN": {
+        "sleep": "趴廊下打盹…",
+        "typing": "汪？准备开工啦？",
+        "thinking": "歪头想想…",
+        "deepThinking": "认真憋大招 · {sec}s",
+        "idea": "汪！想通了，冲",
+        "replying": "哒哒哒敲字中…",
+        "replySpeed": "小跑输出 · {tps}",
+        "replyTurbo": "撒欢狂奔 · {tps}",
+        "waitConfirm": "汪，等你点确认呢",
+        "compacting": "抖抖毛，理下记忆…",
+        "switching": "换个新碗吃饭…",
+        "switched": "换好啦，继续冲…",
+        "toolFallback": "刨坑调工具中…",
+        "working": "认真搬砖中…",
+        "retrying": "甩甩头再来一遍…",
+        "errQuota": "狗粮见底啦",
+        "errRate": "跑太快喘口气 (429)",
+        "errCtx": "小脑袋装不下啦",
+        "errAuth": "狗牌没刷过",
+        "errBusy": "对面也在遛弯呢",
+        "errNet": "牵引绳断了",
+        "errGeneric": "哎呀，绊了一跤"
+      },
+      "en": {
+        "sleep": "Napping on porch…",
+        "typing": "Woof? Ready to code?",
+        "thinking": "Head tilt thinking…",
+        "deepThinking": "Deep focus · {sec}s",
+        "idea": "Woof! Got it, go!",
+        "replying": "Tippy-tappy typing…",
+        "replySpeed": "Trotting · {tps}",
+        "replyTurbo": "Full zoomies · {tps}",
+        "waitConfirm": "Woof, need your OK",
+        "compacting": "Shaking off context…",
+        "switching": "Swapping bowls…",
+        "switched": "Ready, back at it…",
+        "toolFallback": "Digging into a tool…",
+        "working": "Hard at work…",
+        "retrying": "Shake it off, retry…",
+        "errQuota": "Out of kibble",
+        "errRate": "Panting, slow down",
+        "errCtx": "Brain too full",
+        "errAuth": "Tag scan failed",
+        "errBusy": "Server out walking",
+        "errNet": "Leash snapped",
+        "errGeneric": "Oops, tripped over"
+      }
+    }
+  }
+}

@@ -10,12 +10,18 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 
 </div>
 
-<p align="center">
-  <img src="themes/antigravity-studio/assets/home-light.svg" width="49%" alt="Antigravity Studio 浅色主题"/>
-  <img src="themes/antigravity-studio/assets/home-dark.svg" width="49%" alt="Antigravity Studio 暗色主题"/>
-  <br/>
-  <sub><a href="themes/antigravity-studio">Antigravity Studio</a> 预览（左浅色 / 右暗色）</sub>
-</p>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/media/pet-states.webp" width="100%" alt="像素小章鱼随思考、调工具与输出速率实时切换状态"/><br/>
+      <sub><b>跟着对话节奏实时演戏</b> — 思考发呆、想通开干、调工具、飙速输出</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/media/pet-subagent.webp" width="100%" alt="派发子代理时 1:1 冒出迷你像素小章鱼排队巡逻"/><br/>
+      <sub><b>子代理 1:1 组队跟游</b> — 零 JS，一张精灵图 + 几行 JSON 即可接入</sub>
+    </td>
+  </tr>
+</table>
 
 ## 主题画廊
 

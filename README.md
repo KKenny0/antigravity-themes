@@ -10,12 +10,18 @@ Community themes for Antigravity App. Pure theme packs—install via an AI agent
 
 </div>
 
-<p align="center">
-  <img src="themes/antigravity-studio/assets/home-light.svg" width="49%" alt="Antigravity Studio light wallpaper"/>
-  <img src="themes/antigravity-studio/assets/home-dark.svg" width="49%" alt="Antigravity Studio dark wallpaper"/>
-  <br/>
-  <sub><a href="themes/antigravity-studio">Antigravity Studio</a> preview (Light / Dark)</sub>
-</p>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/media/pet-states.webp" width="100%" alt="Pixel octopus reacting live to thinking, tools, and streaming"/><br/>
+      <sub><b>Reacts live to every coding turn</b> — thinking, idea spark, tool calls, and turbo streaming</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/media/pet-subagent.webp" width="100%" alt="Mini pixel octopus squad following active subagents"/><br/>
+      <sub><b>1:1 subagent squad</b> — spawns mini companions whenever subagents launch (zero JS, pure JSON + sprite)</sub>
+    </td>
+  </tr>
+</table>
 
 ## Theme gallery
 

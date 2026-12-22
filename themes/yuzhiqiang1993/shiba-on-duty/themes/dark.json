@@ -1,0 +1,57 @@
+{
+  "id": "shiba-on-duty-dark",
+  "label": "Shiba on Duty",
+  "mode": "dark",
+  "seeds": {
+    "background": "#1b1721",
+    "foreground": "#f8efe2",
+    "primary": "#f5a552",
+    "primaryForeground": "#211409",
+    "codeForeground": "#f7bd74",
+    "sidebar": "#15121aeb",
+    "card": "#251f2c",
+    "homeGlow": "#f5a5522c",
+    "border": "#4d3e4f8c",
+    "cardBorder": "#59485c94",
+    "link": "#7cd0ef",
+    "success": "#8cd97c",
+    "warning": "#ffd46b",
+    "error": "#ff7a85",
+    "sidebarStrong": "#100e14f5",
+    "cardStrong": "#2f2737",
+    "borderStrong": "#69556cb8",
+    "cardBorderStrong": "#756078c2"
+  },
+  "syntax": {
+    "comment": "#968799",
+    "punctuation": "#c2b4c2",
+    "property": "#7cd0ef",
+    "deleted": "#ff7a85",
+    "inserted": "#8cd97c",
+    "tag": "#ff8577",
+    "constant": "#c6a4f8",
+    "number": "#c6a4f8",
+    "string": "#ffd46b",
+    "attrName": "#7cd0ef",
+    "builtin": "#7cd0ef",
+    "operator": "#ff8577",
+    "variable": "#f8efe2",
+    "attrValue": "#ffd46b",
+    "keyword": "#ff8577",
+    "function": "#f5a552",
+    "className": "#ffc270",
+    "regex": "#ffc270"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.96
+    },
+    "chat": {
+      "src": "assets/chat-dark.svg",
+      "rendering": "pixelated",
+      "opacity": 0.88
+    }
+  }
+}

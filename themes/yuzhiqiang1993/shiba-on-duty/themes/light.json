@@ -1,0 +1,57 @@
+{
+  "id": "shiba-on-duty-light",
+  "label": "Shiba on Duty",
+  "mode": "light",
+  "seeds": {
+    "background": "#faf3e4",
+    "foreground": "#2e2016",
+    "primary": "#b8541a",
+    "primaryForeground": "#fffdf8",
+    "codeForeground": "#8c3d11",
+    "sidebar": "#efe4ceee",
+    "card": "#fff9edf2",
+    "homeGlow": "#f2aa4c38",
+    "border": "#b59b7880",
+    "cardBorder": "#c4aa86a6",
+    "link": "#1f617a",
+    "success": "#2c6b3a",
+    "warning": "#9e5408",
+    "error": "#b5303c",
+    "sidebarStrong": "#e5d6b8f5",
+    "cardStrong": "#f5ebd7",
+    "borderStrong": "#967b58b8",
+    "cardBorderStrong": "#a68a65cc"
+  },
+  "syntax": {
+    "comment": "#75624e",
+    "punctuation": "#5c4a38",
+    "property": "#1f617a",
+    "deleted": "#b5303c",
+    "inserted": "#2c6b3a",
+    "tag": "#ad3728",
+    "constant": "#6f429c",
+    "number": "#6f429c",
+    "string": "#2d6a36",
+    "attrName": "#1f617a",
+    "builtin": "#1d6370",
+    "operator": "#ad3728",
+    "variable": "#2e2016",
+    "attrValue": "#2d6a36",
+    "keyword": "#ad3728",
+    "function": "#a34a14",
+    "className": "#8c530a",
+    "regex": "#8c530a"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/home-light.svg",
+      "rendering": "pixelated",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/chat-light.svg",
+      "rendering": "pixelated",
+      "opacity": 0.92
+    }
+  }
+}
