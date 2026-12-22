@@ -1,0 +1,27 @@
+{
+  "tags": [
+    "dark",
+    "cosmic",
+    "space",
+    "animated",
+    "wallpaper"
+  ],
+  "i18n": {
+    "en": {
+      "displayName": "Spacetime",
+      "description": "Dark animated cosmic theme: curved cyan-to-violet spacetime funnel, vortices, glowing particles and drifting asteroids as animated SVG wallpapers, with reduced-motion support.",
+      "labels": {
+        "light": "Spacetime",
+        "dark": "Spacetime"
+      }
+    },
+    "zh-CN": {
+      "displayName": "时空 Spacetime",
+      "description": "深色动态宇宙主题：青色到紫色的时空漏斗、引力漩涡、发光粒子与漂移的小行星，动画 SVG 壁纸，支持减少动态效果。",
+      "labels": {
+        "light": "时空 Spacetime",
+        "dark": "时空 Spacetime"
+      }
+    }
+  }
+}
