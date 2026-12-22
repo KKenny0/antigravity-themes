@@ -1,58 +1,92 @@
 name: Validate Theme PR
 
 on:
-  pull_request:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: validate-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # 始终先检出受信任基线分支（base），绝不执行来自外部 fork PR 的脚本或配置
+      - name: Checkout trusted base branch
+        uses: actions/checkout@v4
         with:
+          path: trusted
           fetch-depth: 0
+          persist-credentials: false
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Collect changed files & resolve trusted validator scripts
+
+      - name: Fetch PR head into isolated data worktree
         id: prep
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO_FULL: ${{ github.repository }}
           PR_ACTOR: ${{ github.event.pull_request.user.login }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          mkdir -p /tmp/pr-review
-          printf '%s\n' "$PR_NUMBER" > /tmp/pr-review/pr-number.txt
-          git diff --name-only "$BASE_SHA"...HEAD > /tmp/pr-changed-files.txt
+          set -euo pipefail
+          TRUSTED="$GITHUB_WORKSPACE/trusted"
+          PR_DATA="$RUNNER_TEMP/pr-data"
+          PR_REVIEW="$RUNNER_TEMP/pr-review"
+          mkdir -p "$PR_REVIEW"
 
-          # 非维护者 PR 始终使用基线分支上的校验脚本，防止通过修改 scripts/ 绕过安检
+          # 仅拉取 PR head 提交对象到基线仓 .git，不改动 trusted 工作区
+          git -C "$TRUSTED" fetch --no-tags origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/${PR_NUMBER}"
+          if ! git -C "$TRUSTED" cat-file -e "${HEAD_SHA}^{commit}" 2>/dev/null; then
+            git -C "$TRUSTED" fetch --no-tags origin "$HEAD_SHA"
+          fi
+
+          # 仅记录该 PR 自身引入的变更文件（忽略 base 分支上的后续提交）
+          git -C "$TRUSTED" diff --name-only "${BASE_SHA}...${HEAD_SHA}" > "$RUNNER_TEMP/pr-changed-files.txt"
+
+          # 以禁用符号链接和子模块的方式检出独立数据目录，共享基线 .git 供版本号递增检查使用
+          git -C "$TRUSTED" -c core.symlinks=false -c submodule.recurse=false worktree add --detach "$PR_DATA" "$HEAD_SHA"
+
+          # 外部 fork PR 永远使用 base 分支的受信任脚本；仅同仓维护者 PR 允许自测 scripts/ 改动
           ACTOR_LOWER=$(printf '%s' "$PR_ACTOR" | tr '[:upper:]' '[:lower:]')
-          if [ "$ACTOR_LOWER" = "yuzhiqiang1993" ]; then
-            SCRIPTS_DIR="$GITHUB_WORKSPACE/scripts"
+          if [ "$ACTOR_LOWER" = "yuzhiqiang1993" ] && [ "$HEAD_REPO" = "$REPO_FULL" ]; then
+            SCRIPTS_DIR="$PR_DATA/scripts"
           else
-            mkdir -p /tmp/base-scripts
-            git archive "$BASE_SHA" scripts | tar -x -C /tmp/base-scripts
-            SCRIPTS_DIR="/tmp/base-scripts/scripts"
+            SCRIPTS_DIR="$TRUSTED/scripts"
           fi
           echo "scripts_dir=$SCRIPTS_DIR" >> "$GITHUB_OUTPUT"
+          echo "pr_data=$PR_DATA" >> "$GITHUB_OUTPUT"
 
       - name: Run PR ownership guard & theme validator
+        id: validate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_ACTOR: ${{ github.event.pull_request.user.login }}
           HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           SCRIPTS_DIR: ${{ steps.prep.outputs.scripts_dir }}
+          PR_DATA: ${{ steps.prep.outputs.pr_data }}
         run: |
           set +e
+          REPORT_PATH="$RUNNER_TEMP/pr-review/report.md"
+          GUARD_PATH="$RUNNER_TEMP/pr-guard.md"
+          CHANGED_PATH="$RUNNER_TEMP/pr-changed-files.txt"
+
           node "$SCRIPTS_DIR/check-pr-guard.mjs" \
             --actor "$PR_ACTOR" \
             --base-ref "$BASE_SHA" \
-            --repo-root "$GITHUB_WORKSPACE" \
-            --changed-files-file /tmp/pr-changed-files.txt \
-            --report /tmp/pr-guard.md
+            --repo-root "$PR_DATA" \
+            --changed-files-file "$CHANGED_PATH" \
+            --report "$GUARD_PATH"
           GUARD_EXIT=$?
 
           GUARD_FLAG=""
@@ -61,17 +95,22 @@ jobs:
           fi
 
           node "$SCRIPTS_DIR/build-registry.mjs" --check \
-            --repo-root "$GITHUB_WORKSPACE" \
-            --pr-report /tmp/pr-review/report.md \
-            --changed-files-file /tmp/pr-changed-files.txt \
-            --guard-report /tmp/pr-guard.md \
+            --repo-root "$PR_DATA" \
+            --pr-report "$REPORT_PATH" \
+            --changed-files-file "$CHANGED_PATH" \
+            --guard-report "$GUARD_PATH" \
             --head-repo "$HEAD_REPO" \
             --head-sha "$HEAD_SHA" \
             $GUARD_FLAG
           CHECK_EXIT=$?
 
-          if [ ! -s /tmp/pr-review/report.md ] && [ -s /tmp/pr-guard.md ]; then
-            cp /tmp/pr-guard.md /tmp/pr-review/report.md
+          if [ ! -s "$REPORT_PATH" ] && [ -s "$GUARD_PATH" ]; then
+            cp "$GUARD_PATH" "$REPORT_PATH"
+          fi
+
+          if [ -s "$REPORT_PATH" ]; then
+            echo "has_report=true" >> "$GITHUB_OUTPUT"
+            echo "report_path=$REPORT_PATH" >> "$GITHUB_OUTPUT"
           fi
 
           if [ "$GUARD_EXIT" -ne 0 ] || [ "$CHECK_EXIT" -ne 0 ]; then
@@ -79,13 +118,51 @@ jobs:
           fi
 
       - name: Publish PR preview summary to Job Summary
-        if: always() && hashFiles('/tmp/pr-review/report.md') != ''
-        run: cat /tmp/pr-review/report.md >> "$GITHUB_STEP_SUMMARY"
+        if: (success() || failure()) && steps.validate.outputs.has_report == 'true'
+        env:
+          REPORT_PATH: ${{ steps.validate.outputs.report_path }}
+        run: cat "$REPORT_PATH" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload PR review report artifact
-        if: always() && hashFiles('/tmp/pr-review/report.md') != ''
-        uses: actions/upload-artifact@v4
+      - name: Post or update PR review comment
+        if: (success() || failure()) && steps.validate.outputs.has_report == 'true'
+        env:
+          REPORT_PATH: ${{ steps.validate.outputs.report_path }}
+        uses: actions/github-script@v7
         with:
-          name: pr-review-report
-          path: /tmp/pr-review
-          retention-days: 7
+          script: |
+            const fs = require('node:fs');
+            const issue_number = context.payload.pull_request?.number;
+            const reportPath = process.env.REPORT_PATH;
+            if (!issue_number || !reportPath || !fs.existsSync(reportPath)) return;
+
+            const rawBody = fs.readFileSync(reportPath, 'utf8').trim();
+            if (!rawBody) return;
+
+            const marker = '<!-- antigravity-theme-pr-preview -->';
+            const withMarker = rawBody.includes(marker) ? rawBody : `${marker}\n${rawBody}`;
+            const body = withMarker.length > 60000 ? `${withMarker.slice(0, 60000)}\n\n…(truncated)` : withMarker;
+            const { owner, repo } = context.repo;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+            });
+            const existing = comments.find(
+              (c) => c.user?.login === 'github-actions[bot]' && c.body && c.body.includes(marker),
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+            }

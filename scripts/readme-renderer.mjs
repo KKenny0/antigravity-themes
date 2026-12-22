@@ -318,6 +318,110 @@ export function computeContrastRatio(hexA, hexB) {
 /**
  * 生成 PR 自动评审摘要 Markdown（权限守卫结果、壁纸并排预览、对比度自检、唯一 ID 与积分预览）。
  */
+/** 针对已通过硬性校验的主题生成非阻塞可选建议（中英分开返回，语气友好不强求）。 */
+function collectThemeSuggestions(parsed) {
+  const { entry, variantDocs } = parsed;
+  const en = [];
+  const zh = [];
+
+  // 1. 亮暗变体共用同一张壁纸
+  const lightDoc = variantDocs.find((vd) => vd.mode === 'light');
+  const darkDoc = variantDocs.find((vd) => vd.mode === 'dark');
+  if (lightDoc && darkDoc) {
+    const sharedEn = [];
+    const sharedZh = [];
+    for (const slot of ['home', 'chat']) {
+      const lSrc = lightDoc.wallpaperFiles?.find((w) => w.slot === slot)?.src;
+      const dSrc = darkDoc.wallpaperFiles?.find((w) => w.slot === slot)?.src;
+      if (lSrc && dSrc && lSrc === dSrc) {
+        sharedEn.push(`\`${slot}\`: \`${escapeMd(lSrc)}\``);
+        sharedZh.push(`\`${slot}\`：\`${escapeMd(lSrc)}\``);
+      }
+    }
+    if (sharedEn.length > 0) {
+      en.push(
+        `Light and dark modes currently share the same wallpaper (${sharedEn.join(', ')}). Adding a lighter wallpaper for light mode later would make it stand out more in light UI and the gallery (just bump \`version\` when updating).`,
+      );
+      zh.push(
+        `亮暗两个模式现在用的是同一张壁纸（${sharedZh.join('，')}）。后面有空给浅色版单独配一张浅底壁纸的话，浅色界面和画廊预览会更有区分度，更新时顺手把 \`version\` 升一位就行。`,
+      );
+    }
+  }
+
+  // 2. 单个 SVG 壁纸逼近 512 KiB 上限（>= 400 KiB）
+  const seenLargeSvg = new Set();
+  for (const vd of variantDocs) {
+    for (const wf of vd.wallpaperFiles || []) {
+      if (wf.ext === '.svg' && wf.size >= 400 * 1024 && !seenLargeSvg.has(wf.src)) {
+        seenLargeSvg.add(wf.src);
+        const kib = (wf.size / 1024).toFixed(1);
+        const safeSrc = escapeMd(wf.src);
+        en.push(
+          `\`${safeSrc}\` sits at ${kib} KiB, right under the 512 KiB limit. Compressing embedded images or trimming paths next time will leave more room for edits and help it load faster.`,
+        );
+        zh.push(
+          `\`${safeSrc}\` 目前 ${kib} KiB，离 512 KiB 的硬上限只剩一点空间了。下次再改图可以顺手压一下内嵌位图或精简路径，加载更轻快，也不怕微调一下就超线。`,
+        );
+      }
+    }
+  }
+
+  // 3. 双模式主题的 tags 仅写了单侧明暗标签
+  const tags = Array.isArray(entry.tags) ? entry.tags.map((t) => String(t).toLowerCase()) : [];
+  if (entry.has_light && entry.has_dark && tags.length > 0) {
+    const hasDarkTag = tags.includes('dark');
+    const hasLightTag = tags.includes('light');
+    const hasDualTag = tags.includes('dual');
+    if (hasDarkTag !== hasLightTag && !hasDualTag) {
+      const existingTag = hasDarkTag ? '`dark`' : '`light`';
+      const missingEn = hasDarkTag ? '`light` or `dual`' : '`dark` or `dual`';
+      const missingZh = hasDarkTag ? '`light` 或 `dual`' : '`dark` 或 `dual`';
+      en.push(
+        `\`tags\` lists ${existingTag} without ${missingEn}. Adding either one helps people find the theme when filtering the gallery.`,
+      );
+      zh.push(
+        `\`tags\` 里只写了 ${existingTag}，没带 ${missingZh}。补上一个的话，大家在画廊按标签筛选时更容易翻到。`,
+      );
+    }
+  }
+
+  // 4. 语义强调色对比度明显偏低（< 4.0:1）
+  const lowSemantic = [];
+  for (const vd of variantDocs) {
+    const s = vd.doc.seeds || {};
+    for (const key of ['codeForeground', 'link', 'success', 'warning', 'error']) {
+      const r = computeContrastRatio(s[key], s.background);
+      if (r !== null && r < 4.0) {
+        lowSemantic.push(`\`${vd.mode}.${key}\` (${r.toFixed(2)}:1)`);
+      }
+    }
+  }
+  if (lowSemantic.length > 0) {
+    en.push(
+      `A few accent colors have fairly low contrast against \`background\` (${lowSemantic.join(', ')}; 4.5:1+ is recommended). Nudging their lightness a bit would make them easier to read.`,
+    );
+    zh.push(
+      `有几个语义色在背景上的对比度偏低（${lowSemantic.join('、')}，一般建议 4.5:1 以上），稍微调亮或压深一点会更好认。`,
+    );
+  }
+
+  // 5. Prism 语法高亮 token 未补齐 18 项
+  const partialSyntax = variantDocs
+    .map((vd) => ({ mode: vd.mode, count: Object.keys(vd.doc.syntax || {}).length }))
+    .filter((item) => item.count < 18);
+  if (partialSyntax.length > 0) {
+    const detail = partialSyntax.map((x) => `${x.mode}: ${x.count}/18`).join(', ');
+    en.push(
+      `The optional Prism \`syntax\` palette is only partially filled (${detail}). Filling out all 18 tokens gives code blocks a bit more polish.`,
+    );
+    zh.push(
+      `可选的 18 项代码高亮配色现在只填了一部分（${detail}），有空补齐的话代码块看着会更舒服。`,
+    );
+  }
+
+  return { en, zh };
+}
+
 export function buildPrPreviewMarkdown(parsedPacks, changedFiles, options = {}) {
   const {
     headRepo = '',
@@ -343,7 +447,12 @@ export function buildPrPreviewMarkdown(parsedPacks, changedFiles, options = {}) 
       lines.push(guardMarkdown.trim(), '');
     }
     if (failureEntries.length > 0) {
-      lines.push('Please fix the theme errors below and push again (run `node scripts/build-registry.mjs --check` locally) / 以下主题校验未通过，请修复后重新推送：', '');
+      lines.push(
+        "Thanks for the PR! A couple of checks didn't pass yet. Once you fix the items below and push again, CI will re-run automatically (you can also run `node scripts/build-registry.mjs --check` locally).",
+        '',
+        '感谢提 PR！还有几项校验没过，改完下面这些问题直接再推就行，CI 会自动重跑（本地也可以先跑一下 `node scripts/build-registry.mjs --check`）。',
+        '',
+      );
       for (const item of failureEntries) {
         lines.push(`#### \`${escapeMd(item.sourcePath)}\``);
         for (const err of item.errors || []) {
@@ -352,7 +461,11 @@ export function buildPrPreviewMarkdown(parsedPacks, changedFiles, options = {}) 
         lines.push('');
       }
     } else {
-      lines.push('Theme validation passed, but the PR failed the ownership or version bump guard above. Please revert out-of-scope edits / 主题格式通过，但存在上述权限或版本号违规，请清理越权改动后重推。');
+      lines.push(
+        'Thanks for the PR! The theme itself passed, though a few files outside your theme folder (or an unbumped `version`) tripped the guard above. Reverting those edits and pushing again will clear it.',
+        '',
+        '感谢提 PR！主题本身已经过审，但上面的权限或版本号检查没过。把范围外的改动撤掉（或更新已有主题时升一下 `version`）再推一次就可以了。',
+      );
     }
     return lines.join('\n').trim();
   }
@@ -375,19 +488,39 @@ export function buildPrPreviewMarkdown(parsedPacks, changedFiles, options = {}) 
     if (guardMarkdown) {
       lines.push(guardMarkdown.trim(), '');
     }
-    lines.push(`All ${parsedPacks.length} theme packs passed \`node scripts/build-registry.mjs --check\` (security, dual-mode & WCAG AA contrast).`);
+    lines.push(
+      `Thanks for the PR! All ${parsedPacks.length} theme packs passed \`node scripts/build-registry.mjs --check\` (security, dual-mode & WCAG AA contrast).`,
+      '',
+      `感谢提 PR！全部 ${parsedPacks.length} 套主题都通过了安全扫描、双模式和 WCAG AA 对比度校验。`,
+    );
     return lines.join('\n');
   }
+
+  const primaryAuthor = matched[0]?.authorObj;
+  const authorMention = primaryAuthor?.github
+    ? `@${primaryAuthor.github}`
+    : (primaryAuthor?.name ? escapeMd(primaryAuthor.name) : '');
+  const themeSubjectEn =
+    matched.length === 1
+      ? `**${escapeMd(matched[0].entry.display_name)}**`
+      : `these ${matched.length} themes`;
+  const themeSubjectZh =
+    matched.length === 1
+      ? `**${escapeMd(matched[0].entry.display_name_zh || matched[0].entry.display_name)}**`
+      : `这 ${matched.length} 套主题`;
 
   const lines = [
     '<!-- antigravity-theme-pr-preview -->',
     '### 🎨 Antigravity Theme PR Review Card',
     '',
+    `Thanks for sharing ${themeSubjectEn}${authorMention ? `, ${authorMention}` : ''}! All automated checks passed (light & dark modes, security scan, and WCAG AA contrast). Once merged, CI will package \`.agtheme\` and publish it to the gallery and Studio.`,
+    '',
+    `感谢${authorMention ? ` ${authorMention} ` : ''}贡献 ${themeSubjectZh}！自动校验已经全部通过（明暗双模式、安全扫描和 WCAG AA 对比度都没问题），合入后会自动打包上线到画廊和 Studio。`,
+    '',
   ];
   if (guardMarkdown) {
     lines.push(guardMarkdown.trim(), '');
   }
-  lines.push('All automated checks passed (pure theme pack, Light & Dark modes, WCAG AA contrast). Merging will build `.agtheme` and publish to the gallery & Studio. / 自动校验通过，合并后将自动打包上线。', '');
 
   for (const p of matched) {
     const { entry, variantDocs, authorObj, identity, manifest } = p;
@@ -460,9 +593,27 @@ export function buildPrPreviewMarkdown(parsedPacks, changedFiles, options = {}) 
       );
     }
     lines.push('');
+
+    const suggestions = collectThemeSuggestions(p);
+    if (suggestions.en.length > 0) {
+      lines.push(
+        '#### Optional ideas for future updates (no action needed to merge)',
+        '',
+        'Everything here already meets the repo requirements. Just a few small ideas if you ever feel like tweaking it later:',
+        '',
+        ...suggestions.en.map((tip) => `- ${tip}`),
+        '',
+        '#### 可选优化建议（不影响合入，完全不强求）',
+        '',
+        '现有内容已经完全符合仓库规范了。后面有空想继续打磨的话，可以顺手参考这几点：',
+        '',
+        ...suggestions.zh.map((tip) => `- ${tip}`),
+        '',
+      );
+    }
   }
 
-  lines.push('---', '**Maintainer quick check / 维护者速审**: Visual quality & copyright look good → Approve & Merge.');
+  lines.push('---', 'Maintainer check / 维护者确认：视觉效果和版权没问题即可直接合入。');
   return lines.join('\n');
 }
 

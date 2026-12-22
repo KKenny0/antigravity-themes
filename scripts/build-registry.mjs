@@ -1136,12 +1136,14 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
     let variantHomeSrc = '';
     let variantRendering = 'auto';
     let variantHasWP = false;
+    const wallpaperFiles = [];
     for (const slot of ['home', 'chat', 'chatColumn']) {
       if (wp[slot]?.src) {
         const valid = validateWallpaper(packDir, wp[slot].src, errors);
         if (valid) {
           variantHasWP = true;
           hasWallpaper = true;
+          wallpaperFiles.push({ slot, src: valid.normalized, ext: valid.ext, size: valid.size });
           if (slot === 'home' && !variantHomeSrc) {
             variantHomeSrc = valid.normalized;
             variantRendering = wp[slot].rendering === 'pixelated' ? 'pixelated' : 'auto';
@@ -1178,7 +1180,7 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
     }
 
     const scopedId = makeScopedVariantId(rawVariantId, identity.fingerprint);
-    variantDocs.push({ fileName, doc, rawVariantId, scopedId, mode, label });
+    variantDocs.push({ fileName, doc, rawVariantId, scopedId, mode, label, wallpaperFiles });
     variants.push({
       id: scopedId,
       label,
