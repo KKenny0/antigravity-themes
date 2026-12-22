@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T01:51:57.267Z",
+  "generated_at": "2026-12-22T04:48:13.697Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,8 +16,8 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 12,
-      "downloads": 46,
-      "score": 1546,
+      "downloads": 48,
+      "score": 1548,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -43,8 +43,8 @@
       "url": "https://github.com/msynannan",
       "avatar_url": "https://avatars.githubusercontent.com/msynannan?s=64",
       "theme_count": 1,
-      "downloads": 4,
-      "score": 129,
+      "downloads": 6,
+      "score": 131,
       "themes": [
         "forest-calico-c9be0801"
       ]
@@ -1121,7 +1121,7 @@
       "archive_path": "dist/forest-calico-c9be0801.agtheme",
       "sha256": "ad96a507d8f7894a3ef6d6cd0dec0ccc65d1b79c77a03ea885d832cfd29665b2",
       "size_bytes": 288261,
-      "downloads": 4,
+      "downloads": 6,
       "variants": [
         {
           "id": "forest-calico-dark-c9be0801",
@@ -1215,7 +1215,7 @@
       "archive_path": "dist/shiba-on-duty-24370ed5.agtheme",
       "sha256": "0db574d72555a5dd399daca5c61a07bf51fee4c7bfca63cf248c89caf0f3e6b3",
       "size_bytes": 9898,
-      "downloads": 0,
+      "downloads": 2,
       "variants": [
         {
           "id": "shiba-on-duty-dark-24370ed5",

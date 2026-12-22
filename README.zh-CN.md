@@ -108,9 +108,9 @@ node scripts/build-registry.mjs --check
 | :---: | :--- | ---: |
 | 1 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 13 |
 | 2 | [樱雪和纸](dist/sakura-washi-ca7795f4.agtheme) | 7 |
-| 3 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 5 |
-| 4 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
-| 5 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 4 |
+| 3 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 6 |
+| 4 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 5 |
+| 5 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
 <!-- AUTO:HOT_ZH:END -->
 
 <a name="创作者贡献墙与排行榜"></a>
@@ -120,13 +120,13 @@ node scripts/build-registry.mjs --check
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 129 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 131 分</sub></td>
   </tr>
 </table>
 
 | 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 4 | 129 | `forest-calico` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 6 | 131 | `forest-calico` |
 
 ### 维护者
 
