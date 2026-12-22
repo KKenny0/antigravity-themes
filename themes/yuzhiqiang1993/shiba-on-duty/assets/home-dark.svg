@@ -1,49 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#14111b"/>
-      <stop offset="55%" stop-color="#1e1826"/>
-      <stop offset="100%" stop-color="#2a202c"/>
+      <stop offset="0%" stop-color="#1e1a17"/>
+      <stop offset="55%" stop-color="#25201c"/>
+      <stop offset="100%" stop-color="#2c2520"/>
     </linearGradient>
     <radialGradient id="lantern" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffb85c" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#ffb85c" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d89d5e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#d89d5e" stop-opacity="0"/>
     </radialGradient>
     <style>
-      .twinkle { animation: tw 3.6s ease-in-out infinite; }
-      .twinkle2 { animation: tw 4.8s ease-in-out 1.4s infinite; }
-      @keyframes tw { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.25; } }
+      .twinkle { animation: tw 4.2s ease-in-out infinite; }
+      .twinkle2 { animation: tw 5.4s ease-in-out 1.6s infinite; }
+      @keyframes tw { 0%, 100% { opacity: 0.68; } 50% { opacity: 0.22; } }
+      @media (prefers-reduced-motion: reduce) {
+        .twinkle, .twinkle2 { animation: none; }
+      }
     </style>
   </defs>
   <rect width="1280" height="720" fill="url(#nightSky)"/>
-  <!-- Pixel moon -->
-  <rect x="1020" y="96" width="56" height="56" fill="#ffe6a8" opacity="0.9"/>
-  <rect x="1036" y="96" width="40" height="40" fill="#181421"/>
-  <!-- Twinkling pixel stars -->
-  <g class="twinkle" fill="#ffe9b3">
-    <rect x="160" y="92" width="6" height="6"/>
-    <rect x="340" y="148" width="8" height="8"/>
-    <rect x="610" y="84" width="6" height="6"/>
-    <rect x="860" y="132" width="8" height="8"/>
+  <!-- Soft warm crescent moon -->
+  <circle cx="1048" cy="124" r="28" fill="#e6cfa4" opacity="0.72"/>
+  <circle cx="1060" cy="118" r="24" fill="#211c19"/>
+  <!-- Gentle warm stars -->
+  <g class="twinkle" fill="#e6d3b3">
+    <circle cx="164" cy="96" r="2.6"/>
+    <circle cx="344" cy="152" r="3.2"/>
+    <circle cx="614" cy="88" r="2.5"/>
+    <circle cx="864" cy="136" r="3.0"/>
   </g>
-  <g class="twinkle2" fill="#f7c873">
-    <rect x="240" y="210" width="6" height="6"/>
-    <rect x="490" y="120" width="6" height="6"/>
-    <rect x="750" y="190" width="6" height="6"/>
-    <rect x="1150" y="184" width="6" height="6"/>
+  <g class="twinkle2" fill="#d8b582">
+    <circle cx="244" cy="214" r="2.4"/>
+    <circle cx="494" cy="124" r="2.4"/>
+    <circle cx="754" cy="194" r="2.6"/>
+    <circle cx="1154" cy="188" r="2.4"/>
   </g>
-  <!-- Distant hills -->
-  <rect x="0" y="510" width="1280" height="210" fill="#231b26"/>
-  <rect x="90" y="478" width="340" height="32" fill="#2b212d"/>
-  <rect x="780" y="470" width="420" height="40" fill="#2b212d"/>
-  <!-- Night porch -->
-  <rect x="0" y="584" width="1280" height="16" fill="#3a2a24"/>
-  <rect x="0" y="600" width="1280" height="120" fill="#2d211d"/>
-  <!-- Warm lantern glow around Shiba house -->
-  <circle cx="1092" cy="544" r="150" fill="url(#lantern)"/>
-  <rect x="1032" y="508" width="120" height="76" fill="#5b3a29"/>
-  <rect x="1020" y="492" width="144" height="20" fill="#823b24"/>
-  <rect x="1040" y="476" width="104" height="16" fill="#823b24"/>
-  <rect x="1068" y="536" width="48" height="48" fill="#ffb85c" opacity="0.82"/>
-  <rect x="1076" y="544" width="32" height="32" fill="#ffe5a3" opacity="0.9"/>
+  <!-- Warm charcoal distant hills -->
+  <path d="M 0 522 Q 240 468 480 516 T 980 496 T 1280 520 L 1280 720 L 0 720 Z" fill="#2b2420"/>
+  <path d="M 0 556 Q 340 514 680 550 T 1280 544 L 1280 720 L 0 720 Z" fill="#322a24"/>
+  <!-- Warm timber night porch -->
+  <rect x="0" y="588" width="1280" height="14" fill="#3d322b"/>
+  <rect x="0" y="602" width="1280" height="118" fill="#302721"/>
+  <!-- Muted cozy amber lantern glow around Shiba house -->
+  <circle cx="1092" cy="548" r="145" fill="url(#lantern)"/>
+  <rect x="1034" y="514" width="116" height="74" rx="4" fill="#4f3b2e"/>
+  <path d="M 1018 516 L 1092 474 L 1166 516 Z" fill="#734530"/>
+  <rect x="1068" y="542" width="48" height="46" rx="10" fill="#c98e4e" opacity="0.62"/>
+  <rect x="1076" y="550" width="32" height="32" rx="6" fill="#e6c387" opacity="0.7"/>
 </svg>

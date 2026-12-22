@@ -2,7 +2,7 @@
   "name": "shiba-on-duty",
   "displayName": "Shiba on Duty",
   "description": "Warm sunlit porch by day, lantern-lit night yard after dark—with a lively Shiba Inu trotting, scratching, and napping along your composer bar.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
@@ -30,7 +30,7 @@
     "version": 1,
     "name": "Shiba on Duty",
     "sprite": "assets/shiba.png",
-    "sheetLayout": "single-4x8",
+    "sheetLayout": "single-5x8",
     "rendering": "auto",
     "displaySize": 48,
     "narrowSize": 38,
@@ -38,16 +38,16 @@
     "groundOffsetY": 9,
     "palette": {
       "light": {
-        "water": "#d9772a",
-        "glint": "#a84c14",
-        "paper": "#fff9ed",
-        "ink": "#2e2016"
+        "water": "#ba7b48",
+        "glint": "#9c562c",
+        "paper": "#f2eadc",
+        "ink": "#4c3d31"
       },
       "dark": {
-        "water": "#f5a552",
-        "glint": "#ffd46b",
-        "paper": "#251f2c",
-        "ink": "#f8efe2"
+        "water": "#cf925c",
+        "glint": "#dfb578",
+        "paper": "#2b2521",
+        "ink": "#d6c9b8"
       }
     },
     "effects": {
@@ -69,7 +69,7 @@
         "compacting": "抖抖毛，理下记忆…",
         "switching": "换个新碗吃饭…",
         "switched": "换好啦，继续冲…",
-        "toolFallback": "刨坑调工具中…",
+        "toolFallback": "嗅探调工具中…",
         "working": "认真搬砖中…",
         "retrying": "甩甩头再来一遍…",
         "errQuota": "狗粮见底啦",
@@ -93,7 +93,7 @@
         "compacting": "Shaking off context…",
         "switching": "Swapping bowls…",
         "switched": "Ready, back at it…",
-        "toolFallback": "Digging into a tool…",
+        "toolFallback": "Sniffing out a tool…",
         "working": "Hard at work…",
         "retrying": "Shake it off, retry…",
         "errQuota": "Out of kibble",

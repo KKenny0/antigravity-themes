@@ -1,59 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f8eed9"/>
-      <stop offset="55%" stop-color="#fdf6e7"/>
-      <stop offset="100%" stop-color="#f3e2c4"/>
+      <stop offset="0%" stop-color="#e9decb"/>
+      <stop offset="55%" stop-color="#efe6d7"/>
+      <stop offset="100%" stop-color="#e5d7c1"/>
     </linearGradient>
-    <linearGradient id="sunGlow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ffcf70" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#ffcf70" stop-opacity="0"/>
-    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8be7d" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e8be7d" stop-opacity="0"/>
+    </radialGradient>
     <style>
-      .cloud-a { animation: driftA 28s linear infinite; }
-      .cloud-b { animation: driftB 36s linear infinite; }
-      @keyframes driftA { 0% { transform: translateX(0px); } 50% { transform: translateX(36px); } 100% { transform: translateX(0px); } }
-      @keyframes driftB { 0% { transform: translateX(0px); } 50% { transform: translateX(-28px); } 100% { transform: translateX(0px); } }
+      .cloud-a { animation: driftA 30s linear infinite; }
+      .cloud-b { animation: driftB 38s linear infinite; }
+      @keyframes driftA { 0% { transform: translateX(0px); } 50% { transform: translateX(30px); } 100% { transform: translateX(0px); } }
+      @keyframes driftB { 0% { transform: translateX(0px); } 50% { transform: translateX(-24px); } 100% { transform: translateX(0px); } }
+      @media (prefers-reduced-motion: reduce) {
+        .cloud-a, .cloud-b { animation: none; }
+      }
     </style>
   </defs>
   <rect width="1280" height="720" fill="url(#sky)"/>
-  <circle cx="1040" cy="140" r="140" fill="url(#sunGlow)"/>
-  <rect x="1008" y="108" width="64" height="64" fill="#ffd98a" opacity="0.72"/>
-  <rect x="1016" y="116" width="48" height="48" fill="#fff2cc" opacity="0.85"/>
-  <g class="cloud-a" fill="#ffffff" opacity="0.85">
-    <rect x="140" y="96" width="120" height="20"/>
-    <rect x="164" y="76" width="72" height="20"/>
-    <rect x="184" y="64" width="32" height="12"/>
+  <circle cx="1040" cy="148" r="148" fill="url(#sunGlow)"/>
+  <circle cx="1040" cy="148" r="34" fill="#efd09a" opacity="0.62"/>
+  <circle cx="1040" cy="148" r="24" fill="#f6e4be" opacity="0.72"/>
+  <g class="cloud-a" fill="#f6efe2" opacity="0.72">
+    <rect x="140" y="96" width="124" height="22" rx="11"/>
+    <rect x="164" y="78" width="76" height="22" rx="11"/>
+    <rect x="184" y="66" width="38" height="16" rx="8"/>
   </g>
-  <g class="cloud-b" fill="#ffffff" opacity="0.75">
-    <rect x="740" y="128" width="144" height="20"/>
-    <rect x="768" y="108" width="88" height="20"/>
+  <g class="cloud-b" fill="#f6efe2" opacity="0.62">
+    <rect x="740" y="130" width="146" height="22" rx="11"/>
+    <rect x="768" y="112" width="90" height="22" rx="11"/>
   </g>
-  <!-- Distant warm hills -->
-  <rect x="0" y="510" width="1280" height="210" fill="#e9d2aa"/>
-  <rect x="80" y="478" width="340" height="32" fill="#e2c596"/>
-  <rect x="140" y="454" width="220" height="24" fill="#e2c596"/>
-  <rect x="760" y="470" width="420" height="40" fill="#e2c596"/>
-  <rect x="840" y="446" width="260" height="24" fill="#e2c596"/>
-  <!-- Wooden porch / tatami engawa foreground -->
-  <rect x="0" y="584" width="1280" height="16" fill="#c9965c"/>
-  <rect x="0" y="600" width="1280" height="120" fill="#dcb17b"/>
-  <rect x="0" y="628" width="1280" height="4" fill="#c9965c" opacity="0.5"/>
-  <rect x="0" y="668" width="1280" height="4" fill="#c9965c" opacity="0.5"/>
-  <!-- Little pixel Shiba house silhouette on right -->
-  <rect x="1032" y="508" width="120" height="76" fill="#d99755"/>
-  <rect x="1020" y="492" width="144" height="20" fill="#b4532a"/>
-  <rect x="1040" y="476" width="104" height="16" fill="#b4532a"/>
-  <rect x="1068" y="536" width="48" height="48" fill="#5e3720"/>
-  <!-- Cute pixel paw prints on porch -->
-  <g fill="#b8844c" opacity="0.45">
-    <rect x="220" y="636" width="12" height="10"/>
-    <rect x="216" y="628" width="6" height="6"/>
-    <rect x="226" y="626" width="6" height="6"/>
-    <rect x="234" y="630" width="6" height="6"/>
-    <rect x="280" y="654" width="12" height="10"/>
-    <rect x="276" y="646" width="6" height="6"/>
-    <rect x="286" y="644" width="6" height="6"/>
-    <rect x="294" y="648" width="6" height="6"/>
+  <!-- Soft distant warm hills -->
+  <path d="M 0 520 Q 220 458 460 512 T 960 492 T 1280 518 L 1280 720 L 0 720 Z" fill="#dfd0b8" opacity="0.82"/>
+  <path d="M 0 554 Q 320 508 660 546 T 1280 540 L 1280 720 L 0 720 Z" fill="#d7c4a8" opacity="0.88"/>
+  <!-- Muted warm wooden porch foreground -->
+  <rect x="0" y="588" width="1280" height="14" fill="#c19e74" opacity="0.85"/>
+  <rect x="0" y="602" width="1280" height="118" fill="#d3b48c" opacity="0.88"/>
+  <rect x="0" y="632" width="1280" height="3" fill="#b7946a" opacity="0.4"/>
+  <rect x="0" y="672" width="1280" height="3" fill="#b7946a" opacity="0.4"/>
+  <!-- Soft Shiba wooden house silhouette on right -->
+  <rect x="1034" y="514" width="116" height="74" rx="4" fill="#c99564" opacity="0.9"/>
+  <path d="M 1018 516 L 1092 474 L 1166 516 Z" fill="#a86342" opacity="0.92"/>
+  <rect x="1068" y="542" width="48" height="46" rx="10" fill="#6b4a36" opacity="0.86"/>
+  <!-- Subtle paw prints on wooden porch -->
+  <g fill="#a68158" opacity="0.32">
+    <ellipse cx="228" cy="642" rx="7" ry="6"/>
+    <circle cx="218" cy="632" r="3"/>
+    <circle cx="228" cy="629" r="3"/>
+    <circle cx="238" cy="633" r="3"/>
+    <ellipse cx="288" cy="660" rx="7" ry="6"/>
+    <circle cx="278" cy="650" r="3"/>
+    <circle cx="288" cy="647" r="3"/>
+    <circle cx="298" cy="651" r="3"/>
   </g>
 </svg>
