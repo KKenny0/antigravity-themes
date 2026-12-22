@@ -156,11 +156,12 @@ themes/<github-handle>/<theme-slug>/
 Themes can optionally ship an interactive pixel-art or illustrated companion that patrols above the Antigravity App composer bar via Antigravity Studio's Composer HUD — **zero JavaScript required**. See [`docs/COMPOSER_PET_SPEC.en.md`](docs/COMPOSER_PET_SPEC.en.md) ([中文版](docs/COMPOSER_PET_SPEC.md)) and the reference pack `themes/yuzhiqiang1993/antigravity-studio/` for the full grid map and templates.
 
 - **Minimal setup**: add `"composerPet": { "version": 1, "sprite": "assets/pet.png" }` to `plugin.json`.
-- **Sprite sheets**: `.png` or `.webp` only (`<= 128 KiB`, max `1024x1024`, square frames `>= 16px`, magic bytes verified):
-  - `single-4x8` (`width:height = 2:1`, e.g., `512x256`): 4 rows × 8 cols (`Row 0` idle/typing, `Row 1` walk/reply, `Row 2` tool/wave, `Row 3` col 0 sleep, col 1 error, cols 2..7 thinking 6-frame loop with 1→2→3 dots above the head).
-  - `dual-8x8` (`width:height = 1:1`, e.g., `512x512`): Rows 0..3 light mode, Rows 4..7 dark mode.
-  - Or supply separate `spriteLight` and `spriteDark` (each 4×8).
-- **Optional customization**: `rendering` (`"pixelated"` | `"auto"`), `facing` (`"left"` | `"right"`), `displaySize` (`28..56`), `narrowSize` (`24..48`), `groundOffsetY` (`-10..20`), `palette.{light,dark}.{water,glint,paper,ink}` (opaque hex), `effects.{ripple,bubbles,subagentSquad}`, and plain-text bilingual `captions` (`en` / `zh-CN`, each `<= 28` chars).
+- **Sprite sheets**: `.png` or `.webp` only (`<= 160 KiB`, max `1024x1024`, square frames `>= 16px`, magic bytes verified):
+  - `single-4x8` (`width:height = 2:1`, e.g., `512x256` / `1024x512`): 4 rows × 8 cols (`Row 0` idle/typing, `Row 1` walk/reply, `Row 2` tool/wave, `Row 3` col 0 sleep, col 1 error, cols 2..7 thinking 6-frame loop with 1→2→3 dots above the head).
+  - `single-5x8` (`width:height = 8:5`, e.g., `512x320` / `1024x640`): adds optional `Row 4` dedicated to stationary `waitConfirm` so tool-work and wait-confirm use completely distinct animations.
+  - `dual-8x8` (`1:1`, e.g., `512x512`) or `dual-10x8` (`4:5`, e.g., `512x640`): first half light mode, second half dark mode.
+  - Or supply separate `spriteLight` and `spriteDark` (each 4×8 or 5×8).
+- **Optional customization**: `rendering` (`"pixelated"` | `"auto"`), `facing` (`"left"` | `"right"`), `displaySize` (`28..64`; `44..50` for pets, `52..58` for chibi humanoids), `narrowSize` (`24..52`), `groundOffsetY` (`-10..20`), `palette.{light,dark}.{water,glint,paper,ink}` (opaque hex), `effects.{ripple,bubbles,subagentSquad}`, and plain-text bilingual `captions` (`en` / `zh-CN`, each `<= 28` chars). Custom sprites use gentle breathing in `sleep` (no vertical squash) and grounded motion in `Row 4` `waitConfirm`.
 
 ### 3.6 Pre-PR Checklist & Prohibitions
 

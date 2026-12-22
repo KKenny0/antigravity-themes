@@ -55,7 +55,7 @@ const MAX_MANIFEST_BYTES = 32 * 1024;
 const MAX_THEME_JSON_BYTES = 64 * 1024;
 const MAX_SVG_BYTES = 512 * 1024;
 const MAX_RASTER_BYTES = 4 * 1024 * 1024;
-const MAX_PET_SPRITE_BYTES = 128 * 1024;
+const MAX_PET_SPRITE_BYTES = 160 * 1024;
 const MAX_PET_SPRITE_DIM = 1024;
 const PET_SPRITE_COLS = 8;
 const PET_MIN_FRAME_SIZE = 16;
@@ -485,12 +485,26 @@ function validatePetSpriteFile(packDir, relSrc, expectedLayout, fieldLabel, erro
     errors.push(`${fieldLabel}: expected single-4x8 height ${frame * 4}px (4 rows x ${frame}px), got ${h}px`);
     return false;
   }
+  if (expectedLayout === 'single-5x8' && h !== frame * 5) {
+    errors.push(`${fieldLabel}: expected single-5x8 height ${frame * 5}px (5 rows x ${frame}px), got ${h}px`);
+    return false;
+  }
   if (expectedLayout === 'dual-8x8' && h !== frame * 8) {
     errors.push(`${fieldLabel}: expected dual-8x8 height ${frame * 8}px (8 rows x ${frame}px), got ${h}px`);
     return false;
   }
-  if (!expectedLayout && h !== frame * 4 && h !== frame * 8) {
-    errors.push(`${fieldLabel}: sprite ${w}x${h} does not match 4x8 (${frame * 4}px) or 8x8 (${frame * 8}px) grid`);
+  if (expectedLayout === 'dual-10x8' && h !== frame * 10) {
+    errors.push(`${fieldLabel}: expected dual-10x8 height ${frame * 10}px (10 rows x ${frame}px), got ${h}px`);
+    return false;
+  }
+  if (expectedLayout === 'single' && h !== frame * 4 && h !== frame * 5) {
+    errors.push(`${fieldLabel}: sprite ${w}x${h} does not match 4x8 (${frame * 4}px) or 5x8 (${frame * 5}px) grid`);
+    return false;
+  }
+  if (!expectedLayout && h !== frame * 4 && h !== frame * 5 && h !== frame * 8 && h !== frame * 10) {
+    errors.push(
+      `${fieldLabel}: sprite ${w}x${h} does not match 4x8 (${frame * 4}px), 5x8 (${frame * 5}px), 8x8 (${frame * 8}px), or 10x8 (${frame * 10}px) grid`,
+    );
     return false;
   }
   return true;
@@ -511,8 +525,8 @@ function validateComposerPet(packDir, rawPet, errors) {
     }
   }
   const layout = rawPet.sheetLayout === undefined ? '' : String(rawPet.sheetLayout).trim().toLowerCase();
-  if (layout && layout !== 'single-4x8' && layout !== 'dual-8x8') {
-    errors.push(`composerPet.sheetLayout must be "single-4x8" or "dual-8x8" (got "${rawPet.sheetLayout}")`);
+  if (layout && !['single-4x8', 'single-5x8', 'dual-8x8', 'dual-10x8'].includes(layout)) {
+    errors.push(`composerPet.sheetLayout must be "single-4x8", "single-5x8", "dual-8x8", or "dual-10x8" (got "${rawPet.sheetLayout}")`);
   }
   const hasSprite = typeof rawPet.sprite === 'string' && rawPet.sprite.trim() !== '';
   const hasLight = typeof rawPet.spriteLight === 'string' && rawPet.spriteLight.trim() !== '';
@@ -520,9 +534,10 @@ function validateComposerPet(packDir, rawPet, errors) {
   if (!hasSprite && !hasLight && !hasDark) {
     errors.push('composerPet must specify at least one of sprite, spriteLight, or spriteDark');
   }
+  const singleExpect = layout === 'single-4x8' || layout === 'single-5x8' ? layout : 'single';
   if (hasSprite) validatePetSpriteFile(packDir, rawPet.sprite, layout, 'composerPet.sprite', errors);
-  if (hasLight) validatePetSpriteFile(packDir, rawPet.spriteLight, 'single-4x8', 'composerPet.spriteLight', errors);
-  if (hasDark) validatePetSpriteFile(packDir, rawPet.spriteDark, 'single-4x8', 'composerPet.spriteDark', errors);
+  if (hasLight) validatePetSpriteFile(packDir, rawPet.spriteLight, singleExpect, 'composerPet.spriteLight', errors);
+  if (hasDark) validatePetSpriteFile(packDir, rawPet.spriteDark, singleExpect, 'composerPet.spriteDark', errors);
 
   if (rawPet.rendering !== undefined && !['pixelated', 'auto'].includes(String(rawPet.rendering).toLowerCase())) {
     errors.push(`composerPet.rendering must be "pixelated" or "auto" (got "${rawPet.rendering}")`);
@@ -536,8 +551,8 @@ function validateComposerPet(packDir, rawPet, errors) {
       errors.push(`composerPet.${field} must be an integer in ${lo}..${hi} (got ${JSON.stringify(rawPet[field])})`);
     }
   };
-  checkIntRange('displaySize', 28, 56);
-  checkIntRange('narrowSize', 24, 48);
+  checkIntRange('displaySize', 28, 64);
+  checkIntRange('narrowSize', 24, 52);
   checkIntRange('groundOffsetY', -10, 20);
 
   if (rawPet.palette !== undefined) {

@@ -98,10 +98,10 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 | `sprite` | `string` | One of 3 | `""` | Relative path under `assets/` (`.png` or `.webp`) |
 | `spriteLight` | `string` | One of 3 | `""` | Light-only 4×8 sprite (takes precedence over `sprite`) |
 | `spriteDark` | `string` | One of 3 | `""` | Dark-only 4×8 sprite (takes precedence over `sprite`) |
-| `sheetLayout` | `string` | No | Auto | `"single-4x8"` or `"dual-8x8"` (for `sprite`) |
+| `sheetLayout` | `string` | No | Auto | `"single-4x8"`, `"single-5x8"` (dedicated Row 4 for `waitConfirm`), `"dual-8x8"`, or `"dual-10x8"` |
 | `rendering` | `string` | No | `"pixelated"` | `"pixelated"` (crisp pixel art) or `"auto"` (smooth illustration) |
-| `displaySize` | `number` | No | `44` | Display CSS px (`28..56`) |
-| `narrowSize` | `number` | No | `36` | Narrow composer (`<= 420px`) CSS px (`24..48`) |
+| `displaySize` | `number` | No | `44` | Display CSS px (`28..64`; recommended `44..50` for pets, `52..58` for 2–2.5-head chibi humanoids) |
+| `narrowSize` | `number` | No | `36` | Narrow composer (`<= 420px`) CSS px (`24..52`; recommended `40..46` for humanoids) |
 | `facing` | `string` | No | `"left"` | `"left"` or `"right"` |
 | `groundOffsetY` | `number` | No | `9` | Vertical offset percentage (`-10..20`) |
 | `palette.{light,dark}` | `object` | No | Studio blue | 4 opaque hex colors (`#rgb`/`#rrggbb`): `water`, `glint`, `paper`, `ink` |
@@ -127,7 +127,7 @@ All keys under `captions.en` and `captions["zh-CN"]` are optional. Braces mark p
 ## 5. Security & CI Limits
 
 1. **Zero script / plain text only**: `captions` render via `textContent`; control characters are rejected and each caption must be `<= 28` chars.
-2. **Format & magic bytes**: `.png` or `.webp` only (`<= 128 KiB`, width & height `<= 1024 px`), magic bytes must match extension, and dimensions must divide cleanly into square frames (`>= 16px`).
+2. **Format & magic bytes**: `.png` or `.webp` only (`<= 160 KiB`, width & height `<= 1024 px`), magic bytes must match extension, and dimensions must divide cleanly into square frames (`>= 16px`, 4/5/8/10 rows × 8 cols). State transitions and turnarounds automatically play subtle squash-and-stretch spring transitions in the engine (disabled when `prefers-reduced-motion` is on).
 3. **Path confinement**: Relative paths under `assets/` only (no `..`, absolute paths, URLs, or symlinks).
 4. **Validate locally**: Run `node scripts/build-registry.mjs --check`. Reference samples: [`themes/yuzhiqiang1993/antigravity-studio/`](../themes/yuzhiqiang1993/antigravity-studio/) and [`themes/yuzhiqiang1993/shiba-on-duty/`](../themes/yuzhiqiang1993/shiba-on-duty/).
 

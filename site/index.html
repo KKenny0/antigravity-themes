@@ -2068,11 +2068,12 @@
         return;
       }
       const layout = String(pet.sheetLayout || '').toLowerCase();
-      const isDual = !pet.spriteLight && !pet.spriteDark && layout === 'dual-8x8';
+      const isDual = !pet.spriteLight && !pet.spriteDark && (layout === 'dual-8x8' || layout === 'dual-10x8');
+      const rowsPerMode = (layout === 'single-5x8' || layout === 'dual-10x8') ? 5 : 4;
       const size = Number(pet.displaySize) || 44;
       const cols = 8;
-      const rows = isDual ? 8 : 4;
-      const rowIndex = isDual && mode === 'dark' ? 5 : 1;
+      const rows = isDual ? rowsPerMode * 2 : rowsPerMode;
+      const rowIndex = isDual && mode === 'dark' ? rowsPerMode + 1 : 1;
       const sheetW = size * cols;
       const sheetH = size * rows;
       const offsetY = -(rowIndex * size);
@@ -2098,16 +2099,19 @@
         </div>
       `;
 
-      // Auto-detect dual-8x8 when sheetLayout was omitted
-      if (!layout && !pet.spriteLight && !pet.spriteDark) {
-        const img = stageEl.querySelector('.pet-sprite-sheet');
-        img.addEventListener('load', () => {
-          if (img.naturalWidth > 0 && img.naturalWidth === img.naturalHeight) {
-            img.style.height = `${size * 8}px`;
-            img.style.marginTop = `${-(mode === 'dark' ? 5 : 1) * size}px`;
-          }
-        }, { once: true });
-      }
+      // Auto-detect 4x8 / 5x8 / 8x8 / 10x8 from actual sprite dimensions
+      const img = stageEl.querySelector('.pet-sprite-sheet');
+      img.addEventListener('load', () => {
+        if (img.naturalWidth <= 0) return;
+        const frame = img.naturalWidth / 8;
+        if (frame <= 0) return;
+        const totalRows = Math.round(img.naturalHeight / frame);
+        if (![4, 5, 8, 10].includes(totalRows)) return;
+        const detectedDual = !pet.spriteLight && !pet.spriteDark && totalRows >= 8;
+        const rpm = detectedDual ? totalRows / 2 : totalRows;
+        img.style.height = `${size * totalRows}px`;
+        img.style.marginTop = `${-(detectedDual && mode === 'dark' ? rpm + 1 : 1) * size}px`;
+      }, { once: true });
     }
 
     function applyPreviewPalette(frame, seeds, mode) {

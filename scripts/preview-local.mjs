@@ -511,7 +511,7 @@ function renderHtml(initialPack) {
     .pet-track {
       position: relative;
       width: 100%;
-      height: 82px;
+      height: 92px;
       pointer-events: none;
       overflow: visible;
     }
@@ -523,6 +523,48 @@ function renderHtml(initialPack) {
       flex-direction: column;
       align-items: center;
       will-change: transform;
+    }
+    .pet-body {
+      position: relative;
+      transform-origin: 50% 92%;
+      will-change: transform;
+    }
+    .pet-body[data-trans='wake']  { animation: petTransWake .28s cubic-bezier(.22,1,.36,1); }
+    .pet-body[data-trans='sleep'] { animation: petTransSleep .26s cubic-bezier(.22,1,.36,1); }
+    .pet-body[data-trans='wait']  { animation: petTransWait .26s cubic-bezier(.22,1,.36,1); }
+    .pet-body[data-trans='boost'] { animation: petTransBoost .22s cubic-bezier(.22,1,.36,1); }
+    .pet-body[data-trans='turn']  { animation: petTransTurn .2s cubic-bezier(.22,1,.36,1); }
+    .pet-body[data-trans='shift'] { animation: petTransShift .21s cubic-bezier(.22,1,.36,1); }
+    @keyframes petTransWake {
+      0%   { transform: scale(1.1, .84); }
+      45%  { transform: translateY(-4.5px) scale(.93, 1.09); }
+      78%  { transform: translateY(.5px) scale(1.03, .97); }
+      100% { transform: none; }
+    }
+    @keyframes petTransSleep {
+      0%   { transform: translateY(-2px) scale(.96, 1.05); }
+      55%  { transform: translateY(1.5px) scale(1.08, .88); }
+      100% { transform: none; }
+    }
+    @keyframes petTransWait {
+      0%   { transform: scale(1.07, .91); }
+      42%  { transform: translateY(-5px) scale(.94, 1.08); }
+      100% { transform: none; }
+    }
+    @keyframes petTransBoost {
+      0%   { transform: scale(1.09, .88); }
+      50%  { transform: translateY(-3px) scale(.96, 1.06); }
+      100% { transform: none; }
+    }
+    @keyframes petTransTurn {
+      0%   { transform: scale(.9, 1.06); }
+      55%  { transform: translateY(-1.5px) scale(1.04, .96); }
+      100% { transform: none; }
+    }
+    @keyframes petTransShift {
+      0%   { transform: scale(1.05, .93); }
+      52%  { transform: translateY(-2.5px) scale(.97, 1.04); }
+      100% { transform: none; }
     }
     .pet-bubble {
       position: absolute;
@@ -899,8 +941,8 @@ function renderHtml(initialPack) {
           <button class="btn btn-sm" id="btnResetTune">重置为配置值</button>
         </div>
         <div class="ctrl-row">
-          <div class="ctrl-label"><span>displaySize</span><strong id="valDisplaySize">48 px</strong></div>
-          <input type="range" id="rngDisplaySize" min="28" max="56" step="1" value="48"/>
+          <div class="ctrl-label"><span>displaySize（宠物 44~50 / 人形 52~58）</span><strong id="valDisplaySize">48 px</strong></div>
+          <input type="range" id="rngDisplaySize" min="28" max="64" step="1" value="48"/>
         </div>
         <div class="ctrl-row">
           <div class="ctrl-label"><span>groundOffsetY</span><strong id="valGroundY">9 %</strong></div>
@@ -957,14 +999,14 @@ function renderHtml(initialPack) {
   <script>
     const INITIAL_PACK = ${safeInitial};
     const STATES = [
-      { id: 'sleep',       row: 3, cols: [0],             fps: 1,   move: 0,    captionKey: 'sleep',        zh: '休眠休息',   en: 'Sleep',        sub: 'Row 3 · Col 0' },
-      { id: 'typing',      row: 0, cols: [0,1,2,3,4,5,6,7], fps: 6.5, move: 0,  captionKey: 'typing',       zh: '待机 / 打字', en: 'Idle/Typing',  sub: 'Row 0 · 8帧' },
-      { id: 'thinking',    row: 3, cols: [2,3,4,5,6,7],   fps: 5.0, move: 0.4,  captionKey: 'thinking',     zh: '思考慢走',   en: 'Thinking 0.4x', sub: 'Row 3 · C2..7' },
-      { id: 'replying',    row: 1, cols: [0,1,2,3,4,5,6,7], fps: 10, move: 1.45, captionKey: 'replySpeed',   zh: '常规巡游',   en: 'Cruise 1.45x', sub: 'Row 1 · 8帧' },
-      { id: 'turbo',       row: 1, cols: [0,1,2,3,4,5,6,7], fps: 15, move: 2.15, captionKey: 'replyTurbo',   zh: '飙速冲刺',   en: 'Turbo 2.15x',  sub: 'Row 1 · 发光' },
-      { id: 'working',     row: 2, cols: [0,1,2,3,4,5,6,7], fps: 6.5, move: 1.1, captionKey: 'toolFallback', zh: '工具干活',   en: 'Tool Work',    sub: 'Row 2 · 1.1x' },
-      { id: 'waitConfirm', row: 2, cols: [0,1,2,3,4,5,6,7], fps: 6.5, move: 0,  captionKey: 'waitConfirm',  zh: '等待确认',   en: 'Wait Confirm', sub: 'Row 2 · 原地' },
-      { id: 'error',       row: 3, cols: [1],             fps: 1,   move: 0,    captionKey: 'errQuota',     zh: '报错异常',   en: 'Error',        sub: 'Row 3 · Col 1' },
+      { id: 'sleep',       row: 3, cols: [0],             fps: 1.0, move: 0,    captionKey: 'sleep',        zh: '休眠休息',   en: 'Sleep',        sub: 'Row 3 · Col 0' },
+      { id: 'typing',      row: 0, cols: [0,1,2,3,4,5,6,7], fps: 5.2, move: 0,  captionKey: 'typing',       zh: '待机 / 打字', en: 'Idle/Typing',  sub: 'Row 0 · 8帧' },
+      { id: 'thinking',    row: 3, cols: [2,3,4,5,6,7],   fps: 4.0, move: 0.4,  captionKey: 'thinking',     zh: '思考慢走',   en: 'Thinking 0.4x', sub: 'Row 3 · C2..7' },
+      { id: 'replying',    row: 1, cols: [0,1,2,3,4,5,6,7], fps: 8.0, move: 1.45, captionKey: 'replySpeed',   zh: '常规巡游',   en: 'Cruise 1.45x', sub: 'Row 1 · 8帧' },
+      { id: 'turbo',       row: 1, cols: [0,1,2,3,4,5,6,7], fps: 12.0, move: 2.15, captionKey: 'replyTurbo',  zh: '飙速冲刺',   en: 'Turbo 2.15x',  sub: 'Row 1 · 发光' },
+      { id: 'working',     row: 2, cols: [0,1,2,3,4,5,6,7], fps: 6.8, move: 1.1, captionKey: 'toolFallback', zh: '工具干活',   en: 'Tool Work',    sub: 'Row 2 · 1.1x' },
+      { id: 'waitConfirm', row: 'wait', cols: [0,1,2,3,4,5,6,7], fps: 6.8, move: 0, captionKey: 'waitConfirm', zh: '等待确认', en: 'Wait Confirm', sub: 'Row 4/2 · 原地' },
+      { id: 'error',       row: 3, cols: [1],             fps: 1.0, move: 0,    captionKey: 'errQuota',     zh: '报错异常',   en: 'Error',        sub: 'Row 3 · Col 1' },
     ];
     const DEFAULT_CAPS = {
       'zh-CN': {
@@ -1001,7 +1043,7 @@ function renderHtml(initialPack) {
         squad: false,
         reduced: false,
       },
-      spriteInfo: { url: '', isDual: false, rows: 4, natW: 0, natH: 0 },
+      spriteInfo: { url: '', isDual: false, rowsPerMode: 4, rows: 4, natW: 0, natH: 0 },
       anim: {
         x: 120,
         dir: -1, // -1 moving left, +1 moving right
@@ -1009,6 +1051,7 @@ function renderHtml(initialPack) {
         frameAcc: 0,
         lastTs: 0,
         typingTimer: null,
+        transTimer: null,
         history: [],
       },
       dom: {},
@@ -1190,10 +1233,12 @@ function renderHtml(initialPack) {
       sheetCard.hidden = false;
       const spriteUrl = resolveSpriteUrl();
       const layout = String(pet.sheetLayout || '').toLowerCase();
-      const isDualExplicit = !pet.spriteLight && !pet.spriteDark && layout === 'dual-8x8';
+      const isDualExplicit = !pet.spriteLight && !pet.spriteDark && (layout === 'dual-8x8' || layout === 'dual-10x8');
+      const rpmExplicit = (layout === 'single-5x8' || layout === 'dual-10x8') ? 5 : 4;
       app.spriteInfo.url = spriteUrl;
       app.spriteInfo.isDual = isDualExplicit;
-      app.spriteInfo.rows = isDualExplicit ? 8 : 4;
+      app.spriteInfo.rowsPerMode = rpmExplicit;
+      app.spriteInfo.rows = isDualExplicit ? rpmExplicit * 2 : rpmExplicit;
 
       const pal = pet.palette?.[app.mode] || (app.mode === 'dark'
         ? { water: '#52dafa', glint: '#86f9ff', paper: '#102944', ink: '#acf4ff' }
@@ -1207,10 +1252,12 @@ function renderHtml(initialPack) {
         '<div id="petClones"></div>' +
         '<div class="pet-actor" id="petActor">' +
           '<span class="pet-bubble" id="petBubble" style="background:' + escapeHtml(pal.paper) + ';color:' + escapeHtml(pal.ink) + '"></span>' +
-          '<div class="pet-sprite-wrap" id="petSpriteWrap">' +
-            '<img id="petSpriteImg" src="' + escapeHtml(spriteUrl) + '" alt="pet"/>' +
+          '<div class="pet-body" id="petBody">' +
+            '<div class="pet-sprite-wrap" id="petSpriteWrap">' +
+              '<img id="petSpriteImg" src="' + escapeHtml(spriteUrl) + '" alt="pet"/>' +
+            '</div>' +
+            rippleHtml +
           '</div>' +
-          rippleHtml +
         '</div>';
 
       // Build clones if squad enabled
@@ -1230,18 +1277,58 @@ function renderHtml(initialPack) {
       mainImg.onload = () => {
         app.spriteInfo.natW = mainImg.naturalWidth;
         app.spriteInfo.natH = mainImg.naturalHeight;
-        if (!layout && !pet.spriteLight && !pet.spriteDark && mainImg.naturalWidth === mainImg.naturalHeight) {
-          app.spriteInfo.isDual = true;
-          app.spriteInfo.rows = 8;
-        }
         const fw = Math.round(mainImg.naturalWidth / 8);
+        const totalRows = fw > 0 ? Math.round(mainImg.naturalHeight / fw) : 4;
+        if ([4, 5, 8, 10].includes(totalRows)) {
+          const detectedDual = !pet.spriteLight && !pet.spriteDark && totalRows >= 8;
+          app.spriteInfo.isDual = detectedDual;
+          app.spriteInfo.rows = totalRows;
+          app.spriteInfo.rowsPerMode = detectedDual ? totalRows / 2 : totalRows;
+        }
         badge.textContent = mainImg.naturalWidth + '×' + mainImg.naturalHeight + ' (' + app.spriteInfo.rows + '×8 · ' + fw + 'px)';
         badge.className = 'badge ok';
+        renderStateButtons();
         renderSheetInspector();
         renderMetaAndCommands();
         applyPetFrameVisuals();
       };
       if (mainImg.complete && mainImg.naturalWidth > 0) mainImg.onload();
+      applyPetFrameVisuals();
+    }
+
+    function triggerTransition(kind) {
+      if (app.tune.reduced) return;
+      const body = $('petBody');
+      if (!body) return;
+      clearTimeout(app.anim.transTimer);
+      body.removeAttribute('data-trans');
+      requestAnimationFrame(() => {
+        const cur = $('petBody');
+        if (!cur) return;
+        cur.setAttribute('data-trans', kind);
+        app.anim.transTimer = setTimeout(() => {
+          const el = $('petBody');
+          if (el) el.removeAttribute('data-trans');
+        }, 300);
+      });
+    }
+
+    function setPetState(nextStateId) {
+      const prev = app.stateId;
+      app.stateId = nextStateId;
+      app.lockedCell = null;
+      $('btnResumeState').hidden = true;
+      app.anim.frameIdx = 0;
+      app.anim.frameAcc = 0;
+      if (prev !== nextStateId) {
+        const kind = prev === 'sleep' ? 'wake'
+          : nextStateId === 'sleep' ? 'sleep'
+          : nextStateId === 'waitConfirm' ? 'wait'
+          : nextStateId === 'turbo' ? 'boost'
+          : 'shift';
+        triggerTransition(kind);
+      }
+      renderStateButtons();
       applyPetFrameVisuals();
     }
 
@@ -1275,7 +1362,7 @@ function renderHtml(initialPack) {
       const pet = b.manifest?.composerPet;
       const spKey = app.mode === 'light' ? (pet?.spriteLight ? 'spriteLight' : 'sprite') : (pet?.spriteDark ? 'spriteDark' : 'sprite');
       const bytes = b.spriteMeta?.[spKey]?.bytes || 0;
-      const kib = bytes ? (bytes / 1024).toFixed(1) + ' KiB / 128 KiB' : '—';
+      const kib = bytes ? (bytes / 1024).toFixed(1) + ' KiB / 160 KiB' : '—';
       const fw = app.spriteInfo.natW ? (app.spriteInfo.natW / 8) + '×' + (app.spriteInfo.natW / 8) + ' px' : '—';
       $('metaKv').innerHTML = [
         ['主题目录', b.relPath],
@@ -1292,13 +1379,15 @@ function renderHtml(initialPack) {
     function getActiveRowCol() {
       const st = STATES.find((s) => s.id === app.stateId) || STATES[0];
       if (app.lockedCell) return { row: app.lockedCell.r, col: app.lockedCell.c, st };
-      const rowOffset = app.spriteInfo.isDual && app.mode === 'dark' ? 4 : 0;
+      const rpm = app.spriteInfo.rowsPerMode || 4;
+      const rowOffset = app.spriteInfo.isDual && app.mode === 'dark' ? rpm : 0;
       if (app.tune.reduced) {
         const isSleep = st.id === 'sleep' || st.id === 'error';
         return { row: rowOffset + (isSleep ? 3 : 0), col: st.id === 'error' ? 1 : 0, st };
       }
       const col = st.cols[app.anim.frameIdx % st.cols.length];
-      return { row: rowOffset + st.row, col, st };
+      const baseRow = st.row === 'wait' ? (rpm >= 5 ? 4 : 2) : st.row;
+      return { row: rowOffset + baseRow, col, st };
     }
 
     function applyPetFrameVisuals() {
@@ -1349,7 +1438,7 @@ function renderHtml(initialPack) {
       if (app.tune.squad) {
         const cloneSize = Math.round(size * 0.62);
         const cloneOffset = (cloneSize * app.tune.groundOffsetY) / 100;
-        const rowOffset = app.spriteInfo.isDual && app.mode === 'dark' ? 4 : 0;
+        const rowOffset = app.spriteInfo.isDual && app.mode === 'dark' ? (app.spriteInfo.rowsPerMode || 4) : 0;
         const cRow = rowOffset + 1;
         for (let i = 0; i < 2; i++) {
           const cEl = $('petClone' + i);
@@ -1388,9 +1477,10 @@ function renderHtml(initialPack) {
             const track = $('petTrack');
             const size = app.tune.narrow ? app.tune.narrowSize : app.tune.displaySize;
             const maxX = Math.max(16, (track?.clientWidth || 560) - size - 16);
-            app.anim.x += app.anim.dir * (56 * st.move * app.tune.speedMul) * dt;
-            if (app.anim.x <= 12) { app.anim.x = 12; app.anim.dir = 1; }
-            if (app.anim.x >= maxX) { app.anim.x = maxX; app.anim.dir = -1; }
+            // 1.0x base speed tuned to 0.8x of previous speed (matches Studio 13000ms leg)
+            app.anim.x += app.anim.dir * (45 * st.move * app.tune.speedMul) * dt;
+            if (app.anim.x <= 12) { app.anim.x = 12; app.anim.dir = 1; triggerTransition('turn'); }
+            if (app.anim.x >= maxX) { app.anim.x = maxX; app.anim.dir = -1; triggerTransition('turn'); }
           }
         }
         applyPetFrameVisuals();
@@ -1399,22 +1489,18 @@ function renderHtml(initialPack) {
     }
 
     function renderStateButtons() {
-      $('stateGrid').innerHTML = STATES.map((s) =>
-        '<button class="state-btn' + (s.id === app.stateId ? ' active' : '') + '" data-state="' + s.id + '">' +
+      const hasDedicatedWait = (app.spriteInfo.rowsPerMode || 4) >= 5;
+      $('stateGrid').innerHTML = STATES.map((s) => {
+        const sub = s.id === 'waitConfirm'
+          ? (hasDedicatedWait ? 'Row 4 · 独立原地' : 'Row 2 · 复用原地')
+          : s.sub;
+        return '<button class="state-btn' + (s.id === app.stateId ? ' active' : '') + '" data-state="' + s.id + '">' +
           '<b>' + escapeHtml(app.lang === 'zh-CN' ? s.zh : s.en) + '</b>' +
-          '<small>' + escapeHtml(s.sub) + '</small>' +
-        '</button>'
-      ).join('');
+          '<small>' + escapeHtml(sub) + '</small>' +
+        '</button>';
+      }).join('');
       $('stateGrid').querySelectorAll('button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          app.stateId = btn.dataset.state;
-          app.lockedCell = null;
-          $('btnResumeState').hidden = true;
-          app.anim.frameIdx = 0;
-          app.anim.frameAcc = 0;
-          renderStateButtons();
-          applyPetFrameVisuals();
-        });
+        btn.addEventListener('click', () => setPetState(btn.dataset.state));
       });
     }
 
@@ -1514,35 +1600,23 @@ function renderHtml(initialPack) {
       $('simInput').addEventListener('input', (e) => {
         clearTimeout(app.anim.typingTimer);
         if (!e.target.value.trim()) {
-          app.stateId = 'sleep';
-          renderStateButtons();
-          applyPetFrameVisuals();
+          setPetState('sleep');
           return;
         }
         if (app.stateId !== 'typing') {
-          app.stateId = 'typing';
-          app.lockedCell = null;
-          $('btnResumeState').hidden = true;
-          renderStateButtons();
-          applyPetFrameVisuals();
+          setPetState('typing');
         }
         app.anim.typingTimer = setTimeout(() => {
-          app.stateId = 'sleep';
-          renderStateButtons();
-          applyPetFrameVisuals();
+          setPetState('sleep');
         }, 1350);
       });
 
       $('btnSendSim').addEventListener('click', () => {
         $('simInput').value = '';
         clearTimeout(app.anim.typingTimer);
-        const seq = ['thinking', 'working', 'replying', 'turbo', 'sleep'];
+        const seq = ['thinking', 'working', 'waitConfirm', 'replying', 'turbo', 'sleep'];
         const cur = seq.indexOf(app.stateId);
-        app.stateId = seq[(cur + 1) % seq.length];
-        app.lockedCell = null;
-        $('btnResumeState').hidden = true;
-        renderStateButtons();
-        applyPetFrameVisuals();
+        setPetState(seq[(cur + 1) % seq.length]);
       });
 
       $('btnCopyTune').addEventListener('click', async () => {
