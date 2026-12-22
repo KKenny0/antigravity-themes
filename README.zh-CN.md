@@ -31,15 +31,15 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 <table>
   <tr>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio"><img src="themes/antigravity-studio/assets/home-light.svg" width="420" alt="小章爱划水"/></a><br/><strong><a href="themes/antigravity-studio">小章爱划水</a></strong> · 日夜双模式 · 互动宠物<br/>本来想看看代码写完没，结果盯着输入框上那只章鱼游了三个来回。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/antigravity-studio">实时预览</a> · <a href="dist/antigravity-studio-4a215d63.agtheme">下载 v1.2.6</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="幽林三花"/></a><br/><strong><a href="themes/msynannan/forest-calico">幽林三花</a></strong> · 日夜双模式 · 互动宠物<br/>晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">实时预览</a> · <a href="dist/forest-calico-c9be0801.agtheme">下载 v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/spacetime"><img src="themes/dellanio/spacetime/assets/home-spacetime.svg" width="420" alt="时空 Spacetime"/></a><br/><strong><a href="themes/dellanio/spacetime">时空 Spacetime</a></strong> · 日夜双模式<br/>深色动态宇宙主题：青色到紫色的时空漏斗、引力漩涡、发光粒子与漂移的小行星，动画 SVG 壁纸，支持减少动态效果。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/spacetime">实时预览</a> · <a href="dist/spacetime-d98e96ec.agtheme">下载 v1.0.0</a> · <a href="https://github.com/dellanio">@dellanio</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/spacetime"><img src="themes/dellanio/spacetime/assets/home-spacetime.svg" width="420" alt="时空 Spacetime"/></a><br/><strong><a href="themes/dellanio/spacetime">时空 Spacetime</a></strong> · 日夜双模式<br/>深色动态宇宙主题：青色到紫色的时空漏斗、引力漩涡、发光粒子与漂移的小行星，动画 SVG 壁纸，支持减少动态效果。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/spacetime">实时预览</a> · <a href="dist/spacetime-d98e96ec.agtheme">下载 v1.0.0</a> · <a href="https://github.com/dellanio">@dellanio</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="幽林三花"/></a><br/><strong><a href="themes/msynannan/forest-calico">幽林三花</a></strong> · 日夜双模式 · 互动宠物<br/>晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">实时预览</a> · <a href="dist/forest-calico-c9be0801.agtheme">下载 v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/sakura-washi">樱雪和纸</a></strong> · 日夜双模式<br/>Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi">实时预览</a> · <a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾</a></strong> · 日夜双模式<br/>Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist">实时预览</a> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="浮空温室"/></a><br/><strong><a href="themes/floating-greenhouse">浮空温室</a></strong> · 日夜双模式<br/>像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse">实时预览</a> · <a href="dist/floating-greenhouse-a5df1555.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/matcha-mist">抹茶晨雾</a></strong> · 日夜双模式<br/>Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist">实时预览</a> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
 
@@ -107,10 +107,10 @@ node scripts/build-registry.mjs --check
 | # | 主题 | 安装 |
 | :---: | :--- | ---: |
 | 1 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 13 |
-| 2 | [樱雪和纸](dist/sakura-washi-ca7795f4.agtheme) | 7 |
-| 3 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 6 |
-| 4 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 5 |
-| 5 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
+| 2 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 6 |
+| 3 | [樱雪和纸](dist/sakura-washi-ca7795f4.agtheme) | 7 |
+| 4 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
+| 5 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 5 |
 <!-- AUTO:HOT_ZH:END -->
 
 <a name="创作者贡献墙与排行榜"></a>
@@ -120,15 +120,15 @@ node scripts/build-registry.mjs --check
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 131 分</sub></td>
-    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 125 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 178 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 126 分</sub></td>
   </tr>
 </table>
 
 | 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 6 | 131 | `forest-calico` |
-| 2 | [@dellanio](https://github.com/dellanio) | 1 | 0 | 125 | `spacetime` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 6 | 178 | `forest-calico` |
+| 2 | [@dellanio](https://github.com/dellanio) | 1 | 1 | 126 | `spacetime` |
 
 ### 维护者
 
