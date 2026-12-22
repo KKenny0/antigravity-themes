@@ -2,7 +2,7 @@
   "name": "dev-evolution",
   "displayName": "Dev Evolution",
   "description": "Daylight desk by day, cozy terminal slate by night—complete with an animated dual-screen coding setup and a 3-stage programmer companion who evolves with your context window and bounces back after compacting.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
@@ -33,10 +33,10 @@
     "spriteDark": "assets/coder-junior-dark.png",
     "sheetLayout": "single-5x8",
     "rendering": "auto",
-    "displaySize": 54,
-    "narrowSize": 42,
+    "displaySize": 64,
+    "narrowSize": 50,
     "facing": "left",
-    "groundOffsetY": 8,
+    "groundOffsetY": 5,
     "palette": {
       "light": {
         "water": "#5c8c84",
