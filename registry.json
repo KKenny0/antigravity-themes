@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T06:19:04.932Z",
+  "generated_at": "2026-12-22T09:04:41.749Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -15,11 +15,11 @@
       "github": "yuzhiqiang1993",
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
-      "theme_count": 12,
+      "theme_count": 13,
       "downloads": 49,
-      "likes": 2,
-      "favorites": 1,
-      "score": 1627,
+      "likes": 3,
+      "favorites": 2,
+      "score": 1792,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -32,6 +32,7 @@
         "kyoto-midnight-rain-0f63387e",
         "abyssal-biolume-dc40e06a",
         "sunken-dragon-e141d72c",
+        "dev-evolution-972f8faf",
         "shiba-on-duty-24370ed5"
       ]
     },
@@ -46,9 +47,9 @@
       "avatar_url": "https://avatars.githubusercontent.com/msynannan?s=64",
       "theme_count": 1,
       "downloads": 6,
-      "likes": 4,
+      "likes": 5,
       "favorites": 0,
-      "score": 178,
+      "score": 181,
       "themes": [
         "forest-calico-c9be0801"
       ]
@@ -1274,7 +1275,7 @@
       "size_bytes": 288261,
       "downloads": 6,
       "recent_downloads": 6,
-      "likes": 4,
+      "likes": 5,
       "published_at": "2026-12-21T12:43:32.000Z",
       "updated_at": "2026-12-21T12:43:32.000Z",
       "variants": [
@@ -1304,6 +1305,101 @@
             "sidebar": "#e6dec7ee",
             "primary": "#226a3e",
             "foreground": "#2b2319"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dev-evolution-972f8faf",
+      "uid": "yuzhiqiang1993/dev-evolution",
+      "slug": "dev-evolution",
+      "author_key": "yuzhiqiang1993",
+      "source_path": "themes/yuzhiqiang1993/dev-evolution",
+      "name": "dev-evolution-972f8faf",
+      "display_name": "Dev Evolution",
+      "display_name_zh": "码农进化论",
+      "description": "Daylight desk by day, cozy terminal slate by night—complete with an animated dual-screen coding setup and a 3-stage programmer companion who evolves with your context window and bounces back after compacting.",
+      "description_zh": "白天纸感书桌，夜里深灰工位。配双屏敲代码动态背景和三阶程序员伙伴，随上下文占用从踩滑板的新人一路变成端保温杯的格子衫老炮，压缩上下文还能回春。",
+      "i18n": {
+        "en": {
+          "displayName": "Dev Evolution",
+          "description": "Daylight desk by day, cozy terminal slate by night—complete with an animated dual-screen coding setup and a 3-stage programmer companion who evolves with your context window and bounces back after compacting.",
+          "labels": {
+            "dark": "Dev Evolution",
+            "light": "Dev Evolution"
+          }
+        },
+        "zh-CN": {
+          "displayName": "码农进化论",
+          "description": "白天纸感书桌，夜里深灰工位。配双屏敲代码动态背景和三阶程序员伙伴，随上下文占用从踩滑板的新人一路变成端保温杯的格子衫老炮，压缩上下文还能回春。",
+          "labels": {
+            "dark": "码农进化论",
+            "light": "码农进化论"
+          }
+        }
+      },
+      "version": "1.0.0",
+      "author": {
+        "name": "yuzhiqiang1993",
+        "url": "https://github.com/yuzhiqiang1993",
+        "github": "yuzhiqiang1993",
+        "avatar": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64"
+      },
+      "homepage": "https://github.com/yuzhiqiang1993/antigravity-themes/tree/main/themes/yuzhiqiang1993/dev-evolution",
+      "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
+      "tags": [
+        "dual",
+        "light",
+        "dark",
+        "developer",
+        "programmer",
+        "chibi",
+        "animated"
+      ],
+      "has_light": true,
+      "has_dark": true,
+      "has_wallpaper": true,
+      "has_composer_pet": true,
+      "cover_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-light.svg",
+      "cover_rendering": "auto",
+      "cover_background": "#ece9e1",
+      "cover_light_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-light.svg",
+      "cover_light_background": "#ece9e1",
+      "cover_dark_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-dark.svg",
+      "cover_dark_background": "#1f232a",
+      "archive_path": "dist/dev-evolution-972f8faf.agtheme",
+      "sha256": "e131163ac3298e485bdff1a6eb65957a2b70b764b4872d9fcbf746bd087341cd",
+      "size_bytes": 533112,
+      "downloads": 0,
+      "published_at": "2026-12-22T08:28:58.000Z",
+      "updated_at": "2026-12-22T09:03:22.000Z",
+      "variants": [
+        {
+          "id": "dev-evolution-dark-972f8faf",
+          "label": "Dev Evolution",
+          "label_zh": "码农进化论",
+          "mode": "dark",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#1f232a",
+            "surface": "#262b33f2",
+            "sidebar": "#1a1e24f0",
+            "primary": "#6eb3a6",
+            "foreground": "#d2d7df"
+          }
+        },
+        {
+          "id": "dev-evolution-light-972f8faf",
+          "label": "Dev Evolution",
+          "label_zh": "码农进化论",
+          "mode": "light",
+          "has_wallpaper": true,
+          "preview": {
+            "background": "#ece9e1",
+            "surface": "#f2efe8f2",
+            "sidebar": "#e4e0d7f0",
+            "primary": "#2f746b",
+            "foreground": "#313840"
           }
         }
       ]
@@ -1371,6 +1467,8 @@
       "size_bytes": 112643,
       "downloads": 2,
       "recent_downloads": 2,
+      "likes": 1,
+      "favorites": 1,
       "published_at": "2026-12-22T01:51:21.000Z",
       "updated_at": "2026-12-22T06:18:46.000Z",
       "variants": [

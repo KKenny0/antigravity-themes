@@ -26,7 +26,7 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
 ## 主题画廊
 
 <!-- AUTO:GALLERY_ZH:START -->
-精选展示 6 / 共 **14** 套双模式主题 · **[打开在线主题广场，筛选并实时预览全部 14 套 →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
+精选展示 6 / 共 **15** 套双模式主题 · **[打开在线主题广场，筛选并实时预览全部 15 套 →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
 
 <table>
   <tr>
@@ -38,12 +38,12 @@ Antigravity App 社区主题库。纯主题包，直接装进 Antigravity 就能
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi"><img src="themes/yuzhiqiang1993/sakura-washi/assets/home.webp" width="420" alt="樱雪和纸"/></a><br/><strong><a href="themes/yuzhiqiang1993/sakura-washi">樱雪和纸</a></strong> · 日夜双模式<br/>Rosé Pine 风格的日夜樱花主题：白天是暖白宣纸与水彩樱枝，夜里是墨紫月幕与飘落夜樱。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi">实时预览</a> · <a href="dist/sakura-washi-ca7795f4.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/shiba-on-duty"><img src="themes/yuzhiqiang1993/shiba-on-duty/assets/home-light.svg" width="420" alt="柴犬值班"/></a><br/><strong><a href="themes/yuzhiqiang1993/shiba-on-duty">柴犬值班</a></strong> · 日夜双模式 · 互动宠物<br/>白天暖阳木廊，夜里星空暖灯，一只戴红领巾的元气柴犬守在输入框上陪你写代码。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/shiba-on-duty">实时预览</a> · <a href="dist/shiba-on-duty-24370ed5.agtheme">下载 v1.1.2</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse"><img src="themes/yuzhiqiang1993/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="浮空温室"/></a><br/><strong><a href="themes/yuzhiqiang1993/floating-greenhouse">浮空温室</a></strong> · 日夜双模式<br/>像素风浮空玻璃温室，自带日夜两套配色：白天晴空流云，夜里星空萤火。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse">实时预览</a> · <a href="dist/floating-greenhouse-a5df1555.agtheme">下载 v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist"><img src="themes/yuzhiqiang1993/matcha-mist/assets/home.webp" width="420" alt="抹茶晨雾"/></a><br/><strong><a href="themes/yuzhiqiang1993/matcha-mist">抹茶晨雾</a></strong> · 日夜双模式<br/>Everforest 风格的日夜竹林主题：白天是米白宣纸与晨雾青竹，夜里是深森灰绿与月影流萤。<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist">实时预览</a> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">下载 v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
 
-<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>查看其余 8 套主题 · 前往在线主题广场搜索、筛选与实时预览 →</strong></a></p>
+<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>查看其余 9 套主题 · 前往在线主题广场搜索、筛选与实时预览 →</strong></a></p>
 <!-- AUTO:GALLERY_ZH:END -->
 
 <a name="安装主题"></a>
@@ -109,8 +109,8 @@ node scripts/build-registry.mjs --check
 | 1 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 13 |
 | 2 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 6 |
 | 3 | [樱雪和纸](dist/sakura-washi-ca7795f4.agtheme) | 7 |
-| 4 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
-| 5 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 5 |
+| 4 | [柴犬值班](dist/shiba-on-duty-24370ed5.agtheme) | 2 |
+| 5 | [浮空温室](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
 <!-- AUTO:HOT_ZH:END -->
 
 <a name="创作者贡献墙与排行榜"></a>
@@ -120,20 +120,20 @@ node scripts/build-registry.mjs --check
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 178 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 181 分</sub></td>
     <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 126 分</sub></td>
   </tr>
 </table>
 
 | 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 6 | 178 | `forest-calico` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 6 | 181 | `forest-calico` |
 | 2 | [@dellanio](https://github.com/dellanio) | 1 | 1 | 126 | `spacetime` |
 
 ### 维护者
 
 <table><tr>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>12 套主题</sub></td>
+  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>13 套主题</sub></td>
 </tr></table>
 <!-- AUTO:CREATORS_ZH:END -->
 

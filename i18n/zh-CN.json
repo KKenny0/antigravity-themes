@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-22T06:19:04.931Z",
+  "generated_at": "2026-12-22T09:04:41.749Z",
   "themes": {
     "dellanio/spacetime": {
       "displayName": "时空 Spacetime",
@@ -33,6 +33,14 @@
       "labels": {
         "dark": "小章爱划水",
         "light": "小章爱划水"
+      }
+    },
+    "yuzhiqiang1993/dev-evolution": {
+      "displayName": "码农进化论",
+      "description": "白天纸感书桌，夜里深灰工位。配双屏敲代码动态背景和三阶程序员伙伴，随上下文占用从踩滑板的新人一路变成端保温杯的格子衫老炮，压缩上下文还能回春。",
+      "labels": {
+        "dark": "码农进化论",
+        "light": "码农进化论"
       }
     },
     "yuzhiqiang1993/floating-greenhouse": {
