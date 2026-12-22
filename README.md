@@ -26,7 +26,7 @@ Community themes for Antigravity App. Pure theme packs—install via an AI agent
 ## Theme gallery
 
 <!-- AUTO:GALLERY_EN:START -->
-Featuring 6 of **12** dual-mode themes · **[Browse, filter & live-preview all 12 themes →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
+Featuring 6 of **13** dual-mode themes · **[Browse, filter & live-preview all 13 themes →](https://yuzhiqiang1993.github.io/antigravity-themes/)**
 
 <table>
   <tr>
@@ -34,16 +34,16 @@ Featuring 6 of **12** dual-mode themes · **[Browse, filter & live-preview all 1
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="Forest Calico"/></a><br/><strong><a href="themes/msynannan/forest-calico">Forest Calico</a></strong> · Light & Dark · Pet<br/>Morning sun and moonlight drift across a mossy bridge while a chubby calico naps in the glade, peeking up only when you start typing.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">Live preview</a> · <a href="dist/forest-calico-c9be0801.agtheme">Download v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="Floating Greenhouse"/></a><br/><strong><a href="themes/floating-greenhouse">Floating Greenhouse</a></strong> · Light & Dark<br/>16-bit pixel floating greenhouse in Light and Dark: drifting clouds by day, fireflies by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse">Live preview</a> · <a href="dist/floating-greenhouse-a5df1555.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi"><img src="themes/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/sakura-washi">Sakura Washi</a></strong> · Light & Dark<br/>Rosé Pine inspired Light &amp; Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi">Live preview</a> · <a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">Matcha Mist</a></strong> · Light & Dark<br/>Everforest-inspired Light &amp; Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist">Live preview</a> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist"><img src="themes/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/matcha-mist">Matcha Mist</a></strong> · Light & Dark<br/>Everforest-inspired Light &amp; Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist">Live preview</a> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/nordic-snow"><img src="themes/nordic-snow/assets/home-light.webp" width="420" alt="Nordic Snow"/></a><br/><strong><a href="themes/nordic-snow">Nordic Snow</a></strong> · Light & Dark<br/>Light &amp; Dark pair: pale Nordic snow ridges by day, animated aurora and snowfall by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/nordic-snow">Live preview</a> · <a href="dist/nordic-snow-1ad724f4.agtheme">Download v1.0.1</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse"><img src="themes/floating-greenhouse/assets/greenhouse-daylight.svg" width="420" alt="Floating Greenhouse"/></a><br/><strong><a href="themes/floating-greenhouse">Floating Greenhouse</a></strong> · Light & Dark<br/>16-bit pixel floating greenhouse in Light and Dark: drifting clouds by day, fireflies by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/floating-greenhouse">Live preview</a> · <a href="dist/floating-greenhouse-a5df1555.agtheme">Download v1.0.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/kyoto-midnight-rain"><img src="themes/kyoto-midnight-rain/assets/kyoto-rain-light.svg" width="420" alt="Kyoto Midnight Rain"/></a><br/><strong><a href="themes/kyoto-midnight-rain">Kyoto Midnight Rain</a></strong> · Light & Dark<br/>Kyoto shrine rain in Light and Dark: misty crimson torii and sakura by day, glowing amber lanterns by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/kyoto-midnight-rain">Live preview</a> · <a href="dist/kyoto-midnight-rain-0f63387e.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
 
-<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>Explore 6 more themes on the interactive Theme Showcase →</strong></a></p>
+<p align="center"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/"><strong>Explore 7 more themes on the interactive Theme Showcase →</strong></a></p>
 <!-- AUTO:GALLERY_EN:END -->
 
 <a name="install-a-theme"></a>
@@ -105,10 +105,10 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 | # | Theme | Installs |
 | :---: | :--- | ---: |
 | 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 13 |
-| 2 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
-| 3 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 4 |
-| 4 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 3 |
-| 5 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 3 |
+| 2 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 7 |
+| 3 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 5 |
+| 4 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
+| 5 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 4 |
 <!-- AUTO:HOT_EN:END -->
 
 ## Creators
@@ -116,18 +116,18 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 <!-- AUTO:CREATORS_EN:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 128 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 129 pts</sub></td>
   </tr>
 </table>
 
 | Rank | Creator | Themes | Installs | Score | Highlights |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 3 | 128 | `forest-calico` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 4 | 129 | `forest-calico` |
 
 ### Maintainers
 
 <table><tr>
-  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>11 themes</sub></td>
+  <td align="center" width="150"><a href="https://github.com/yuzhiqiang1993"><img src="https://avatars.githubusercontent.com/yuzhiqiang1993?s=128" width="58" height="58" alt="@yuzhiqiang1993"/><br/><sub><b>@yuzhiqiang1993</b></sub></a><br/><sub>12 themes</sub></td>
 </tr></table>
 <!-- AUTO:CREATORS_EN:END -->
 
