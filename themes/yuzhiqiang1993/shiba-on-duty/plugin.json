@@ -1,17 +1,17 @@
 {
   "name": "shiba-on-duty",
   "displayName": "Shiba on Duty",
-  "description": "Warm sunlit porch by day, lantern-lit night yard after dark—with a pixel Shiba Inu trotting along your composer bar.",
-  "version": "1.0.0",
+  "description": "Warm sunlit porch by day, lantern-lit night yard after dark—with a lively Shiba Inu trotting, scratching, and napping along your composer bar.",
+  "version": "1.1.0",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
   },
-  "tags": ["dual", "light", "dark", "pixel-art", "cozy", "shiba", "dog", "animated"],
+  "tags": ["dual", "light", "dark", "cozy", "shiba", "dog", "animated"],
   "i18n": {
     "en": {
       "displayName": "Shiba on Duty",
-      "description": "Warm sunlit porch by day, lantern-lit night yard after dark—with a pixel Shiba Inu trotting along your composer bar.",
+      "description": "Warm sunlit porch by day, lantern-lit night yard after dark—with a lively Shiba Inu trotting, scratching, and napping along your composer bar.",
       "labels": {
         "light": "Shiba on Duty",
         "dark": "Shiba on Duty"
@@ -19,7 +19,7 @@
     },
     "zh-CN": {
       "displayName": "柴犬值班",
-      "description": "白天暖阳木廊，夜里星空暖灯，一只戴红领巾的像素柴犬守在输入框上陪你写代码。",
+      "description": "白天暖阳木廊，夜里星空暖灯，一只戴红领巾的元气柴犬守在输入框上陪你写代码。",
       "labels": {
         "light": "柴犬值班",
         "dark": "柴犬值班"
@@ -31,9 +31,9 @@
     "name": "Shiba on Duty",
     "sprite": "assets/shiba.png",
     "sheetLayout": "single-4x8",
-    "rendering": "pixelated",
-    "displaySize": 46,
-    "narrowSize": 36,
+    "rendering": "auto",
+    "displaySize": 48,
+    "narrowSize": 38,
     "facing": "left",
     "groundOffsetY": 9,
     "palette": {
