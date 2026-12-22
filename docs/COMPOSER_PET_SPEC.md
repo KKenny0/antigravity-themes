@@ -242,7 +242,42 @@ Studio HUD 会自动根据实时会话状态驱动速度、动作与气泡；作
 
 ---
 
-## 7. 直接复制给 AI 助手的创作提示词
+## 7. 本机交互预览与真机测试（强烈推荐）
+
+写完或改完精灵图、壁纸或配色后，不需要先提交 PR，直接用以下两步在本地完成全状态测试：
+
+### 方式 A：浏览器本地交互预览器（零依赖、支持文件改完自动热刷新）
+
+在仓库根目录执行：
+
+```bash
+# 预览指定主题（自动打开浏览器，支持任意未收录的新目录）
+node scripts/preview-local.mjs themes/<你的GitHub用户名>/<主题名>
+
+# 也可不带参数启动，在页面顶部下拉切换本地全部主题
+node scripts/preview-local.mjs
+```
+
+预览器内置：
+- **日夜双模式 + Home / Chat 场景实时切换**（直接读取本地源码，无需重建 `registry.json`）；
+- **全套宠物状态机模拟**：休眠 / 打字待机（支持在模拟输入框实打实敲字触发 `typing → 1.35s 休眠`）/ 思考慢走 / 常规巡游 / 飙速发光冲刺 / 工具干活 / 等待确认 / 报错异常 / 迷你子代理小队 / 减少动态效果；
+- **逐帧网格检视器**：点击任意格单帧锁定，配脚底参考线，方便检查对齐与截断；
+- **参数实时微调与热重载**：拖动 `displaySize`、`groundOffsetY`、`rendering`、`facing` 滑块后可一键复制调优后的 JSON；你本地重新生成 PNG / 修改 JSON 后页面 1 秒内自动刷新。
+
+### 方式 B：一键热装进本机 Antigravity App 真机实测
+
+如果本机安装了 **Antigravity Studio**（带 `studioctl`），可以在**仓库根目录**（或传主题目录的绝对路径）运行：
+
+```bash
+# 装入 Antigravity 宿主并立即激活浅色/深色模式
+studioctl theme install --host --activate --mode light ./themes/<你的GitHub用户名>/<主题名> --json
+```
+
+> **注意路径**：如果终端不在仓库根目录，请传完整绝对路径（本地预览器右侧面板也提供了一键复制带绝对路径的命令）。装完后切回 Antigravity App 按 **`⌘R`** 重载窗口，即可在真实输入框上沿看到宠物随对话节奏实时联动（需在 Studio 中开启 Composer HUD）。
+
+---
+
+## 8. 直接复制给 AI 助手的创作提示词
 
 > 请先阅读本仓库的 `AGENTS.md`、`docs/COMPOSER_PET_SPEC.md` 和 `themes/antigravity-studio/` 样板，在 `themes/<我的GitHub用户名>/<主题名>/` 下为我制作一套日夜双模式主题，并配套一只「xxx（例如：像素小黑猫 / 机械柴犬）」的 `composerPet`：
 > 1. 用脚本生成一张 `512×256`（4×8）透明 PNG 精灵图放到 `assets/`，按 `COMPOSER_PET_SPEC.md` 画齐待机 8 帧、巡游 8 帧、干活招手 8 帧、休眠/异常与 6 帧思考（含触角/尾巴轻摆和头顶 1→2→3 颗思考点），体积控制在 64 KiB 以内；

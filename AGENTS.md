@@ -168,6 +168,13 @@ Themes can optionally ship an interactive pixel-art or illustrated companion tha
    ```bash
    node scripts/build-registry.mjs --check
    ```
-2. Visually inspect your wallpapers (e.g., render SVGs to PNG with `rsvg-convert` or headless Chrome) and verify contrast ratios with a script.
+2. Visually inspect wallpapers, palette contrast, and all Composer Pet animation states using the zero-dependency local interactive previewer (auto-reloads on edit, no `registry.json` rebuild needed):
+   ```bash
+   node scripts/preview-local.mjs themes/<github-handle>/<theme-slug>
+   ```
+   To test directly inside a local Antigravity App with Antigravity Studio installed, run (from the repo root, or using an absolute path) and press `⌘R` in the App:
+   ```bash
+   studioctl theme install --host --activate --mode light ./themes/<github-handle>/<theme-slug> --json
+   ```
 3. **DO NOT edit or commit `dist/*.agtheme`, `i18n/*.json`, `registry.json`, `README.md`, or `README.zh-CN.md` in a PR.** Only commit files under `themes/<github-handle>/<theme-slug>/`. GitHub Actions will automatically rebuild packages, update `registry.json` and `i18n/`, refresh both `README.md` and `README.zh-CN.md`, and purge CDN cache after merge.
 4. Reference existing dual-mode themes such as `themes/iron-pink/` or `themes/nordic-snow/` when in doubt.

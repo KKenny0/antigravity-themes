@@ -122,11 +122,18 @@ Every PR runs `check-pr-guard.mjs` and `node scripts/build-registry.mjs --check`
 
 ---
 
-## Local Validation & PR
+## Local Preview, Real App Testing & Validation
 
 ```bash
-# Node.js 18+, zero npm dependencies
+# 1. Launch the zero-dependency local interactive previewer (Light/Dark, wallpapers, all pet states, live reload)
+node scripts/preview-local.mjs themes/<your-github-handle>/<theme-slug>
+
+# 2. Run all CI checks locally (Node 18+, zero npm dependencies)
 node scripts/build-registry.mjs --check
+
+# 3. Optional: Hot-install into local Antigravity App via Antigravity Studio (then press ⌘R in App)
+# Run from the repo root, or pass the absolute path to your theme directory
+studioctl theme install --host --activate --mode light ./themes/<your-github-handle>/<theme-slug> --json
 ```
 
 Commit **only** `themes/<your-github-handle>/<theme-slug>/`. After merge, GitHub Actions builds the `.agtheme` package, updates `registry.json`, `i18n/`, `README.md`, and `README.zh-CN.md`, and purges the jsDelivr cache.

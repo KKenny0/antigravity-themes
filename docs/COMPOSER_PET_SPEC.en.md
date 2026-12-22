@@ -130,3 +130,30 @@ All keys under `captions.en` and `captions["zh-CN"]` are optional. Braces mark p
 2. **Format & magic bytes**: `.png` or `.webp` only (`<= 128 KiB`, width & height `<= 1024 px`), magic bytes must match extension, and dimensions must divide cleanly into square frames (`>= 16px`).
 3. **Path confinement**: Relative paths under `assets/` only (no `..`, absolute paths, URLs, or symlinks).
 4. **Validate locally**: Run `node scripts/build-registry.mjs --check`. Reference sample: [`themes/antigravity-studio/`](../themes/antigravity-studio/).
+
+---
+
+## 6. Local Interactive Preview & Real App Testing
+
+Before opening a PR, test every animation state, wallpaper, and layout parameter locally without touching `registry.json`:
+
+### Option A: Zero-Dependency Browser Previewer (Auto-Reloads on Save)
+
+```bash
+# Run from the repository root (Node 18+, no npm install needed)
+node scripts/preview-local.mjs themes/<your-github-handle>/<theme-slug>
+```
+
+- Switch Light/Dark modes and Home/Chat scenes live straight from `themes/`.
+- Simulate all Composer Pet states (Sleep, live Typing → 1.35s idle sleep, Thinking `0.4x` walk, Cruise, Turbo glow sprint, Tool Work, Wait Confirm, Error, Subagent Squad, and Reduced Motion).
+- Click any cell in the 4×8 / 8×8 sprite inspector to lock a single frame and check the ground baseline.
+- Tweak `displaySize`, `groundOffsetY`, `rendering`, and `facing` with live sliders, then copy the tuned JSON snippet.
+
+### Option B: Hot-Install into Local Antigravity App (via Antigravity Studio)
+
+```bash
+# Run from the repo root (or pass the absolute path to your theme folder)
+studioctl theme install --host --activate --mode light ./themes/<your-github-handle>/<theme-slug> --json
+```
+
+Then switch to Antigravity App and press **`⌘R`** to reload the window and test the real theme & Composer Pet HUD live (make sure Composer HUD is enabled in Studio). The local previewer also provides a one-click copy button with the exact absolute path command.

@@ -133,11 +133,20 @@ PR 提交后，CI（`node scripts/build-registry.mjs --check`）会自动运行�
 
 ---
 
-## 本地校验与提 PR
+## 本地预览、真机测试与校验
+
+无需安装任何 npm 依赖（Node 18+ 直接运行）：
 
 ```bash
-# 校验所有主题（无需安装 npm 依赖，Node 18+ 直接运行）
+# 1. 启动本地交互预览器（实时切换深浅色、壁纸与宠物全状态动画，保存文件自动热刷新）
+node scripts/preview-local.mjs themes/<your-github-handle>/<theme-slug>
+
+# 2. 校验所有主题（格式、安全、对比度、精灵图尺寸与体积上限）
 node scripts/build-registry.mjs --check
+
+# 3. 可选：若本机装有 Antigravity Studio，一键热装进本机 App 真机体验（切回 App 按 ⌘R 重载）
+# （需在仓库根目录执行，或直接传入主题目录的绝对路径）
+studioctl theme install --host --activate --mode light ./themes/<your-github-handle>/<theme-slug> --json
 ```
 
 PR 里**只需提交 `themes/<your-github-handle>/<theme-slug>/`**，**不需要**手动修改 `dist/*.agtheme`、`i18n/*.json`、`registry.json`、`README.md` 或 `README.zh-CN.md` 自动生成区块。合并到 `main` 后，GitHub Actions 会自动重新打包、更新索引与静态语言包、刷新中英文 README 创作者榜与画廊，并清理 CDN 缓存。
