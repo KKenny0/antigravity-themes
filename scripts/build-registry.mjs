@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -891,9 +892,9 @@ async function fetchJsDelivrDownloads() {
 }
 
 async function fetchStudioThemeStats() {
-  const map = new Map();
+  const empty = { themes: new Map(), recentInstalls: new Map(), reactions: new Map() };
   if (SKIP_STATS || !STUDIO_STATS_URL || ['off', 'none', 'false', '0'].includes(STUDIO_STATS_URL.toLowerCase())) {
-    return map;
+    return empty;
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
@@ -902,14 +903,26 @@ async function fetchStudioThemeStats() {
       signal: controller.signal,
       headers: { 'User-Agent': 'antigravity-themes-registry-builder' },
     });
-    if (!resp.ok) return map;
+    if (!resp.ok) return empty;
     const payload = await resp.json();
-    const rows = payload?.themes;
-    if (!rows || typeof rows !== 'object') return map;
-    for (const [uid, count] of Object.entries(rows)) {
-      const total = Number(count || 0);
-      if (Number.isFinite(total) && total > 0) {
-        map.set(String(uid).trim().toLowerCase(), Math.round(total));
+    const fillCountMap = (rows, target) => {
+      if (!rows || typeof rows !== 'object') return;
+      for (const [uid, count] of Object.entries(rows)) {
+        const total = Number(count || 0);
+        if (Number.isFinite(total) && total > 0) {
+          target.set(String(uid).trim().toLowerCase(), Math.round(total));
+        }
+      }
+    };
+    fillCountMap(payload?.themes, empty.themes);
+    fillCountMap(payload?.recent_installs, empty.recentInstalls);
+    if (payload?.reactions && typeof payload.reactions === 'object') {
+      for (const [uid, row] of Object.entries(payload.reactions)) {
+        const likes = Math.max(0, Math.round(Number(row?.likes || 0)));
+        const favorites = Math.max(0, Math.round(Number(row?.favorites || 0)));
+        if (likes > 0 || favorites > 0) {
+          empty.reactions.set(String(uid).trim().toLowerCase(), { likes, favorites });
+        }
       }
     }
   } catch {
@@ -917,7 +930,63 @@ async function fetchStudioThemeStats() {
   } finally {
     clearTimeout(timer);
   }
-  return map;
+  return empty;
+}
+
+function readExistingRegistryTimestamps() {
+  const out = new Map();
+  if (!fs.existsSync(REGISTRY_PATH)) return out;
+  try {
+    const prev = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+    for (const row of prev?.themes || []) {
+      const uid = String(row?.uid || '').trim().toLowerCase();
+      if (!uid) continue;
+      out.set(uid, {
+        publishedAt: normalizeIsoTimestamp(row?.published_at),
+        updatedAt: normalizeIsoTimestamp(row?.updated_at),
+      });
+    }
+  } catch {
+    // 忽略旧索引读取异常
+  }
+  return out;
+}
+
+function normalizeIsoTimestamp(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return '';
+  const ms = Date.parse(text);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : '';
+}
+
+function runGitTimestamp(args) {
+  try {
+    const out = execFileSync('git', ['-C', REPO_ROOT, ...args], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    });
+    return out.trim().split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  } catch {
+    return [];
+  }
+}
+
+function resolveThemeTimestamps(sourcePath, existingMeta, fallbackNowIso) {
+  const relManifest = `${sourcePath}/plugin.json`;
+  const addedLines = runGitTimestamp(['log', '--follow', '--diff-filter=A', '--format=%cI', '--', relManifest]);
+  const gitPublished = normalizeIsoTimestamp(addedLines.at(-1) || '');
+  const updatedLines = runGitTimestamp(['log', '-1', '--format=%cI', '--', sourcePath]);
+  const gitUpdated = normalizeIsoTimestamp(updatedLines[0] || '');
+
+  let publishedAt = gitPublished || existingMeta?.publishedAt || fallbackNowIso;
+  if (existingMeta?.publishedAt && gitPublished && Date.parse(existingMeta.publishedAt) < Date.parse(gitPublished)) {
+    publishedAt = existingMeta.publishedAt;
+  }
+  let updatedAt = gitUpdated || existingMeta?.updatedAt || publishedAt;
+  if (Date.parse(updatedAt) < Date.parse(publishedAt)) {
+    updatedAt = publishedAt;
+  }
+  return { publishedAt, updatedAt };
 }
 
 function buildContributorsLeaderboard(themes) {
@@ -938,7 +1007,10 @@ function buildContributorsLeaderboard(themes) {
         avatar_url: author.avatar || '',
         is_official: Boolean(isOfficial),
         dual_count: 0,
+        pet_count: 0,
         downloads: 0,
+        likes: 0,
+        favorites: 0,
         themeSet: new Set(),
         themes: [],
       };
@@ -950,7 +1022,10 @@ function buildContributorsLeaderboard(themes) {
     if (bucket.themeSet.has(theme.id)) continue;
     bucket.themeSet.add(theme.id);
     if (theme.has_light && theme.has_dark) bucket.dual_count += 1;
+    if (theme.has_composer_pet) bucket.pet_count += 1;
     bucket.downloads += Number(theme.downloads || 0);
+    bucket.likes += Number(theme.likes || 0);
+    bucket.favorites += Number(theme.favorites || 0);
     bucket.themes.push(theme.id);
   }
 
@@ -965,13 +1040,22 @@ function buildContributorsLeaderboard(themes) {
     avatar_url: b.avatar_url,
     theme_count: b.themes.length,
     downloads: b.downloads,
-    score: b.themes.length * 100 + b.dual_count * 25 + b.downloads,
+    likes: b.likes,
+    favorites: b.favorites,
+    score:
+      b.themes.length * 100 +
+      b.dual_count * 25 +
+      b.pet_count * 35 +
+      b.downloads +
+      b.likes * 3 +
+      b.favorites * 2,
     themes: b.themes,
   }));
 
   list.sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
     if (b.downloads !== a.downloads) return b.downloads - a.downloads;
+    if (b.likes !== a.likes) return b.likes - a.likes;
     if (b.theme_count !== a.theme_count) return b.theme_count - a.theme_count;
     return a.name.localeCompare(b.name);
   });
@@ -987,7 +1071,7 @@ function buildContributorsLeaderboard(themes) {
   return list;
 }
 
-function parseThemeCandidate(candidate, downloadStats, studioStats) {
+function parseThemeCandidate(candidate, downloadStats, studioStats, existingTimestamps, fallbackNowIso) {
   const { packDir, sourcePath, slug, dirAuthor, isLegacyFlat } = candidate;
   const errors = [];
   if (!/^[a-z0-9][a-z0-9-]{1,62}$/.test(slug)) {
@@ -1210,8 +1294,16 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
     identity.legacyId && identity.legacyId.toLowerCase() !== identity.installId.toLowerCase()
       ? downloadStats.get(identity.legacyId.toLowerCase()) || 0
       : 0;
-  const studioDl = studioStats.get(identity.uid.toLowerCase()) || 0;
+  const uidLower = identity.uid.toLowerCase();
+  const studioDl = studioStats.themes.get(uidLower) || 0;
   const downloads = Math.max(currentDl + legacyDl, studioDl);
+  const recentDownloads = studioStats.recentInstalls.get(uidLower) || 0;
+  const react = studioStats.reactions.get(uidLower) || { likes: 0, favorites: 0 };
+  const { publishedAt, updatedAt } = resolveThemeTimestamps(
+    sourcePath,
+    existingTimestamps.get(uidLower),
+    fallbackNowIso,
+  );
 
   return {
     errors: [],
@@ -1238,6 +1330,11 @@ function parseThemeCandidate(candidate, downloadStats, studioStats) {
       coverDarkBg,
       repoUrl,
       downloads,
+      recentDownloads,
+      likes: react.likes,
+      favorites: react.favorites,
+      publishedAt,
+      updatedAt,
     },
   };
 }
@@ -1327,6 +1424,11 @@ function finalizeThemePack(parsed) {
     coverDarkBg,
     repoUrl,
     downloads,
+    recentDownloads,
+    likes,
+    favorites,
+    publishedAt,
+    updatedAt,
   } = parsed;
 
   const canonicalDisplayEn = i18n.en?.displayName || manifest.displayName || candidate.slug;
@@ -1404,6 +1506,11 @@ function finalizeThemePack(parsed) {
     sha256,
     size_bytes: zipBuf.length,
     downloads,
+    ...(recentDownloads > 0 ? { recent_downloads: recentDownloads } : {}),
+    ...(likes > 0 ? { likes } : {}),
+    ...(favorites > 0 ? { favorites } : {}),
+    published_at: publishedAt,
+    updated_at: updatedAt,
     variants,
   };
   return { errors: [], entry, fullI18n: i18n };
@@ -1498,8 +1605,10 @@ async function main() {
     process.exit(1);
   };
 
+  const existingTimestamps = readExistingRegistryTimestamps();
+  const fallbackNowIso = new Date().toISOString();
   for (const candidate of candidates) {
-    const res = parseThemeCandidate(candidate, downloadStats, studioStats);
+    const res = parseThemeCandidate(candidate, downloadStats, studioStats, existingTimestamps, fallbackNowIso);
     if (res.errors.length > 0) {
       hasFailure = true;
       failureEntries.push({ sourcePath: candidate.sourcePath, errors: res.errors });

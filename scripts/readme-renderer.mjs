@@ -146,12 +146,27 @@ function renderCreatorWall(contributors, lang, submitUrl, siteUrl = DEFAULT_SITE
   return lines.join('\n');
 }
 
+function themeHotScore(t) {
+  return (
+    Number(t?.downloads || 0) +
+    Number(t?.recent_downloads || 0) * 2 +
+    Number(t?.likes || 0) * 3 +
+    Number(t?.favorites || 0) * 2 +
+    (t?.has_composer_pet ? 4 : 0)
+  );
+}
+
+function themePublishedMs(t) {
+  const ms = Date.parse(String(t?.published_at || ''));
+  return Number.isFinite(ms) ? ms : 0;
+}
+
 function renderHotRanking(themes, lang) {
   const ranked = [...themes].sort((a, b) => {
+    const hotDiff = themeHotScore(b) - themeHotScore(a);
+    if (hotDiff !== 0) return hotDiff;
     if ((b.downloads || 0) !== (a.downloads || 0)) return (b.downloads || 0) - (a.downloads || 0);
-    const dualDiff = Number(b.has_light && b.has_dark) - Number(a.has_light && a.has_dark);
-    if (dualDiff !== 0) return dualDiff;
-    return a.slug.localeCompare(b.slug);
+    return themePublishedMs(b) - themePublishedMs(a) || a.slug.localeCompare(b.slug);
   });
   const lines = [
     lang === 'zh' ? '| # | 主题 | 安装 |' : '| # | Theme | Installs |',
@@ -173,7 +188,7 @@ function isOfficialTheme(theme) {
 /**
  * 为 README 挑出固定数量（默认 6 套）的精选门面主题：
  * 1. 第 1 位保留官方招牌主题（antigravity-studio）；
- * 2. 接着优先展示最多 4 套社区主题（按热门安装 + 名称排序），给社区创作者主舞台；
+ * 2. 接着优先展示最多 2 套近期新上架的社区主题 + 其余热门社区主题（社区共占最多 4 席）；
  * 3. 剩余槽位由热门官方主题补齐，保证 README 永远定高不膨胀。
  */
 function pickFeaturedThemes(themes, limit = README_GALLERY_LIMIT) {
@@ -188,23 +203,24 @@ function pickFeaturedThemes(themes, limit = README_GALLERY_LIMIT) {
 
   const officialAll = themes.filter((t) => isOfficialTheme(t));
   const communityAll = themes.filter((t) => !isOfficialTheme(t));
-  const byPopularity = (a, b) => {
-    if ((b.downloads || 0) !== (a.downloads || 0)) return (b.downloads || 0) - (a.downloads || 0);
-    if (Number(Boolean(b.has_composer_pet)) !== Number(Boolean(a.has_composer_pet))) {
-      return Number(Boolean(b.has_composer_pet)) - Number(Boolean(a.has_composer_pet));
-    }
-    return a.slug.localeCompare(b.slug);
-  };
+  const byHot = (a, b) =>
+    themeHotScore(b) - themeHotScore(a) ||
+    themePublishedMs(b) - themePublishedMs(a) ||
+    a.slug.localeCompare(b.slug);
+  const byNewest = (a, b) => themePublishedMs(b) - themePublishedMs(a) || byHot(a, b);
 
   pushOne(officialAll.find((t) => t.slug === 'antigravity-studio') || officialAll[0]);
-  const communityQuota = Math.min(4, limit - picked.length);
-  for (const t of [...communityAll].sort(byPopularity).slice(0, communityQuota)) {
+  const freshCommunity = [...communityAll].sort(byNewest).slice(0, 2);
+  for (const t of freshCommunity) pushOne(t);
+  const communityTarget = Math.min(4, limit - 1);
+  for (const t of [...communityAll].sort(byHot)) {
+    if (picked.length >= 1 + communityTarget) break;
     pushOne(t);
   }
-  for (const t of [...officialAll].sort(byPopularity)) {
+  for (const t of [...officialAll].sort(byHot)) {
     pushOne(t);
   }
-  for (const t of [...communityAll].sort(byPopularity)) {
+  for (const t of [...communityAll].sort(byHot)) {
     pushOne(t);
   }
   return picked;

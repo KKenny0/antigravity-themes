@@ -1737,10 +1737,21 @@
         return true;
       });
 
+      const publishedMs = (th) => {
+        const ms = Date.parse(String(th.published_at || ''));
+        return Number.isFinite(ms) ? ms : 0;
+      };
+      const isFreshNew = (th) => {
+        const ms = publishedMs(th);
+        return ms > 0 && Date.now() - ms <= 7 * 86400000;
+      };
+      const hotScore = (th) =>
+        (th.downloads || 0) + (th.recent_downloads || 0) * 2 + (th.likes || 0) * 3 + (th.favorites || 0) * 2 + (th.has_composer_pet ? 4 : 0);
+
       if (state.sort === 'popular') {
-        list = [...list].sort((a, b) => (b.downloads || 0) - (a.downloads || 0) || a.slug.localeCompare(b.slug));
+        list = [...list].sort((a, b) => hotScore(b) - hotScore(a) || publishedMs(b) - publishedMs(a) || a.slug.localeCompare(b.slug));
       } else if (state.sort === 'newest') {
-        list = [...list].reverse();
+        list = [...list].sort((a, b) => publishedMs(b) - publishedMs(a) || b._index - a._index);
       } else if (state.sort === 'name') {
         list = [...list].sort((a, b) => {
           const na = state.lang === 'zh' && a.display_name_zh ? a.display_name_zh : a.display_name;
@@ -1748,13 +1759,19 @@
           return na.localeCompare(nb, state.lang === 'zh' ? 'zh-CN' : 'en');
         });
       } else {
-        // Featured: showcase flagship + community creations near top, then popular themes
+        // Featured: showcase flagship + fresh arrivals + community creations near top, then hot themes
         list = [...list].sort((a, b) => {
-          const aFlag = a.slug === 'antigravity-studio' ? 2 : (!isOfficialTheme(a) ? 1 : 0);
-          const bFlag = b.slug === 'antigravity-studio' ? 2 : (!isOfficialTheme(b) ? 1 : 0);
-          if (bFlag !== aFlag) return bFlag - aFlag;
-          if ((b.downloads || 0) !== (a.downloads || 0)) return (b.downloads || 0) - (a.downloads || 0);
-          return a._index - b._index;
+          const rankTier = (th) => {
+            if (th.slug === 'antigravity-studio') return 3;
+            if (!isOfficialTheme(th) && isFreshNew(th)) return 2;
+            if (!isOfficialTheme(th) || isFreshNew(th)) return 1;
+            return 0;
+          };
+          const tierDiff = rankTier(b) - rankTier(a);
+          if (tierDiff !== 0) return tierDiff;
+          const hotDiff = hotScore(b) - hotScore(a);
+          if (hotDiff !== 0) return hotDiff;
+          return publishedMs(b) - publishedMs(a) || a._index - b._index;
         });
       }
       return list;
