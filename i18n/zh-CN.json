@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-22T05:15:08.978Z",
+  "generated_at": "2026-12-22T05:35:50.736Z",
   "themes": {
     "dellanio/spacetime": {
       "displayName": "时空 Spacetime",
@@ -101,7 +101,7 @@
     },
     "yuzhiqiang1993/shiba-on-duty": {
       "displayName": "柴犬值班",
-      "description": "白天暖阳木廊，夜里星空暖灯，一只戴红领巾的像素柴犬守在输入框上陪你写代码。",
+      "description": "白天暖阳木廊，夜里星空暖灯，一只戴红领巾的元气柴犬守在输入框上陪你写代码。",
       "labels": {
         "dark": "柴犬值班",
         "light": "柴犬值班"
