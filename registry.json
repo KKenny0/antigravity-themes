@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T05:45:39.028Z",
+  "generated_at": "2026-12-22T06:19:04.932Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -1337,7 +1337,7 @@
           }
         }
       },
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -1360,19 +1360,19 @@
       "has_wallpaper": true,
       "has_composer_pet": true,
       "cover_path": "themes/yuzhiqiang1993/shiba-on-duty/assets/home-light.svg",
-      "cover_rendering": "pixelated",
-      "cover_background": "#faf3e4",
+      "cover_rendering": "auto",
+      "cover_background": "#ede4d5",
       "cover_light_path": "themes/yuzhiqiang1993/shiba-on-duty/assets/home-light.svg",
-      "cover_light_background": "#faf3e4",
+      "cover_light_background": "#ede4d5",
       "cover_dark_path": "themes/yuzhiqiang1993/shiba-on-duty/assets/home-dark.svg",
-      "cover_dark_background": "#1b1721",
+      "cover_dark_background": "#241f1c",
       "archive_path": "dist/shiba-on-duty-24370ed5.agtheme",
-      "sha256": "1a9d34fa85110cece4bc0519334c8a042c38fd1d0e07c3f24eb84a5818110aa4",
-      "size_bytes": 88659,
+      "sha256": "4d78382c4633ec51dc7819f876414ee3303507dc4e71d38785df61a13cca3827",
+      "size_bytes": 112643,
       "downloads": 2,
       "recent_downloads": 2,
       "published_at": "2026-12-22T01:51:21.000Z",
-      "updated_at": "2026-12-22T05:45:21.000Z",
+      "updated_at": "2026-12-22T06:18:46.000Z",
       "variants": [
         {
           "id": "shiba-on-duty-dark-24370ed5",
@@ -1381,11 +1381,11 @@
           "mode": "dark",
           "has_wallpaper": true,
           "preview": {
-            "background": "#1b1721",
-            "surface": "#251f2c",
-            "sidebar": "#15121aeb",
-            "primary": "#f5a552",
-            "foreground": "#f8efe2"
+            "background": "#241f1c",
+            "surface": "#2b2521f2",
+            "sidebar": "#1f1b18f0",
+            "primary": "#cf925c",
+            "foreground": "#d6c9b8"
           }
         },
         {
@@ -1395,11 +1395,11 @@
           "mode": "light",
           "has_wallpaper": true,
           "preview": {
-            "background": "#faf3e4",
-            "surface": "#fff9edf2",
-            "sidebar": "#efe4ceee",
-            "primary": "#b8541a",
-            "foreground": "#2e2016"
+            "background": "#ede4d5",
+            "surface": "#f2eadcf2",
+            "sidebar": "#e6dccbf0",
+            "primary": "#a35a32",
+            "foreground": "#4c3d31"
           }
         }
       ]
