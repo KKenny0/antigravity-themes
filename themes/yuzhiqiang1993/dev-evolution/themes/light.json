@@ -11,16 +11,16 @@
     "sidebar": "#e4e0d7f0",
     "card": "#f2efe8f2",
     "homeGlow": "#5e9e9424",
-    "border": "#aba69a68",
-    "cardBorder": "#b8b3a688",
+    "border": "#9c9689a8",
+    "cardBorder": "#aaa396b8",
     "link": "#385f82",
     "success": "#3b6e56",
     "warning": "#8d6228",
     "error": "#9c4343",
     "sidebarStrong": "#dcd7ccf5",
     "cardStrong": "#e9e5dc",
-    "borderStrong": "#918c7f99",
-    "cardBorderStrong": "#9f998cb0"
+    "borderStrong": "#807b6fd4",
+    "cardBorderStrong": "#8d877ad9"
   },
   "syntax": {
     "comment": "#6b7075",
@@ -51,7 +51,12 @@
     "chat": {
       "src": "assets/chat-light.svg",
       "rendering": "auto",
-      "opacity": 0.86
+      "opacity": 0.9
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-light.svg",
+      "rendering": "auto",
+      "opacity": 0.92
     }
   }
 }

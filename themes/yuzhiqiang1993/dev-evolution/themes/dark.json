@@ -4,54 +4,59 @@
   "mode": "dark",
   "seeds": {
     "background": "#1f232a",
-    "foreground": "#d2d7df",
-    "primary": "#6eb3a6",
+    "foreground": "#c2c7cf",
+    "primary": "#68ab9e",
     "primaryForeground": "#132220",
-    "codeForeground": "#88c4b8",
-    "sidebar": "#1a1e24f0",
-    "card": "#262b33f2",
-    "homeGlow": "#6eb3a620",
-    "border": "#3f465280",
-    "cardBorder": "#4a52608c",
-    "link": "#86b4dc",
-    "success": "#83ba99",
-    "warning": "#d6ae6c",
-    "error": "#d48380",
-    "sidebarStrong": "#16191ff5",
-    "cardStrong": "#2d333d",
-    "borderStrong": "#586170b0",
-    "cardBorderStrong": "#636d7db8"
+    "codeForeground": "#7eb6ab",
+    "sidebar": "#191d23f0",
+    "card": "#262b34f0",
+    "homeGlow": "#68ab9e1e",
+    "border": "#5a6475b8",
+    "cardBorder": "#657184c4",
+    "link": "#7faad1",
+    "success": "#7db292",
+    "warning": "#cba669",
+    "error": "#cb7f7c",
+    "sidebarStrong": "#151920f5",
+    "cardStrong": "#2c323df5",
+    "borderStrong": "#748299e0",
+    "cardBorderStrong": "#8291aae8"
   },
   "syntax": {
     "comment": "#848d99",
-    "punctuation": "#a3acb8",
-    "property": "#86b4dc",
-    "deleted": "#d48380",
-    "inserted": "#83ba99",
-    "tag": "#cf8c82",
-    "constant": "#b59cd1",
-    "number": "#b59cd1",
-    "string": "#95bf9a",
-    "attrName": "#86b4dc",
-    "builtin": "#6eb3a6",
-    "operator": "#cf8c82",
-    "variable": "#d2d7df",
-    "attrValue": "#95bf9a",
-    "keyword": "#cf8c82",
-    "function": "#86b4dc",
-    "className": "#d6ae6c",
-    "regex": "#d6ae6c"
+    "punctuation": "#9ca5b2",
+    "property": "#7faad1",
+    "deleted": "#cb7f7c",
+    "inserted": "#7db292",
+    "tag": "#c7877e",
+    "constant": "#ae97c9",
+    "number": "#ae97c9",
+    "string": "#8eb693",
+    "attrName": "#7faad1",
+    "builtin": "#68ab9e",
+    "operator": "#c7877e",
+    "variable": "#c2c7cf",
+    "attrValue": "#8eb693",
+    "keyword": "#c7877e",
+    "function": "#7faad1",
+    "className": "#cba669",
+    "regex": "#cba669"
   },
   "wallpapers": {
     "home": {
       "src": "assets/home-dark.svg",
       "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 0.92
     },
     "chat": {
       "src": "assets/chat-dark.svg",
       "rendering": "auto",
-      "opacity": 0.86
+      "opacity": 0.9
+    },
+    "chatColumn": {
+      "src": "assets/chat-column-dark.svg",
+      "rendering": "auto",
+      "opacity": 0.92
     }
   }
 }
