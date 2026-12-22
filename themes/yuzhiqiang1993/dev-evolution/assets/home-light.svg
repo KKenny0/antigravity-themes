@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgL" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#e5e1d7"/>
+      <stop offset="55%" stop-color="#ece9e1"/>
+      <stop offset="100%" stop-color="#ece9e1"/>
+    </linearGradient>
+    <radialGradient id="sunL" cx="50%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#f5efe0" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#dfe8e3" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ece9e1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGridL" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="18" r="1.25" fill="#9a968b" opacity="0.26"/>
+    </pattern>
+    <style>
+      .drift { animation: devDrift 9s ease-in-out infinite alternate; }
+      .pulse { animation: devPulse 6s ease-in-out infinite alternate; }
+      @keyframes devDrift { from { transform: translateY(0px); } to { transform: translateY(-6px); } }
+      @keyframes devPulse { from { opacity: 0.42; } to { opacity: 0.72; } }
+      @media (prefers-reduced-motion: reduce) {
+        .drift, .pulse { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgL)"/>
+  <rect width="1600" height="520" fill="url(#dotGridL)"/>
+  <rect width="1600" height="600" fill="url(#sunL)"/>
+
+  <!-- Subtle sunlit studio window light beams -->
+  <g opacity="0.18">
+    <polygon points="180,0 440,0 240,460 0,460" fill="#fbf7eb"/>
+    <polygon points="1180,0 1440,0 1600,380 1340,380" fill="#fbf7eb"/>
+  </g>
+
+  <!-- Left floating mini terminal / git log card (upper safe zone y=70..320) -->
+  <g class="drift" transform="translate(135, 92)" opacity="0.62">
+    <rect x="0" y="0" width="290" height="168" rx="14" fill="#f4f1ea" stroke="#b8b2a5" stroke-width="1.6"/>
+    <circle cx="22" cy="20" r="4.5" fill="#c7837b"/>
+    <circle cx="38" cy="20" r="4.5" fill="#d4ad68"/>
+    <circle cx="54" cy="20" r="4.5" fill="#6aa58d"/>
+    <line x1="0" y1="36" x2="290" y2="36" stroke="#c8c2b6" stroke-width="1.2"/>
+    <g fill="#7c858b" opacity="0.72">
+      <rect x="20" y="54" width="68" height="7" rx="3.5" fill="#3e8277"/>
+      <rect x="98" y="54" width="124" height="7" rx="3.5"/>
+      <rect x="34" y="76" width="142" height="7" rx="3.5"/>
+      <rect x="186" y="76" width="54" height="7" rx="3.5" fill="#a8793e"/>
+      <rect x="34" y="98" width="96" height="7" rx="3.5" fill="#4f7496"/>
+      <rect x="140" y="98" width="88" height="7" rx="3.5"/>
+      <rect x="20" y="120" width="110" height="7" rx="3.5"/>
+      <rect x="20" y="140" width="56" height="7" rx="3.5" fill="#3e8277"/>
+    </g>
+  </g>
+
+  <!-- Right floating career timeline card (Boba -> Coffee -> Thermos progression!) -->
+  <g class="drift" transform="translate(1175, 86)" opacity="0.62">
+    <rect x="0" y="0" width="295" height="176" rx="14" fill="#f4f1ea" stroke="#b8b2a5" stroke-width="1.6"/>
+    <line x1="28" y1="54" x2="264" y2="54" stroke="#b8b2a5" stroke-width="2" stroke-dasharray="5 5"/>
+    <!-- Stage 1 node (Mint) -->
+    <circle cx="52" cy="54" r="10" fill="#4aa694" stroke="#f4f1ea" stroke-width="3"/>
+    <rect x="28" y="78" width="48" height="7" rx="3.5" fill="#4aa694" opacity="0.8"/>
+    <!-- Stage 2 node (Slate Blue) -->
+    <circle cx="148" cy="54" r="10" fill="#5b7aa8" stroke="#f4f1ea" stroke-width="3"/>
+    <rect x="122" y="78" width="52" height="7" rx="3.5" fill="#5b7aa8" opacity="0.8"/>
+    <!-- Stage 3 node (Plaid Terracotta) -->
+    <circle cx="242" cy="54" r="10" fill="#b85b56" stroke="#f4f1ea" stroke-width="3"/>
+    <rect x="216" y="78" width="52" height="7" rx="3.5" fill="#b85b56" opacity="0.8"/>
+    <!-- Subtle commit activity bars -->
+    <g transform="translate(26, 112)" opacity="0.65">
+      <rect x="0" y="22" width="16" height="20" rx="4" fill="#89b5ac"/>
+      <rect x="24" y="14" width="16" height="28" rx="4" fill="#6fa69b"/>
+      <rect x="48" y="26" width="16" height="16" rx="4" fill="#89b5ac"/>
+      <rect x="72" y="8" width="16" height="34" rx="4" fill="#5e87a6"/>
+      <rect x="96" y="18" width="16" height="24" rx="4" fill="#6f94b0"/>
+      <rect x="120" y="6" width="16" height="36" rx="4" fill="#587aa1"/>
+      <rect x="144" y="16" width="16" height="26" rx="4" fill="#b57a75"/>
+      <rect x="168" y="4" width="16" height="38" rx="4" fill="#ba645e"/>
+      <rect x="192" y="12" width="16" height="30" rx="4" fill="#b57a75"/>
+      <rect x="216" y="2" width="16" height="40" rx="4" fill="#9c5550"/>
+    </g>
+  </g>
+
+  <!-- Center-top minimalist </> emblem arch (leaves clean breathing space for centered greeting) -->
+  <g class="pulse" transform="translate(800, 128)" fill="none" stroke="#6d8f88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.48">
+    <path d="M -38 -14 L -56 0 L -38 14"/>
+    <path d="M 38 -14 L 56 0 L 38 14"/>
+    <path d="M 10 -20 L -10 20"/>
+    <circle cx="0" cy="0" r="78" stroke="#a6b3ab" stroke-width="1.3" stroke-dasharray="4 8"/>
+  </g>
+</svg>

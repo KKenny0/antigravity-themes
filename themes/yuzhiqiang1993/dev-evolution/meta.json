@@ -1,0 +1,21 @@
+{
+  "i18n": {
+    "en": {
+      "displayName": "Dev Evolution",
+      "description": "Soft studio daylight by day and warm terminal slate by night—starring a chibi programmer who evolves from a boba-sipping junior to a plaid-shirt senior architect as your chat deepens.",
+      "labels": {
+        "light": "Dev Evolution",
+        "dark": "Dev Evolution"
+      }
+    },
+    "zh-CN": {
+      "displayName": "码农进化论",
+      "description": "白天柔和纸感工位，夜里护眼深灰终端，随上下文占用从踩滑板的阳光初级进化为坐老板椅的发福格子衫架构师，压缩上下文还能满血回春。",
+      "labels": {
+        "light": "码农进化论",
+        "dark": "码农进化论"
+      }
+    }
+  },
+  "tags": ["dual", "light", "dark", "developer", "programmer", "chibi", "animated"]
+}

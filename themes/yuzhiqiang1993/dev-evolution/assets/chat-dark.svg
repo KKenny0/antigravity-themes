@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="chatBgD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c2027"/>
+      <stop offset="50%" stop-color="#1f232a"/>
+      <stop offset="100%" stop-color="#1d2128"/>
+    </linearGradient>
+    <radialGradient id="chatGlowD" cx="84%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#3e6e68" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1f232a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="chatDotsD" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="22" cy="22" r="1.0" fill="#7c8a9e" opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#chatBgD)"/>
+  <rect width="1600" height="900" fill="url(#chatDotsD)"/>
+  <rect width="1600" height="900" fill="url(#chatGlowD)"/>
+  <g fill="none" stroke="#617385" stroke-width="1.5" opacity="0.22">
+    <path d="M 48 90 L 48 48 L 90 48"/>
+    <path d="M 1552 810 L 1552 852 L 1510 852"/>
+  </g>
+</svg>

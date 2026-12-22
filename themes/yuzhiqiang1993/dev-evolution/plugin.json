@@ -1,0 +1,227 @@
+{
+  "name": "dev-evolution",
+  "displayName": "Dev Evolution",
+  "description": "Soft studio daylight by day and warm terminal slate by night—starring a chibi programmer who evolves from a boba-sipping junior to a plaid-shirt senior architect as your chat deepens.",
+  "version": "1.0.0",
+  "author": {
+    "name": "yuzhiqiang1993",
+    "url": "https://github.com/yuzhiqiang1993"
+  },
+  "tags": ["dual", "light", "dark", "developer", "programmer", "chibi", "animated"],
+  "i18n": {
+    "en": {
+      "displayName": "Dev Evolution",
+      "description": "Soft studio daylight by day and warm terminal slate by night—starring a chibi programmer who evolves from a boba-sipping junior to a plaid-shirt senior architect as your chat deepens.",
+      "labels": {
+        "light": "Dev Evolution",
+        "dark": "Dev Evolution"
+      }
+    },
+    "zh-CN": {
+      "displayName": "码农进化论",
+      "description": "白天柔和纸感工位，夜里护眼深灰终端，随上下文占用从踩滑板的阳光初级进化为坐老板椅的发福格子衫架构师，压缩上下文还能满血回春。",
+      "labels": {
+        "light": "码农进化论",
+        "dark": "码农进化论"
+      }
+    }
+  },
+  "composerPet": {
+    "version": 1,
+    "name": "Dev Evolution",
+    "sprite": "assets/coder-junior.png",
+    "sheetLayout": "single-5x8",
+    "rendering": "auto",
+    "displaySize": 54,
+    "narrowSize": 42,
+    "facing": "left",
+    "groundOffsetY": 8,
+    "palette": {
+      "light": {
+        "water": "#5c8c84",
+        "glint": "#2f746b",
+        "paper": "#f2efe8",
+        "ink": "#2e353d"
+      },
+      "dark": {
+        "water": "#6eb3a6",
+        "glint": "#9bd8cc",
+        "paper": "#252931",
+        "ink": "#d6dbe3"
+      }
+    },
+    "effects": {
+      "ripple": true,
+      "bubbles": false,
+      "subagentSquad": true
+    },
+    "captions": {
+      "zh-CN": {
+        "sleep": "歇会儿，顺便炫口奶茶",
+        "typing": "有新需求？我来试试！",
+        "thinking": "等等，我先查下文档…",
+        "deepThinking": "翻资料中 · {sec}s",
+        "idea": "懂了！马上写",
+        "replying": "火力全开写码中…",
+        "replySpeed": "起飞输出 · {tps}",
+        "replyTurbo": "手速拉满 · {tps}",
+        "waitConfirm": "写好啦，帮我看看？",
+        "compacting": "理一下思路笔记…",
+        "switching": "切个号继续跑…",
+        "switched": "切好了，接着上！",
+        "toolFallback": "跑个工具看看…",
+        "working": "正在埋头敲码…",
+        "retrying": "不对，我再试一次",
+        "errQuota": "额度见底了…",
+        "errRate": "触发限流了 (429)",
+        "errCtx": "上下文装不下了",
+        "errAuth": "登录态过期了",
+        "errBusy": "上游有点挤…",
+        "errNet": "网络好像断了",
+        "errGeneric": "报错了，我马上排查！"
+      },
+      "en": {
+        "sleep": "Boba break…",
+        "typing": "New task? Let me try!",
+        "thinking": "Wait, checking docs…",
+        "deepThinking": "Reading docs · {sec}s",
+        "idea": "Got it! Writing now",
+        "replying": "Full throttle coding…",
+        "replySpeed": "Cruising · {tps}",
+        "replyTurbo": "Max speed · {tps}",
+        "waitConfirm": "Done, take a look?",
+        "compacting": "Sorting my notes…",
+        "switching": "Swapping account…",
+        "switched": "Swapped, back on it!",
+        "toolFallback": "Running a tool…",
+        "working": "Heads-down coding…",
+        "retrying": "Let me retry that",
+        "errQuota": "Out of quota…",
+        "errRate": "Rate limited (429)",
+        "errCtx": "Context full…",
+        "errAuth": "Session expired",
+        "errBusy": "Upstream crowded…",
+        "errNet": "Connection dropped",
+        "errGeneric": "Error! Investigating!"
+      }
+    },
+    "stages": [
+      {
+        "id": "mid",
+        "minContextPct": 30,
+        "sprite": "assets/coder-mid.png",
+        "sheetLayout": "single-5x8",
+        "captions": {
+          "zh-CN": {
+            "stageUp": "需求上强度了，交给我",
+            "sleep": "冰美式续杯，缓五分钟",
+            "typing": "需求定稿了吗，说吧",
+            "thinking": "有数，先理清边界…",
+            "deepThinking": "拆解方案 · {sec}s",
+            "idea": "链路通了，直接干",
+            "replying": "稳步推进中…",
+            "replySpeed": "稳定产出 · {tps}",
+            "replyTurbo": "冲刺交付 · {tps}",
+            "waitConfirm": "改好了，确认下变更",
+            "compacting": "压缩冗余上下文…",
+            "switching": "切备用通道续跑…",
+            "switched": "已切通，继续跑",
+            "toolFallback": "调工具核对现场…",
+            "working": "按方案落地中…",
+            "retrying": "回退重试一下…",
+            "errQuota": "额度耗尽，先歇会",
+            "errRate": "触发 429，排队中",
+            "errCtx": "上下文超限了",
+            "errAuth": "凭证失效，需刷新",
+            "errBusy": "上游高负载排队",
+            "errNet": "连接闪断，待恢复",
+            "errGeneric": "稳住，先看堆栈"
+          },
+          "en": {
+            "stageUp": "Specs got real—on me",
+            "sleep": "Refilling iced coffee…",
+            "typing": "Spec locked? Go ahead",
+            "thinking": "Mapping edge cases…",
+            "deepThinking": "Scoping fix · {sec}s",
+            "idea": "Path clear, shipping",
+            "replying": "Shipping steady…",
+            "replySpeed": "Steady · {tps}",
+            "replyTurbo": "Sprint · {tps}",
+            "waitConfirm": "Ready, check the diff",
+            "compacting": "Trimming context…",
+            "switching": "Failover in progress…",
+            "switched": "Routed, resuming",
+            "toolFallback": "Checking runtime…",
+            "working": "Implementing plan…",
+            "retrying": "Rolling back to retry…",
+            "errQuota": "Quota spent, break",
+            "errRate": "429 queued",
+            "errCtx": "Context overflow",
+            "errAuth": "Token expired",
+            "errBusy": "Upstream overloaded",
+            "errNet": "Link flapped",
+            "errGeneric": "Steady, read trace"
+          }
+        }
+      },
+      {
+        "id": "senior",
+        "minContextPct": 60,
+        "sprite": "assets/coder-senior.png",
+        "sheetLayout": "single-5x8",
+        "captions": {
+          "zh-CN": {
+            "stageUp": "……行，我来。",
+            "sleep": "闭目养神。",
+            "typing": "说重点。",
+            "thinking": "看全局。",
+            "deepThinking": "推演 · {sec}s",
+            "idea": "明了。",
+            "replying": "落码。",
+            "replySpeed": "输出 · {tps}",
+            "replyTurbo": "降维 · {tps}",
+            "waitConfirm": "批一下。",
+            "compacting": "剪枝。",
+            "switching": "切链路。",
+            "switched": "已续接。",
+            "toolFallback": "验现场。",
+            "working": "处理中。",
+            "retrying": "重跑。",
+            "errQuota": "没算力了。",
+            "errRate": "限流，等。",
+            "errCtx": "满了，剪。",
+            "errAuth": "鉴权失效。",
+            "errBusy": "上游拥堵。",
+            "errNet": "断链。",
+            "errGeneric": "……先接假发。"
+          },
+          "en": {
+            "stageUp": "…Fine. I'll handle it.",
+            "sleep": "Resting.",
+            "typing": "Get to the point.",
+            "thinking": "Full picture.",
+            "deepThinking": "Modeling · {sec}s",
+            "idea": "Clear.",
+            "replying": "Writing.",
+            "replySpeed": "Output · {tps}",
+            "replyTurbo": "Peak · {tps}",
+            "waitConfirm": "Sign off.",
+            "compacting": "Pruning.",
+            "switching": "Rerouting.",
+            "switched": "Resumed.",
+            "toolFallback": "Inspecting.",
+            "working": "Handling.",
+            "retrying": "Retry.",
+            "errQuota": "No compute.",
+            "errRate": "Throttled.",
+            "errCtx": "Prune ctx.",
+            "errAuth": "Auth stale.",
+            "errBusy": "Congested.",
+            "errNet": "Link down.",
+            "errGeneric": "…My wig."
+          }
+        }
+      }
+    ]
+  }
+}

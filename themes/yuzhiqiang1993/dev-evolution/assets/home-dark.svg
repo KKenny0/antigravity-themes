@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgD" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#191d24"/>
+      <stop offset="55%" stop-color="#1f232a"/>
+      <stop offset="100%" stop-color="#1f232a"/>
+    </linearGradient>
+    <radialGradient id="lampD" cx="50%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#4e8a80" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#3c506b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1f232a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGridD" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="18" r="1.2" fill="#8898ad" opacity="0.18"/>
+    </pattern>
+    <style>
+      .drift { animation: devDriftD 9s ease-in-out infinite alternate; }
+      .pulse { animation: devPulseD 6s ease-in-out infinite alternate; }
+      @keyframes devDriftD { from { transform: translateY(0px); } to { transform: translateY(-6px); } }
+      @keyframes devPulseD { from { opacity: 0.36; } to { opacity: 0.66; } }
+      @media (prefers-reduced-motion: reduce) {
+        .drift, .pulse { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgD)"/>
+  <rect width="1600" height="520" fill="url(#dotGridD)"/>
+  <rect width="1600" height="600" fill="url(#lampD)"/>
+
+  <!-- Left floating dark terminal card -->
+  <g class="drift" transform="translate(135, 92)" opacity="0.58">
+    <rect x="0" y="0" width="290" height="168" rx="14" fill="#252a33" stroke="#3c4452" stroke-width="1.6"/>
+    <circle cx="22" cy="20" r="4.5" fill="#cf7f7a"/>
+    <circle cx="38" cy="20" r="4.5" fill="#d4b06a"/>
+    <circle cx="54" cy="20" r="4.5" fill="#74b59e"/>
+    <line x1="0" y1="36" x2="290" y2="36" stroke="#353d4a" stroke-width="1.2"/>
+    <g fill="#6d7a8c" opacity="0.78">
+      <rect x="20" y="54" width="68" height="7" rx="3.5" fill="#6eb3a6"/>
+      <rect x="98" y="54" width="124" height="7" rx="3.5"/>
+      <rect x="34" y="76" width="142" height="7" rx="3.5"/>
+      <rect x="186" y="76" width="54" height="7" rx="3.5" fill="#d4ad6a"/>
+      <rect x="34" y="98" width="96" height="7" rx="3.5" fill="#7aa6cf"/>
+      <rect x="140" y="98" width="88" height="7" rx="3.5"/>
+      <rect x="20" y="120" width="110" height="7" rx="3.5"/>
+      <rect x="20" y="140" width="56" height="7" rx="3.5" fill="#6eb3a6"/>
+    </g>
+  </g>
+
+  <!-- Right floating dark career timeline card -->
+  <g class="drift" transform="translate(1175, 86)" opacity="0.58">
+    <rect x="0" y="0" width="295" height="176" rx="14" fill="#252a33" stroke="#3c4452" stroke-width="1.6"/>
+    <line x1="28" y1="54" x2="264" y2="54" stroke="#454f61" stroke-width="2" stroke-dasharray="5 5"/>
+    <circle cx="52" cy="54" r="10" fill="#6eb3a6" stroke="#252a33" stroke-width="3"/>
+    <rect x="28" y="78" width="48" height="7" rx="3.5" fill="#6eb3a6" opacity="0.75"/>
+    <circle cx="148" cy="54" r="10" fill="#7aa6cf" stroke="#252a33" stroke-width="3"/>
+    <rect x="122" y="78" width="52" height="7" rx="3.5" fill="#7aa6cf" opacity="0.75"/>
+    <circle cx="242" cy="54" r="10" fill="#cf827a" stroke="#252a33" stroke-width="3"/>
+    <rect x="216" y="78" width="52" height="7" rx="3.5" fill="#cf827a" opacity="0.75"/>
+    <g transform="translate(26, 112)" opacity="0.62">
+      <rect x="0" y="22" width="16" height="20" rx="4" fill="#4f857c"/>
+      <rect x="24" y="14" width="16" height="28" rx="4" fill="#639e94"/>
+      <rect x="48" y="26" width="16" height="16" rx="4" fill="#4f857c"/>
+      <rect x="72" y="8" width="16" height="34" rx="4" fill="#5c82a8"/>
+      <rect x="96" y="18" width="16" height="24" rx="4" fill="#6a91b8"/>
+      <rect x="120" y="6" width="16" height="36" rx="4" fill="#7aa6cf"/>
+      <rect x="144" y="16" width="16" height="26" rx="4" fill="#a86d67"/>
+      <rect x="168" y="4" width="16" height="38" rx="4" fill="#c97d76"/>
+      <rect x="192" y="12" width="16" height="30" rx="4" fill="#a86d67"/>
+      <rect x="216" y="2" width="16" height="40" rx="4" fill="#d48982"/>
+    </g>
+  </g>
+
+  <!-- Center-top soft glowing </> emblem -->
+  <g class="pulse" transform="translate(800, 128)" fill="none" stroke="#76b5a9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.45">
+    <path d="M -38 -14 L -56 0 L -38 14"/>
+    <path d="M 38 -14 L 56 0 L 38 14"/>
+    <path d="M 10 -20 L -10 20"/>
+    <circle cx="0" cy="0" r="78" stroke="#536173" stroke-width="1.3" stroke-dasharray="4 8"/>
+  </g>
+</svg>
