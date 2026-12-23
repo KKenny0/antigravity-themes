@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T07:43:33.147Z",
+  "generated_at": "2026-12-23T08:43:36.701Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -1338,7 +1338,7 @@
           }
         }
       },
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -1362,20 +1362,20 @@
       "has_composer_pet": true,
       "cover_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-light.svg",
       "cover_rendering": "auto",
-      "cover_background": "#ece9e1",
+      "cover_background": "#fafaf8",
       "cover_light_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-light.svg",
-      "cover_light_background": "#ece9e1",
+      "cover_light_background": "#fafaf8",
       "cover_dark_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-dark.svg",
       "cover_dark_background": "#1f232a",
       "archive_path": "dist/dev-evolution-972f8faf.agtheme",
-      "sha256": "e0ad3bd8ea7861ce4b7c66a060d388a4055705a4a5b473bfaceb105234a45646",
-      "size_bytes": 519601,
+      "sha256": "d9056915d0c6d30f8aa81b3582da62f30dfc5cbfd833437614388a696975b534",
+      "size_bytes": 582216,
       "downloads": 4,
       "recent_downloads": 4,
       "likes": 2,
       "favorites": 2,
       "published_at": "2026-12-22T08:28:58.000Z",
-      "updated_at": "2026-12-23T07:39:32.000Z",
+      "updated_at": "2026-12-23T08:43:05.000Z",
       "variants": [
         {
           "id": "dev-evolution-dark-972f8faf",
@@ -1398,11 +1398,11 @@
           "mode": "light",
           "has_wallpaper": true,
           "preview": {
-            "background": "#ece9e1",
-            "surface": "#f2efe8f2",
-            "sidebar": "#e4e0d7f0",
-            "primary": "#2f746b",
-            "foreground": "#313840"
+            "background": "#fafaf8",
+            "surface": "#ffffffeb",
+            "sidebar": "#f3f4f2f2",
+            "primary": "#266e65",
+            "foreground": "#272d35"
           }
         }
       ]
