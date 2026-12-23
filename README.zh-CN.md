@@ -107,8 +107,8 @@ node scripts/build-registry.mjs --check
 | # | 主题 | 安装 |
 | :---: | :--- | ---: |
 | 1 | [小章爱划水](dist/antigravity-studio-4a215d63.agtheme) | 100 |
-| 2 | [樱雪和纸](dist/sakura-washi-ca7795f4.agtheme) | 34 |
-| 3 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 8 |
+| 2 | [幽林三花](dist/forest-calico-c9be0801.agtheme) | 11 |
+| 3 | [樱雪和纸](dist/sakura-washi-ca7795f4.agtheme) | 34 |
 | 4 | [抹茶晨雾](dist/matcha-mist-0c0fa1f6.agtheme) | 26 |
 | 5 | [拿铁云窗](dist/latte-cloud-4fc6a70a.agtheme) | 24 |
 <!-- AUTO:HOT_ZH:END -->
@@ -120,15 +120,15 @@ node scripts/build-registry.mjs --check
 <!-- AUTO:CREATORS_ZH:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 183 分</sub></td>
-    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 127 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 189 分</sub></td>
+    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 128 分</sub></td>
   </tr>
 </table>
 
 | 排名 | 创作者 | 主题 | 安装 | 积分 | 代表作 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 8 | 183 | `forest-calico` |
-| 2 | [@dellanio](https://github.com/dellanio) | 1 | 2 | 127 | `spacetime` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 11 | 189 | `forest-calico` |
+| 2 | [@dellanio](https://github.com/dellanio) | 1 | 3 | 128 | `spacetime` |
 
 ### 维护者
 

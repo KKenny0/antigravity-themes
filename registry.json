@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T01:27:07.543Z",
+  "generated_at": "2026-12-23T04:06:19.800Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -16,10 +16,10 @@
       "url": "https://github.com/yuzhiqiang1993",
       "avatar_url": "https://avatars.githubusercontent.com/yuzhiqiang1993?s=64",
       "theme_count": 13,
-      "downloads": 311,
-      "likes": 7,
+      "downloads": 312,
+      "likes": 8,
       "favorites": 5,
-      "score": 2072,
+      "score": 2076,
       "themes": [
         "antigravity-studio-4a215d63",
         "sakura-washi-ca7795f4",
@@ -46,10 +46,10 @@
       "url": "https://github.com/msynannan",
       "avatar_url": "https://avatars.githubusercontent.com/msynannan?s=64",
       "theme_count": 1,
-      "downloads": 8,
-      "likes": 5,
+      "downloads": 11,
+      "likes": 6,
       "favorites": 0,
-      "score": 183,
+      "score": 189,
       "themes": [
         "forest-calico-c9be0801"
       ]
@@ -64,10 +64,10 @@
       "url": "https://github.com/dellanio",
       "avatar_url": "https://avatars.githubusercontent.com/dellanio?s=64",
       "theme_count": 1,
-      "downloads": 2,
+      "downloads": 3,
       "likes": 0,
       "favorites": 0,
-      "score": 127,
+      "score": 128,
       "themes": [
         "spacetime-d98e96ec"
       ]
@@ -136,8 +136,8 @@
       "sha256": "8fee35f0204511100507f50ced849305839bb2532dd80b668a80af9865988c6d",
       "size_bytes": 127759,
       "downloads": 100,
-      "recent_downloads": 15,
-      "likes": 3,
+      "recent_downloads": 17,
+      "likes": 4,
       "favorites": 1,
       "published_at": "2026-12-21T01:24:23.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
@@ -1176,8 +1176,8 @@
       "archive_path": "dist/spacetime-d98e96ec.agtheme",
       "sha256": "2fa390c95c3399ae7f0b7bcfd1b50aa5a4bc75badf84febf04d04a6fd6862f82",
       "size_bytes": 419711,
-      "downloads": 2,
-      "recent_downloads": 2,
+      "downloads": 3,
+      "recent_downloads": 3,
       "published_at": "2026-12-22T04:52:58.000Z",
       "updated_at": "2026-12-22T04:52:58.000Z",
       "variants": [
@@ -1273,9 +1273,9 @@
       "archive_path": "dist/forest-calico-c9be0801.agtheme",
       "sha256": "4d7be1052ceb83408cefeeaaf744a74900c5185a6a73ad034c06ac3aee1b99af",
       "size_bytes": 304023,
-      "downloads": 8,
-      "recent_downloads": 8,
-      "likes": 5,
+      "downloads": 11,
+      "recent_downloads": 11,
+      "likes": 6,
       "published_at": "2026-12-21T12:43:32.000Z",
       "updated_at": "2026-12-23T01:26:52.000Z",
       "variants": [
@@ -1338,7 +1338,7 @@
           }
         }
       },
-      "version": "1.0.2",
+      "version": "1.0.3",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -1368,14 +1368,14 @@
       "cover_dark_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-dark.svg",
       "cover_dark_background": "#1f232a",
       "archive_path": "dist/dev-evolution-972f8faf.agtheme",
-      "sha256": "9fe42473705a594c8765900b82ba1f50cbdec90ab61f0d1941c579fad33712ef",
-      "size_bytes": 653630,
-      "downloads": 3,
-      "recent_downloads": 3,
+      "sha256": "f81f81dabce3a326b4506d3f4fe9b6ab655cb98b29b5be95a5075515dd927fcd",
+      "size_bytes": 656235,
+      "downloads": 4,
+      "recent_downloads": 4,
       "likes": 2,
       "favorites": 2,
       "published_at": "2026-12-22T08:28:58.000Z",
-      "updated_at": "2026-12-22T11:36:33.000Z",
+      "updated_at": "2026-12-23T04:05:28.000Z",
       "variants": [
         {
           "id": "dev-evolution-dark-972f8faf",
