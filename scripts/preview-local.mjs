@@ -1015,15 +1015,24 @@ function renderHtml(initialPack) {
   <script>
     const INITIAL_PACK = ${safeInitial};
     const STATES = [
-      { id: 'sleep',       row: 3, cols: [0],             fps: 1.0, move: 0,    captionKey: 'sleep',        zh: '休眠休息',   en: 'Sleep',        sub: 'Row 3 · Col 0' },
-      { id: 'typing',      row: 0, cols: [0,1,2,3,4,5,6,7], fps: 5.2, move: 0,  captionKey: 'typing',       zh: '待机 / 打字', en: 'Idle/Typing',  sub: 'Row 0 · 8帧' },
-      { id: 'thinking',    row: 3, cols: [2,3,4,5,6,7],   fps: 4.0, move: 0.4,  captionKey: 'thinking',     zh: '思考慢走',   en: 'Thinking 0.4x', sub: 'Row 3 · C2..7' },
-      { id: 'replying',    row: 1, cols: [0,1,2,3,4,5,6,7], fps: 8.0, move: 1.45, captionKey: 'replySpeed',   zh: '常规巡游',   en: 'Cruise 1.45x', sub: 'Row 1 · 8帧' },
-      { id: 'turbo',       row: 1, cols: [0,1,2,3,4,5,6,7], fps: 12.0, move: 2.15, captionKey: 'replyTurbo',  zh: '飙速冲刺',   en: 'Turbo 2.15x',  sub: 'Row 1 · 发光' },
-      { id: 'working',     row: 2, cols: [0,1,2,3,4,5,6,7], fps: 6.8, move: 1.1, captionKey: 'toolFallback', zh: '工具干活',   en: 'Tool Work',    sub: 'Row 2 · 1.1x' },
-      { id: 'waitConfirm', row: 'wait', cols: [0,1,2,3,4,5,6,7], fps: 6.8, move: 0, captionKey: 'waitConfirm', zh: '等待确认', en: 'Wait Confirm', sub: 'Row 4/2 · 原地' },
-      { id: 'error',       row: 3, cols: [1],             fps: 1.0, move: 0,    captionKey: 'errQuota',     zh: '报错异常',   en: 'Error',        sub: 'Row 3 · Col 1' },
+      { id: 'sleep',       pose: 'sleep',  row: 3, cols: [0],             fps: 1.0, move: 0,    captionKey: 'sleep',        zh: '休眠休息',   en: 'Sleep',        sub: 'Row 3 · Col 0' },
+      { id: 'typing',      pose: 'typing', row: 0, cols: [0,1,2,3,4,5,6,7], fps: 5.2, move: 0,  captionKey: 'typing',       zh: '待机 / 打字', en: 'Idle/Typing',  sub: 'Row 0 · 8帧' },
+      { id: 'thinking',    pose: 'think',  row: 3, cols: [2,3,4,5,6,7],   fps: 4.0, move: 0.4,  captionKey: 'thinking',     zh: '思考慢走',   en: 'Thinking 0.4x', sub: 'Row 3 · C2..7' },
+      { id: 'replying',    pose: 'reply',  row: 1, cols: [0,1,2,3,4,5,6,7], fps: 8.0, move: 1.45, captionKey: 'replySpeed',   zh: '常规输出',   en: 'Reply 1.45x',  sub: 'Row 1 · 8帧' },
+      { id: 'turbo',       pose: 'reply',  row: 1, cols: [0,1,2,3,4,5,6,7], fps: 12.0, move: 2.15, captionKey: 'replyTurbo',  zh: '飙速冲刺',   en: 'Turbo 2.15x',  sub: 'Row 1 · 发光' },
+      { id: 'working',     pose: 'tool',   row: 2, cols: [0,1,2,3,4,5,6,7], fps: 6.8, move: 1.1, captionKey: 'toolFallback', zh: '工具干活',   en: 'Tool Work',    sub: 'Row 2 · 1.1x' },
+      { id: 'waitConfirm', pose: 'wait',   row: 'wait', cols: [0,1,2,3,4,5,6,7], fps: 6.8, move: 0, captionKey: 'waitConfirm', zh: '等待确认', en: 'Wait Confirm', sub: 'Row 4/2 · 原地' },
+      { id: 'error',       pose: 'error',  row: 3, cols: [1],             fps: 1.0, move: 0,    captionKey: 'errQuota',     zh: '报错异常',   en: 'Error',        sub: 'Row 3 · Col 1' },
     ];
+    function isStateStationary(st) {
+      const pet = app.bundle?.manifest?.composerPet;
+      const stageObj = typeof getActiveStageObj === 'function' ? getActiveStageObj() : null;
+      const list = Array.isArray(stageObj?.stationaryPoses) ? stageObj.stationaryPoses : pet?.stationaryPoses;
+      if (!Array.isArray(list) || !st) return false;
+      const norm = list.map((x) => String(x || '').trim().toLowerCase());
+      if (st.pose === 'reply') return norm.includes('reply') || norm.includes('walk');
+      return norm.includes(st.pose);
+    }
     const DEFAULT_CAPS = {
       'zh-CN': {
         sleep: '', typing: '准备干点什么大事？', thinking: '思考中…',
@@ -1250,6 +1259,7 @@ function renderHtml(initialPack) {
           }
         }
         renderPetSetup();
+        renderStateButtons();
         triggerTransition(promoted ? 'wake' : 'shift');
       }
       seg.querySelectorAll('button').forEach((btn) => {
@@ -1609,7 +1619,7 @@ function renderHtml(initialPack) {
             app.anim.frameIdx = (app.anim.frameIdx + Math.floor(app.anim.frameAcc)) % Math.max(1, st.cols.length);
             app.anim.frameAcc %= 1;
           }
-          if (app.tune.patrol && st.move > 0) {
+          if (app.tune.patrol && st.move > 0 && !isStateStationary(st)) {
             const track = $('petTrack');
             const size = app.tune.narrow ? app.tune.narrowSize : app.tune.displaySize;
             const maxX = Math.max(16, (track?.clientWidth || 560) - size - 16);
@@ -1627,9 +1637,14 @@ function renderHtml(initialPack) {
     function renderStateButtons() {
       const hasDedicatedWait = (app.spriteInfo.rowsPerMode || 4) >= 5;
       $('stateGrid').innerHTML = STATES.map((s) => {
-        const sub = s.id === 'waitConfirm'
-          ? (hasDedicatedWait ? 'Row 4 · 独立原地' : 'Row 2 · 复用原地')
-          : s.sub;
+        let sub = s.sub;
+        if (s.id === 'waitConfirm') {
+          sub = hasDedicatedWait ? 'Row 4 · 独立原地' : 'Row 2 · 复用原地';
+        } else if (isStateStationary(s)) {
+          sub = s.id === 'turbo' ? 'Row 1 · 原地发光'
+            : s.id === 'thinking' ? 'Row 3 · 原地沉思'
+            : ('Row ' + s.row + ' · 原地工位');
+        }
         return '<button class="state-btn' + (s.id === app.stateId ? ' active' : '') + '" data-state="' + s.id + '">' +
           '<b>' + escapeHtml(app.lang === 'zh-CN' ? s.zh : s.en) + '</b>' +
           '<small>' + escapeHtml(sub) + '</small>' +

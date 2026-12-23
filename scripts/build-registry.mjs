@@ -629,6 +629,21 @@ function validateComposerPet(packDir, rawPet, errors) {
     }
   }
 
+  const validateStationaryPoses = (rawList, fieldPrefix) => {
+    if (rawList === undefined) return;
+    const allowedPoses = ['think', 'walk', 'reply', 'tool', 'subagent'];
+    if (!Array.isArray(rawList)) {
+      errors.push(`${fieldPrefix} must be an array of pose names`);
+    } else {
+      for (const pose of rawList) {
+        if (typeof pose !== 'string' || !allowedPoses.includes(pose.trim().toLowerCase())) {
+          errors.push(`${fieldPrefix} contains unsupported pose ${JSON.stringify(pose)} (allowed: ${allowedPoses.join(', ')})`);
+        }
+      }
+    }
+  };
+  validateStationaryPoses(rawPet.stationaryPoses, 'composerPet.stationaryPoses');
+
   validatePetCaptionsObject(rawPet.captions, 'composerPet.captions', errors);
 
   if (rawPet.stages !== undefined) {
@@ -688,6 +703,7 @@ function validateComposerPet(packDir, rawPet, errors) {
             errors.push(`${prefix}.${f} must be an integer in ${lo}..${hi} (got ${JSON.stringify(st[f])})`);
           }
         }
+        validateStationaryPoses(st.stationaryPoses, `${prefix}.stationaryPoses`);
         validatePetCaptionsObject(st.captions, `${prefix}.captions`, errors);
       });
     }

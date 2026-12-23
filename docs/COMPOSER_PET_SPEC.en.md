@@ -108,6 +108,7 @@ Row 3 Mood  │ Sleep │ Error │ Thk 0 │ Thk 1 │ Thk 2 │ Thk 3 │ Thk 
 | `effects.ripple` | `boolean` | No | `true` | Ground ripple / soft shadow |
 | `effects.bubbles` | `boolean` | No | `true` | Trailing bubbles while moving (set `false` for land pets) |
 | `effects.subagentSquad` | `boolean` | No | `true` | Spawn 1:1 mini-clones behind the pet when subagents run |
+| `stationaryPoses` | `string[]` | No | `[]` | Optional pose whitelist (`"think"`, `"walk"`, `"reply"`, `"tool"`, `"subagent"`): pauses horizontal patrol, disables vertical bobbing, and hides travel bubbles. Also supported per stage inside `stages[]` (omit to inherit top-level, or pass `[]` to make that stage fully mobile) |
 | `captions` | `object` | No | Studio defaults | Keys restricted to `"en"` and `"zh-CN"`; plain text, `<= 28` chars each |
 | `stages` | `array` | No | `[]` | Optional evolution stages (up to 4): auto-switch sprite & captions by conversation turns (`minTurns`) or context usage (`minContextPct`), plus optional `stageUp` toast; resets on new chat |
 
