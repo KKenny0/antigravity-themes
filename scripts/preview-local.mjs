@@ -1024,6 +1024,24 @@ function renderHtml(initialPack) {
       { id: 'waitConfirm', pose: 'wait',   row: 'wait', cols: [0,1,2,3,4,5,6,7], fps: 6.8, move: 0, captionKey: 'waitConfirm', zh: '等待确认', en: 'Wait Confirm', sub: 'Row 4/2 · 原地' },
       { id: 'error',       pose: 'error',  row: 3, cols: [1],             fps: 1.0, move: 0,    captionKey: 'errQuota',     zh: '报错异常',   en: 'Error',        sub: 'Row 3 · Col 1' },
     ];
+    function isSteadyPace() {
+      const pm = app.bundle?.manifest?.composerPet?.paceMode;
+      return String(pm || '').trim().toLowerCase() === 'steady';
+    }
+    function steadyNormalSpeed() {
+      const raw = app.bundle?.manifest?.composerPet?.normalSpeed;
+      if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) {
+        return Math.max(0.25, Math.min(1.5, raw));
+      }
+      return 0.65;
+    }
+    function effectiveStateMotion(st) {
+      if (!st) return { move: 0, fps: 1.0, turbo: false };
+      if (!isSteadyPace()) return { move: st.move, fps: st.fps, turbo: st.id === 'turbo' };
+      if (st.move <= 0) return { move: 0, fps: st.fps, turbo: false };
+      if (st.pose === 'think') return { move: 0.4, fps: 3.1, turbo: false };
+      return { move: steadyNormalSpeed(), fps: 4.3, turbo: false };
+    }
     function isStateStationary(st) {
       const pet = app.bundle?.manifest?.composerPet;
       const stageObj = typeof getActiveStageObj === 'function' ? getActiveStageObj() : null;
@@ -1466,7 +1484,7 @@ function renderHtml(initialPack) {
         const kind = prev === 'sleep' ? 'wake'
           : nextStateId === 'sleep' ? 'sleep'
           : nextStateId === 'waitConfirm' ? 'wait'
-          : nextStateId === 'turbo' ? 'boost'
+          : (!isSteadyPace() && nextStateId === 'turbo') ? 'boost'
           : 'shift';
         triggerTransition(kind);
       }
@@ -1556,7 +1574,7 @@ function renderHtml(initialPack) {
       wrap.style.width = size + 'px';
       wrap.style.height = size + 'px';
       wrap.style.transform = 'translateY(' + offsetPx.toFixed(1) + 'px) scaleX(' + (shouldFlip ? -1 : 1) + ')';
-      wrap.classList.toggle('turbo', st.id === 'turbo');
+      wrap.classList.toggle('turbo', effectiveStateMotion(st).turbo);
 
       img.style.width = (size * 8) + 'px';
       img.style.height = (size * rows) + 'px';
@@ -1613,18 +1631,19 @@ function renderHtml(initialPack) {
       if (app.bundle?.manifest?.composerPet && !app.paused && !app.lockedCell) {
         const st = STATES.find((s) => s.id === app.stateId) || STATES[0];
         if (!app.tune.reduced) {
-          const fps = st.fps * app.tune.speedMul;
+          const mot = effectiveStateMotion(st);
+          const fps = mot.fps * app.tune.speedMul;
           app.anim.frameAcc += dt * fps;
           if (app.anim.frameAcc >= 1) {
             app.anim.frameIdx = (app.anim.frameIdx + Math.floor(app.anim.frameAcc)) % Math.max(1, st.cols.length);
             app.anim.frameAcc %= 1;
           }
-          if (app.tune.patrol && st.move > 0 && !isStateStationary(st)) {
+          if (app.tune.patrol && mot.move > 0 && !isStateStationary(st)) {
             const track = $('petTrack');
             const size = app.tune.narrow ? app.tune.narrowSize : app.tune.displaySize;
             const maxX = Math.max(16, (track?.clientWidth || 560) - size - 16);
             // 1.0x base speed tuned to 0.8x of previous speed (matches Studio 13000ms leg)
-            app.anim.x += app.anim.dir * (45 * st.move * app.tune.speedMul) * dt;
+            app.anim.x += app.anim.dir * (45 * mot.move * app.tune.speedMul) * dt;
             if (app.anim.x <= 12) { app.anim.x = 12; app.anim.dir = 1; triggerTransition('turn'); }
             if (app.anim.x >= maxX) { app.anim.x = maxX; app.anim.dir = -1; triggerTransition('turn'); }
           }
@@ -1644,6 +1663,8 @@ function renderHtml(initialPack) {
           sub = s.id === 'turbo' ? 'Row 1 · 原地发光'
             : s.id === 'thinking' ? 'Row 3 · 原地沉思'
             : ('Row ' + s.row + ' · 原地工位');
+        } else if (isSteadyPace() && s.move > 0) {
+          sub = s.pose === 'think' ? 'Row 3 · 慢走 0.4x' : ('Row ' + s.row + ' · 常规 ' + steadyNormalSpeed().toFixed(2) + 'x');
         }
         return '<button class="state-btn' + (s.id === app.stateId ? ' active' : '') + '" data-state="' + s.id + '">' +
           '<b>' + escapeHtml(app.lang === 'zh-CN' ? s.zh : s.en) + '</b>' +

@@ -70,6 +70,7 @@ const MAX_THEMES_PER_PACK = 32;
 const ALLOWED_PET_CAPTION_KEYS = new Set([
   'sleep',
   'typing',
+  'waiting',
   'thinking',
   'deepThinking',
   'idea',
@@ -581,6 +582,17 @@ function validateComposerPet(packDir, rawPet, errors) {
   if (rawPet.facing !== undefined && !['left', 'right'].includes(String(rawPet.facing).toLowerCase())) {
     errors.push(`composerPet.facing must be "left" or "right" (got "${rawPet.facing}")`);
   }
+  if (rawPet.paceMode !== undefined && !['adaptive', 'steady'].includes(String(rawPet.paceMode).toLowerCase())) {
+    errors.push(`composerPet.paceMode must be "adaptive" or "steady" (got "${rawPet.paceMode}")`);
+  }
+  if (rawPet.waitingPose !== undefined && !['walk', 'idle'].includes(String(rawPet.waitingPose).toLowerCase())) {
+    errors.push(`composerPet.waitingPose must be "walk" or "idle" (got "${rawPet.waitingPose}")`);
+  }
+  if (rawPet.normalSpeed !== undefined) {
+    if (typeof rawPet.normalSpeed !== 'number' || !Number.isFinite(rawPet.normalSpeed) || rawPet.normalSpeed < 0.25 || rawPet.normalSpeed > 1.5) {
+      errors.push(`composerPet.normalSpeed must be a number in 0.25..1.5 (got ${JSON.stringify(rawPet.normalSpeed)})`);
+    }
+  }
   const checkIntRange = (field, lo, hi) => {
     if (rawPet[field] === undefined) return;
     if (!Number.isInteger(rawPet[field]) || rawPet[field] < lo || rawPet[field] > hi) {
@@ -590,6 +602,7 @@ function validateComposerPet(packDir, rawPet, errors) {
   checkIntRange('displaySize', 28, 64);
   checkIntRange('narrowSize', 24, 52);
   checkIntRange('groundOffsetY', -10, 20);
+  checkIntRange('poseDebounceMs', 0, 2000);
 
   if (rawPet.palette !== undefined) {
     if (!rawPet.palette || typeof rawPet.palette !== 'object' || Array.isArray(rawPet.palette)) {
