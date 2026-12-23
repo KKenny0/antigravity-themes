@@ -3,44 +3,44 @@
   "label": "Dev Evolution",
   "mode": "light",
   "seeds": {
-    "background": "#ece9e1",
-    "foreground": "#313840",
-    "primary": "#2f746b",
-    "primaryForeground": "#f6f5f0",
-    "codeForeground": "#2d5f5b",
-    "sidebar": "#e4e0d7f0",
-    "card": "#f2efe8f2",
-    "homeGlow": "#5e9e9424",
-    "border": "#9c9689a8",
-    "cardBorder": "#aaa396b8",
-    "link": "#385f82",
-    "success": "#3b6e56",
-    "warning": "#8d6228",
-    "error": "#9c4343",
-    "sidebarStrong": "#dcd7ccf5",
-    "cardStrong": "#e9e5dc",
-    "borderStrong": "#807b6fd4",
-    "cardBorderStrong": "#8d877ad9"
+    "background": "#fafaf8",
+    "foreground": "#272d35",
+    "primary": "#266e65",
+    "primaryForeground": "#ffffff",
+    "codeForeground": "#225954",
+    "sidebar": "#f3f4f2f2",
+    "card": "#ffffffeb",
+    "homeGlow": "#5e9e941c",
+    "border": "#b5bcc5a8",
+    "cardBorder": "#c3c9d1c2",
+    "link": "#2c5b85",
+    "success": "#2e6b4f",
+    "warning": "#8f5c1e",
+    "error": "#a33939",
+    "sidebarStrong": "#eaedeaf5",
+    "cardStrong": "#f5f6f4",
+    "borderStrong": "#8f98a6d4",
+    "cardBorderStrong": "#9fa7b3db"
   },
   "syntax": {
-    "comment": "#6b7075",
-    "punctuation": "#596169",
-    "property": "#385f82",
-    "deleted": "#9c4343",
-    "inserted": "#3b6e56",
-    "tag": "#964a3e",
-    "constant": "#675080",
-    "number": "#675080",
-    "string": "#3b6e56",
-    "attrName": "#385f82",
-    "builtin": "#2f746b",
-    "operator": "#8c4a40",
-    "variable": "#313840",
-    "attrValue": "#3b6e56",
-    "keyword": "#8c4a40",
-    "function": "#385f82",
-    "className": "#855b26",
-    "regex": "#855b26"
+    "comment": "#68717a",
+    "punctuation": "#545d68",
+    "property": "#2c5b85",
+    "deleted": "#a33939",
+    "inserted": "#2e6b4f",
+    "tag": "#964336",
+    "constant": "#63497d",
+    "number": "#63497d",
+    "string": "#2e6b4f",
+    "attrName": "#2c5b85",
+    "builtin": "#266e65",
+    "operator": "#8c4338",
+    "variable": "#272d35",
+    "attrValue": "#2e6b4f",
+    "keyword": "#8c4338",
+    "function": "#2c5b85",
+    "className": "#85561c",
+    "regex": "#85561c"
   },
   "wallpapers": {
     "home": {
@@ -49,14 +49,9 @@
       "opacity": 0.92
     },
     "chat": {
-      "src": "assets/home-light.svg",
+      "src": "assets/chat-light.svg",
       "rendering": "auto",
-      "opacity": 0.32
-    },
-    "chatColumn": {
-      "src": "assets/chat-column-light.svg",
-      "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 1
     }
   }
 }
