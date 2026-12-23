@@ -2,7 +2,7 @@
   "i18n": {
     "en": {
       "displayName": "Dev Evolution",
-      "description": "Daylight desk by day, cozy terminal slate by night—complete with an animated dual-screen coding setup and a 3-stage programmer companion who evolves with your context window and bounces back after compacting.",
+      "description": "Day & night coding desk with PM and QA hovering behind. Grind from rookie to veteran: hairline gone, skills maxed.",
       "labels": {
         "light": "Dev Evolution",
         "dark": "Dev Evolution"
@@ -10,7 +10,7 @@
     },
     "zh-CN": {
       "displayName": "码农进化论",
-      "description": "白天纸感书桌，夜里深灰工位。配双屏敲代码动态背景和三阶程序员伙伴，随上下文占用从踩滑板的新人一路变成端保温杯的格子衫老炮，压缩上下文还能回春。",
+      "description": "日夜双色写码工位，背后 PM 和 QA 轮流施压。从新人一路熬成老炮，发量见底，实力拉满。",
       "labels": {
         "light": "码农进化论",
         "dark": "码农进化论"
