@@ -49,14 +49,14 @@
       "opacity": 0.92
     },
     "chat": {
-      "src": "assets/chat-dark.svg",
+      "src": "assets/home-dark.svg",
       "rendering": "auto",
-      "opacity": 0.9
+      "opacity": 0.38
     },
     "chatColumn": {
       "src": "assets/chat-column-dark.svg",
       "rendering": "auto",
-      "opacity": 0.92
+      "opacity": 0.9
     }
   }
 }
