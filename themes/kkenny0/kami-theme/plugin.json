@@ -1,0 +1,29 @@
+{
+  "name": "kami-theme",
+  "version": "1.2.0",
+  "description": "Warm paper and charcoal palettes with a bilingual quotation, a vermilion seal and subtle paper grain on the home screen.",
+  "logo": "assets/logo.svg",
+  "displayName": "Kami",
+  "author": {
+    "name": "KKenny0",
+    "url": "https://github.com/kkenny0"
+  },
+  "i18n": {
+    "en": {
+      "displayName": "Kami",
+      "description": "Warm paper and charcoal palettes with a bilingual quotation, a vermilion seal and subtle paper grain on the home screen.",
+      "labels": {
+        "light": "Kami · Paper",
+        "dark": "Kami · Ink"
+      }
+    },
+    "zh-CN": {
+      "displayName": "Kami · 紙与墨",
+      "description": "浅色以暖纸为底，深色以炭灰为底。首页配有双语引文、朱砂印章和渐隐纸纹。",
+      "labels": {
+        "light": "Kami · 紙",
+        "dark": "Kami · 墨"
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "kami-dark",
+  "label": "Kami · Ink",
+  "mode": "dark",
+  "seeds": {
+    "background": "#1E1F1C",
+    "foreground": "#DDDCD3",
+    "primary": "#A4C1E2",
+    "primaryForeground": "#151E28",
+    "codeForeground": "#E5DFD1",
+    "sidebar": "#191A18",
+    "card": "#282925",
+    "homeGlow": "#A4C1E200",
+    "border": "#EDE7D121",
+    "cardBorder": "#EDE7D135",
+    "link": "#94BDEF",
+    "success": "#79D1AE",
+    "warning": "#EAC06C",
+    "error": "#F6998D",
+    "sidebarStrong": "#121310",
+    "cardStrong": "#30312D",
+    "borderStrong": "#85867B",
+    "cardBorderStrong": "#999A8C"
+  },
+  "syntax": {
+    "comment": "#A4A396",
+    "punctuation": "#C3BEB1",
+    "property": "#B3BFDA",
+    "deleted": "#F6998D",
+    "inserted": "#79D1AE",
+    "tag": "#A4C1E2",
+    "constant": "#E6A484",
+    "number": "#E6A484",
+    "string": "#BDCA8B",
+    "attrName": "#B3BFDA",
+    "builtin": "#CCB1DD",
+    "operator": "#C3BEB1",
+    "variable": "#DDDCD3",
+    "attrValue": "#BDCA8B",
+    "keyword": "#A4C1E2",
+    "function": "#88CFD1",
+    "className": "#CCB1DD",
+    "regex": "#E6A484"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/paper-dark.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}
