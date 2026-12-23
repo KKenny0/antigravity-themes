@@ -105,7 +105,7 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 | # | Theme | Installs |
 | :---: | :--- | ---: |
 | 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 100 |
-| 2 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 11 |
+| 2 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 12 |
 | 3 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 34 |
 | 4 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 26 |
 | 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 24 |
@@ -116,14 +116,14 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 <!-- AUTO:CREATORS_EN:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 189 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 190 pts</sub></td>
     <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 128 pts</sub></td>
   </tr>
 </table>
 
 | Rank | Creator | Themes | Installs | Score | Highlights |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 11 | 189 | `forest-calico` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 12 | 190 | `forest-calico` |
 | 2 | [@dellanio](https://github.com/dellanio) | 1 | 3 | 128 | `spacetime` |
 
 ### Maintainers
