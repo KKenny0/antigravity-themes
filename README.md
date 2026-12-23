@@ -34,12 +34,12 @@ Featuring 6 of **15** dual-mode themes · **[Browse, filter & live-preview all 1
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/spacetime"><img src="themes/dellanio/spacetime/assets/home-spacetime.svg" width="420" alt="Spacetime"/></a><br/><strong><a href="themes/dellanio/spacetime">Spacetime</a></strong> · Light & Dark<br/>Dark animated cosmic theme: curved cyan-to-violet spacetime funnel, vortices, glowing particles and drifting asteroids as animated SVG wallpapers, with reduced-motion support.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#dellanio/spacetime">Live preview</a> · <a href="dist/spacetime-d98e96ec.agtheme">Download v1.0.0</a> · <a href="https://github.com/dellanio">@dellanio</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="Forest Calico"/></a><br/><strong><a href="themes/msynannan/forest-calico">Forest Calico</a></strong> · Light & Dark · Pet<br/>Morning sun and moonlight drift across a mossy bridge while a chubby calico naps in the glade, peeking up only when you start typing.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">Live preview</a> · <a href="dist/forest-calico-c9be0801.agtheme">Download v1.0.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico"><img src="themes/msynannan/forest-calico/assets/home-light.svg" width="420" alt="Forest Calico"/></a><br/><strong><a href="themes/msynannan/forest-calico">Forest Calico</a></strong> · Light & Dark · Pet<br/>Morning sun and moonlight drift across a mossy bridge with a 3-stage pixel calico—evolving from a sprout-topped kitten to a chubby belly-rolling cat and a cloaked lantern elder who leads kitten subagents and resets after compacting.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#msynannan/forest-calico">Live preview</a> · <a href="dist/forest-calico-c9be0801.agtheme">Download v1.1.0</a> · <a href="https://github.com/msynannan">@msynannan</a></td>
     <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi"><img src="themes/yuzhiqiang1993/sakura-washi/assets/home.webp" width="420" alt="Sakura Washi"/></a><br/><strong><a href="themes/yuzhiqiang1993/sakura-washi">Sakura Washi</a></strong> · Light & Dark<br/>Rosé Pine inspired Light &amp; Dark sakura pair: warm washi paper by day, moonlit ink-plum blossoms by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/sakura-washi">Live preview</a> · <a href="dist/sakura-washi-ca7795f4.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/shiba-on-duty"><img src="themes/yuzhiqiang1993/shiba-on-duty/assets/home-light.svg" width="420" alt="Shiba on Duty"/></a><br/><strong><a href="themes/yuzhiqiang1993/shiba-on-duty">Shiba on Duty</a></strong> · Light & Dark · Pet<br/>Warm sunlit porch by day, lantern-lit night yard after dark—with a lively Shiba Inu trotting, scratching, and napping along your composer bar.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/shiba-on-duty">Live preview</a> · <a href="dist/shiba-on-duty-24370ed5.agtheme">Download v1.1.2</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
-    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution"><img src="themes/yuzhiqiang1993/dev-evolution/assets/home-light.svg" width="420" alt="Dev Evolution"/></a><br/><strong><a href="themes/yuzhiqiang1993/dev-evolution">Dev Evolution</a></strong> · Light & Dark · Pet<br/>Daylight desk by day, cozy terminal slate by night—complete with an animated dual-screen coding setup and a 3-stage programmer companion who evolves with your context window and bounces back after compacting.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/dev-evolution">Live preview</a> · <a href="dist/dev-evolution-972f8faf.agtheme">Download v1.0.2</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist"><img src="themes/yuzhiqiang1993/matcha-mist/assets/home.webp" width="420" alt="Matcha Mist"/></a><br/><strong><a href="themes/yuzhiqiang1993/matcha-mist">Matcha Mist</a></strong> · Light & Dark<br/>Everforest-inspired Light &amp; Dark bamboo pair: warm cream paper and morning mist by day, forest-green moonlit bamboo by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/matcha-mist">Live preview</a> · <a href="dist/matcha-mist-0c0fa1f6.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
+    <td width="50%" valign="top"><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/latte-cloud"><img src="themes/yuzhiqiang1993/latte-cloud/assets/home.webp" width="420" alt="Latte Cloud"/></a><br/><strong><a href="themes/yuzhiqiang1993/latte-cloud">Latte Cloud</a></strong> · Light & Dark<br/>Catppuccin-inspired Light &amp; Dark cloud pair: misty sky and cumulus clouds by day, moonlit indigo clouds by night.<br/><a href="https://yuzhiqiang1993.github.io/antigravity-themes/#yuzhiqiang1993/latte-cloud">Live preview</a> · <a href="dist/latte-cloud-4fc6a70a.agtheme">Download v1.1.0</a> · <a href="https://github.com/yuzhiqiang1993">@yuzhiqiang1993</a></td>
   </tr>
 </table>
 
@@ -104,11 +104,11 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 <!-- AUTO:HOT_EN:START -->
 | # | Theme | Installs |
 | :---: | :--- | ---: |
-| 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 13 |
-| 2 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 6 |
-| 3 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 7 |
-| 4 | [Shiba on Duty](dist/shiba-on-duty-24370ed5.agtheme) | 2 |
-| 5 | [Floating Greenhouse](dist/floating-greenhouse-a5df1555.agtheme) | 4 |
+| 1 | [Octo’s on Break](dist/antigravity-studio-4a215d63.agtheme) | 100 |
+| 2 | [Sakura Washi](dist/sakura-washi-ca7795f4.agtheme) | 34 |
+| 3 | [Forest Calico](dist/forest-calico-c9be0801.agtheme) | 8 |
+| 4 | [Matcha Mist](dist/matcha-mist-0c0fa1f6.agtheme) | 26 |
+| 5 | [Latte Cloud](dist/latte-cloud-4fc6a70a.agtheme) | 24 |
 <!-- AUTO:HOT_EN:END -->
 
 ## Creators
@@ -116,15 +116,15 @@ Issue submissions bypass automated CI validation and preview cards, require manu
 <!-- AUTO:CREATORS_EN:START -->
 <table>
   <tr>
-    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 181 pts</sub></td>
-    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 126 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/msynannan"><img src="https://avatars.githubusercontent.com/msynannan?s=128" width="58" height="58" alt="@msynannan"/><br/><sub><b>@msynannan</b></sub></a><br/><sub>🥇 #1 · 183 pts</sub></td>
+    <td align="center" width="150"><a href="https://github.com/dellanio"><img src="https://avatars.githubusercontent.com/dellanio?s=128" width="58" height="58" alt="@dellanio"/><br/><sub><b>@dellanio</b></sub></a><br/><sub>🥈 #2 · 127 pts</sub></td>
   </tr>
 </table>
 
 | Rank | Creator | Themes | Installs | Score | Highlights |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1 | [@msynannan](https://github.com/msynannan) | 1 | 6 | 181 | `forest-calico` |
-| 2 | [@dellanio](https://github.com/dellanio) | 1 | 1 | 126 | `spacetime` |
+| 1 | [@msynannan](https://github.com/msynannan) | 1 | 8 | 183 | `forest-calico` |
+| 2 | [@dellanio](https://github.com/dellanio) | 1 | 2 | 127 | `spacetime` |
 
 ### Maintainers
 

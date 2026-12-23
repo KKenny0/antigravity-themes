@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-22T11:47:56.561Z",
+  "generated_at": "2026-12-23T01:27:07.542Z",
   "themes": {
     "dellanio/spacetime": {
       "displayName": "时空 Spacetime",
@@ -13,7 +13,7 @@
     },
     "msynannan/forest-calico": {
       "displayName": "幽林三花",
-      "description": "晨光与月色先后掠过青苔小桥，一只三花大肥猫在林间翻着肚皮打盹，敲键盘时才懒洋洋探头看你。",
+      "description": "晨光与月色掠过青苔小桥，配三阶养成像素三花猫：随上下文从顶嫩芽的小奶猫长成翻肚皮大肥猫，再到披青苔斗篷的提灯大猫带小猫巡游，压缩上下文即可回春。",
       "labels": {
         "dark": "幽林三花",
         "light": "幽林三花"
