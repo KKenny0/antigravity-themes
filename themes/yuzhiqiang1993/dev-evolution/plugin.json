@@ -2,7 +2,7 @@
   "name": "dev-evolution",
   "displayName": "Dev Evolution",
   "description": "Day & night eye-friendly coding desk with PM and QA hovering behind. Watch your coder grind from rookie to grizzled veteran—hairline gone, skills maxed.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "author": {
     "name": "yuzhiqiang1993",
     "url": "https://github.com/yuzhiqiang1993"
@@ -56,6 +56,7 @@
       "bubbles": false,
       "subagentSquad": true
     },
+    "stationaryPoses": ["think", "walk", "reply", "tool", "subagent"],
     "captions": {
       "zh-CN": {
         "sleep": "猪脑过载，先睡会儿",
