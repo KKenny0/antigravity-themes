@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T09:46:14.175Z",
+  "generated_at": "2026-12-23T10:32:17.149Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -1318,12 +1318,12 @@
       "name": "dev-evolution-972f8faf",
       "display_name": "Dev Evolution",
       "display_name_zh": "码农进化论",
-      "description": "Daylight desk by day, cozy terminal slate by night—complete with an animated dual-screen coding setup and a 3-stage programmer companion who evolves with your context window and bounces back after compacting.",
-      "description_zh": "白天纸感书桌，夜里深灰工位。配双屏敲代码动态背景和三阶程序员伙伴，随上下文占用从踩滑板的新人一路变成端保温杯的格子衫老炮，压缩上下文还能回春。",
+      "description": "Day & night coding desk with PM and QA hovering behind. Grind from rookie to veteran: hairline gone, skills maxed.",
+      "description_zh": "日夜双色写码工位，背后 PM 和 QA 轮流施压。从新人一路熬成老炮，发量见底，实力拉满。",
       "i18n": {
         "en": {
           "displayName": "Dev Evolution",
-          "description": "Daylight desk by day, cozy terminal slate by night—complete with an animated dual-screen coding setup and a 3-stage programmer companion who evolves with your context window and bounces back after compacting.",
+          "description": "Day & night coding desk with PM and QA hovering behind. Grind from rookie to veteran: hairline gone, skills maxed.",
           "labels": {
             "dark": "Dev Evolution",
             "light": "Dev Evolution"
@@ -1331,14 +1331,14 @@
         },
         "zh-CN": {
           "displayName": "码农进化论",
-          "description": "白天纸感书桌，夜里深灰工位。配双屏敲代码动态背景和三阶程序员伙伴，随上下文占用从踩滑板的新人一路变成端保温杯的格子衫老炮，压缩上下文还能回春。",
+          "description": "日夜双色写码工位，背后 PM 和 QA 轮流施压。从新人一路熬成老炮，发量见底，实力拉满。",
           "labels": {
             "dark": "码农进化论",
             "light": "码农进化论"
           }
         }
       },
-      "version": "1.0.6",
+      "version": "1.0.7",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -1362,20 +1362,20 @@
       "has_composer_pet": true,
       "cover_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-light.svg",
       "cover_rendering": "auto",
-      "cover_background": "#fafaf8",
+      "cover_background": "#ffffff",
       "cover_light_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-light.svg",
-      "cover_light_background": "#fafaf8",
+      "cover_light_background": "#ffffff",
       "cover_dark_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-dark.svg",
-      "cover_dark_background": "#1f232a",
+      "cover_dark_background": "#16181d",
       "archive_path": "dist/dev-evolution-972f8faf.agtheme",
-      "sha256": "d9056915d0c6d30f8aa81b3582da62f30dfc5cbfd833437614388a696975b534",
-      "size_bytes": 582216,
+      "sha256": "b7ae20c0b6b25f55e77fc820701c95c52a879d210cd06723dff6a2c8168e25b5",
+      "size_bytes": 529767,
       "downloads": 5,
       "recent_downloads": 5,
       "likes": 2,
       "favorites": 2,
       "published_at": "2026-12-22T08:28:58.000Z",
-      "updated_at": "2026-12-23T08:43:05.000Z",
+      "updated_at": "2026-12-23T10:31:57.000Z",
       "variants": [
         {
           "id": "dev-evolution-dark-972f8faf",
@@ -1384,11 +1384,11 @@
           "mode": "dark",
           "has_wallpaper": true,
           "preview": {
-            "background": "#1f232a",
-            "surface": "#262b34f0",
-            "sidebar": "#191d23f0",
-            "primary": "#68ab9e",
-            "foreground": "#c2c7cf"
+            "background": "#16181d",
+            "surface": "#1d2027f5",
+            "sidebar": "#121418f5",
+            "primary": "#5fb8a8",
+            "foreground": "#dce1e8"
           }
         },
         {
@@ -1398,11 +1398,11 @@
           "mode": "light",
           "has_wallpaper": true,
           "preview": {
-            "background": "#fafaf8",
-            "surface": "#ffffffeb",
-            "sidebar": "#f3f4f2f2",
-            "primary": "#266e65",
-            "foreground": "#272d35"
+            "background": "#ffffff",
+            "surface": "#fffffffa",
+            "sidebar": "#f7f8faf8",
+            "primary": "#2e6be6",
+            "foreground": "#1a1d24"
           }
         }
       ]

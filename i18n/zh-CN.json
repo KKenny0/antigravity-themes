@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "locale": "zh-CN",
-  "generated_at": "2026-12-23T09:46:14.174Z",
+  "generated_at": "2026-12-23T10:32:17.140Z",
   "themes": {
     "dellanio/spacetime": {
       "displayName": "时空 Spacetime",
@@ -37,7 +37,7 @@
     },
     "yuzhiqiang1993/dev-evolution": {
       "displayName": "码农进化论",
-      "description": "白天纸感书桌，夜里深灰工位。配双屏敲代码动态背景和三阶程序员伙伴，随上下文占用从踩滑板的新人一路变成端保温杯的格子衫老炮，压缩上下文还能回春。",
+      "description": "日夜双色写码工位，背后 PM 和 QA 轮流施压。从新人一路熬成老炮，发量见底，实力拉满。",
       "labels": {
         "dark": "码农进化论",
         "light": "码农进化论"
