@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-23T04:06:19.800Z",
+  "generated_at": "2026-12-23T05:43:05.922Z",
   "repository": "https://github.com/yuzhiqiang1993/antigravity-themes",
   "available_locales": [
     "zh-CN"
@@ -136,7 +136,7 @@
       "sha256": "8fee35f0204511100507f50ced849305839bb2532dd80b668a80af9865988c6d",
       "size_bytes": 127759,
       "downloads": 100,
-      "recent_downloads": 17,
+      "recent_downloads": 18,
       "likes": 4,
       "favorites": 1,
       "published_at": "2026-12-21T01:24:23.000Z",
@@ -517,7 +517,7 @@
       "sha256": "80efe79d47d2620075116d7286053b298c90021bcaa63dfa2835e71ce3cca4c0",
       "size_bytes": 25200,
       "downloads": 14,
-      "recent_downloads": 3,
+      "recent_downloads": 4,
       "published_at": "2026-12-20T08:48:58.000Z",
       "updated_at": "2026-12-22T05:45:21.000Z",
       "variants": [
@@ -1338,7 +1338,7 @@
           }
         }
       },
-      "version": "1.0.3",
+      "version": "1.0.4",
       "author": {
         "name": "yuzhiqiang1993",
         "url": "https://github.com/yuzhiqiang1993",
@@ -1368,14 +1368,14 @@
       "cover_dark_path": "themes/yuzhiqiang1993/dev-evolution/assets/home-dark.svg",
       "cover_dark_background": "#1f232a",
       "archive_path": "dist/dev-evolution-972f8faf.agtheme",
-      "sha256": "f81f81dabce3a326b4506d3f4fe9b6ab655cb98b29b5be95a5075515dd927fcd",
-      "size_bytes": 656235,
+      "sha256": "c24b0fa79c96f0bb665c090944ffcd1c9888cf6cdef96bfe918a0b6aa084f528",
+      "size_bytes": 646802,
       "downloads": 4,
       "recent_downloads": 4,
       "likes": 2,
       "favorites": 2,
       "published_at": "2026-12-22T08:28:58.000Z",
-      "updated_at": "2026-12-23T04:05:28.000Z",
+      "updated_at": "2026-12-23T05:42:45.000Z",
       "variants": [
         {
           "id": "dev-evolution-dark-972f8faf",
